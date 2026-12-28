@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Lightweight Envelope / Curtain Opening Reveal -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="curtain-panel curtain-panel--left"></div>
+    <div class="curtain-panel curtain-panel--right"></div>
+    <div class="curtain-crest">
+      <div class="crest-ring">
+        <span id="curtainInitials">A &amp; R</span>
+      </div>
+      <p class="crest-hint">Tap to open</p>
+    </div>
+  </div>
+
+  <!-- Optional Floating Controls -->
+  <div class="top-utility">
+    <a href="../../index.html" class="back-link">← Acuriqs Studio</a>
+    <button type="button" class="music-toggle" id="musicToggle" hidden aria-label="Toggle background music">
+      ♫ Music: Off
+    </button>
+  </div>
+
+  <main class="invite-shell">
+    <!-- Hero Section -->
+    <section class="hero-card reveal-on-scroll is-visible">
+      <div class="arch-ornament" aria-hidden="true">✦ ❖ ✦</div>
+      <p class="eyebrow">Wedding Invitation</p>
+      <div class="monogram-pill" id="coupleInitials">A &amp; R</div>
+      <h1 class="couple-names">
+        <span id="brideName">Bride</span>
+        <span class="ampersand">&amp;</span>
+        <span id="groomName">Groom</span>
+      </h1>
+      <p class="tagline" id="coupleTagline"></p>
+      <div class="divider-line" aria-hidden="true"></div>
+      <p class="parents-text" id="parentsText"></p>
+      <div class="hero-date-chip">
+        <span id="heroDate"></span>
+        <span class="dot">•</span>
+        <span id="heroCity"></span>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="section-card reveal-on-scroll" aria-label="Wedding Countdown">
+      <p class="section-label">Counting Down To Forever</p>
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="count-box">
+          <span class="count-value" id="cdDays">00</span>
+          <span class="count-unit">Days</span>
+        </div>
+        <div class="count-box">
+          <span class="count-value" id="cdHours">00</span>
+          <span class="count-unit">Hours</span>
+        </div>
+        <div class="count-box">
+          <span class="count-value" id="cdMinutes">00</span>
+          <span class="count-unit">Mins</span>
+        </div>
+        <div class="count-box">
+          <span class="count-value" id="cdSeconds">00</span>
+          <span class="count-unit">Secs</span>
+        </div>
+      </div>
+      <p class="countdown-status" id="countdownStatus" hidden></p>
+    </section>
+
+    <!-- Venue & Timing Section -->
+    <section class="section-card reveal-on-scroll" aria-label="Venue Details">
+      <p class="section-label">When &amp; Where</p>
+      <h2 class="section-heading" id="venueName"></h2>
+      <p class="venue-city" id="venueCity"></p>
+
+      <div class="detail-rows">
+        <div class="detail-row">
+          <span class="detail-key">Date</span>
+          <span class="detail-val" id="eventDate"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Time</span>
+          <span class="detail-val" id="eventTime"></span>
+        </div>
+      </div>
+
+      <a
+        id="mapLinkBtn"
+        class="btn btn-outline"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Location in Google Maps
+      </a>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section-card reveal-on-scroll" aria-label="Wedding Schedule">
+      <p class="section-label">Celebration Timeline</p>
+      <h2 class="section-heading">Order of Events</h2>
+      <div class="schedule-list" id="scheduleList"></div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="section-card rsvp-card reveal-on-scroll" aria-label="RSVP">
+      <p class="section-label">Kindly Respond</p>
+      <h2 class="section-heading">We Hope To See You</h2>
+      <p class="rsvp-copy">
+        Your presence and blessings mean the world to us. Tap below to confirm your attendance on WhatsApp.
+      </p>
+      <a
+        id="rsvpBtn"
+        class="btn btn-primary"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        RSVP on WhatsApp
+      </a>
+    </section>
+
+    <footer class="invite-footer">
+      <p>Crafted by <strong>Acuriqs Studio</strong> · Standard Edition</p>
+    </footer>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

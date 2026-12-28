@@ -1,0 +1,144 @@
+window.PORTFOLIO_CONFIG = {
+  brand: {
+    name: "Acuriqs Studio",
+    tagline: "Bespoke Digital Wedding Invitations",
+    subtitle:
+      "Mobile-first, interactive wedding invitations crafted for modern celebrations. Instant delivery, live countdowns, Google Maps integration, and one-tap WhatsApp RSVP.",
+    whatsappNumber: "918904050147",
+    currency: "₹"
+  },
+  tiers: {
+    standard: {
+      label: "Standard",
+      price: 3000,
+      displayPrice: "₹3,000"
+    },
+    premium: {
+      label: "Premium",
+      price: 6000,
+      displayPrice: "₹6,000"
+    }
+  },
+  templates: [
+    {
+      code: "STD-01",
+      title: "Royal Ivory",
+      tier: "standard",
+      price: "₹3,000",
+      demoPath: "./standard/std-01/index.html",
+      palette: ["#FDF9F3", "#8B2635", "#C59B5F"],
+      previewLabel: "A & R",
+      previewSub: "Ivory & Champagne",
+      features: [
+        "Wax-seal envelope reveal",
+        "Live wedding countdown",
+        "Schedule & venue map link"
+      ]
+    },
+    {
+      code: "STD-02",
+      title: "Botanical Sage",
+      tier: "standard",
+      price: "₹3,000",
+      demoPath: "./standard/std-02/index.html",
+      palette: ["#F4F7F2", "#355E4B", "#B89F6D"],
+      previewLabel: "M & K",
+      previewSub: "Garden Minimalist",
+      features: [
+        "Smooth botanical fade-in",
+        "Live countdown timer",
+        "One-tap WhatsApp RSVP"
+      ]
+    },
+    {
+      code: "STD-03",
+      title: "Sunset Terracotta",
+      tier: "standard",
+      price: "₹3,000",
+      demoPath: "./standard/std-03/index.html",
+      palette: ["#FFF6F0", "#B85337", "#D49B6A"],
+      previewLabel: "S & V",
+      previewSub: "Warm Editorial",
+      features: [
+        "Curtain split reveal",
+        "Event timeline cards",
+        "Mobile-first 360px layout"
+      ]
+    },
+    {
+      code: "STD-04",
+      title: "Midnight Minimal",
+      tier: "standard",
+      price: "₹3,000",
+      demoPath: "./standard/std-04/index.html",
+      palette: ["#151821", "#E5C384", "#F4EFE6"],
+      previewLabel: "N & D",
+      previewSub: "Modern Noir",
+      features: [
+        "Sleek dark-mode reveal",
+        "Live countdown timer",
+        "Interactive venue map"
+      ]
+    },
+    {
+      code: "STD-05",
+      title: "Heritage Vermilion",
+      tier: "standard",
+      price: "₹3,000",
+      demoPath: "./standard/std-05/index.html",
+      palette: ["#FFF8EC", "#9E1B1B", "#D9A441"],
+      previewLabel: "P & T",
+      previewSub: "Classic Festive",
+      features: [
+        "Traditional arch intro",
+        "Multi-ceremony schedule",
+        "Instant WhatsApp RSVP"
+      ]
+    },
+    {
+      code: "PREM-01",
+      title: "Velvet Gold Cinema",
+      tier: "premium",
+      price: "₹6,000",
+      demoPath: "./premium/prem-01/index.html",
+      palette: ["#3D0C14", "#D8C29D", "#F6F1EA"],
+      previewLabel: "A & S",
+      previewSub: "3D Velvet Curtain Intro",
+      features: [
+        "Tap-to-open 3D video & curtains",
+        "Live countdown & calendar",
+        "Venue map & guestbook wishes"
+      ]
+    },
+    {
+      code: "PREM-02",
+      title: "Palace Courtyard",
+      tier: "premium",
+      price: "₹6,000",
+      demoPath: "./premium/prem-02/index.html",
+      palette: ["#241418", "#E3B968", "#F9EFE4"],
+      previewLabel: "K & A",
+      previewSub: "Royal Motion Suite",
+      features: [
+        "Tap-to-open video curtain",
+        "Synced audio experience",
+        "Full ceremony itinerary"
+      ]
+    },
+    {
+      code: "PREM-03",
+      title: "Starlit Waltz",
+      tier: "premium",
+      price: "₹6,000",
+      demoPath: "./premium/prem-03/index.html",
+      palette: ["#0E1726", "#C8D6EA", "#E4C17A"],
+      previewLabel: "E & R",
+      previewSub: "Celestial Motion",
+      features: [
+        "Slow-motion couple showcase",
+        "Synced ambient soundtrack",
+        "Live countdown & RSVP"
+      ]
+    }
+  ]
+};

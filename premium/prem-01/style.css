@@ -1,0 +1,472 @@
+/* Base Luxury Aesthetics */
+body {
+  background-color: #0f0b0d;
+  color: #f6f1ea;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  overflow-x: hidden;
+}
+
+body.cover-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Full-Screen "You Are Invited" Cover */
+.cover-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at center, rgba(90, 20, 32, 0.55) 0%, rgba(15, 11, 13, 0.98) 70%),
+    #0f0b0d;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+}
+
+.cover-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-card {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 48px 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(216, 194, 157, 0.35);
+  background:
+    radial-gradient(circle at top, rgba(90, 20, 32, 0.42), transparent 65%),
+    linear-gradient(160deg, #1b0509 0%, #2a080f 48%, #120406 100%);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+  text-align: center;
+}
+
+.cover-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(216, 194, 157, 0.22);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+/* Velvet Silk & Parchment Surfaces */
+.bg-velvet-silk {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(90, 20, 32, 0.55) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(90, 20, 32, 0.45) 0%, transparent 50%),
+    linear-gradient(160deg, #1b0408 0%, #3d0c14 45%, #24050a 100%);
+}
+
+.bg-parchment {
+  background-color: #f6f1ea;
+  background-image:
+    radial-gradient(rgba(184, 159, 114, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(239, 231, 219, 0.5) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Velvet Curtain Realistic Pleat Gradients */
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 30;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #180306 0%,
+      #3d0c14 4%,
+      #5a1420 7.5%,
+      #2a060c 11%,
+      #160205 14%
+    );
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 0, 0, 0.9);
+  transition: transform 2.4s cubic-bezier(0.12, 0.92, 0.24, 1);
+  will-change: transform;
+}
+
+.curtain-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(216, 194, 157, 0.18);
+}
+
+.curtain-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(216, 194, 157, 0.18);
+}
+
+.curtains-open .curtain-left {
+  transform: translateX(-92%) skewX(-1.5deg);
+}
+
+.curtains-open .curtain-right {
+  transform: translateX(92%) skewX(1.5deg);
+}
+
+/* Stage Diagonal Spotlight Beams */
+.spotlight-left {
+  background: linear-gradient(
+    125deg,
+    rgba(232, 213, 181, 0.24) 0%,
+    rgba(216, 194, 157, 0.08) 38%,
+    transparent 70%
+  );
+  clip-path: polygon(0% 0%, 26% 0%, 78% 100%, 22% 100%);
+  filter: blur(6px);
+}
+
+.spotlight-right {
+  background: linear-gradient(
+    235deg,
+    rgba(232, 213, 181, 0.18) 0%,
+    rgba(216, 194, 157, 0.05) 38%,
+    transparent 70%
+  );
+  clip-path: polygon(74% 0%, 100% 0%, 78% 100%, 22% 100%);
+  filter: blur(8px);
+}
+
+.stage-floor-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 213, 181, 0.36) 0%,
+    rgba(216, 194, 157, 0.14) 38%,
+    transparent 72%
+  );
+  box-shadow: 0 0 60px rgba(232, 213, 181, 0.22);
+}
+
+/* Hero Video Blending */
+#hero-video {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+#hero-video.is-ready {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  #hero-video {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  }
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Second Page (#details) Cinematic Animations */
+.details-aura {
+  animation: auraBreath 6s ease-in-out infinite;
+}
+
+@keyframes auraBreath {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Floating Golden Dust Motes in Details Section */
+.details-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.details-particles span {
+  position: absolute;
+  bottom: -20px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f6f1ea 0%, #d8c29d 55%, transparent 100%);
+  box-shadow: 0 0 10px rgba(232, 213, 181, 0.7);
+  opacity: 0;
+  animation: floatMote 11s linear infinite;
+}
+
+.details-particles span:nth-child(1) { left: 10%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: 0s; }
+.details-particles span:nth-child(2) { left: 22%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: 2s; }
+.details-particles span:nth-child(3) { left: 36%; width: 3px; height: 3px; animation-duration: 9s; animation-delay: 4s; }
+.details-particles span:nth-child(4) { left: 48%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: 1s; }
+.details-particles span:nth-child(5) { left: 62%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: 3.5s; }
+.details-particles span:nth-child(6) { left: 74%; width: 6px; height: 6px; animation-duration: 14s; animation-delay: 0.8s; }
+.details-particles span:nth-child(7) { left: 85%; width: 3px; height: 3px; animation-duration: 9.5s; animation-delay: 2.6s; }
+.details-particles span:nth-child(8) { left: 92%; width: 5px; height: 5px; animation-duration: 12.5s; animation-delay: 5s; }
+
+@keyframes floatMote {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-900px) translateX(26px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* 3D Envelope & Emerging Parchment Letter */
+.envelope-stage {
+  transform: perspective(1200px) rotateX(6deg) translateY(20px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.envelope-stage.visible {
+  transform: perspective(1200px) rotateX(0deg) translateY(0);
+}
+
+.envelope-heart {
+  animation: heartGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes heartGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(216, 194, 157, 0.35));
+  }
+  50% {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 8px rgba(232, 213, 181, 0.75));
+  }
+}
+
+.letter-sheet {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+}
+
+.envelope-stage.visible .letter-sheet {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.letter-stagger {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--d, 1) * 45ms + 80ms);
+}
+
+.envelope-stage.visible .letter-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Wax Seal Stamp & Soft Aura */
+.wax-seal {
+  opacity: 0;
+  transform: scale(1.25) rotate(-10deg);
+  transition:
+    opacity 0.4s ease 0.25s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.envelope-stage.visible .wax-seal {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  animation: sealAura 3.4s ease-in-out 0.8s infinite;
+}
+
+@keyframes sealAura {
+  0%,
+  100% {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(216, 194, 157, 0.35);
+  }
+  50% {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 0 10px rgba(216, 194, 157, 0);
+  }
+}
+
+/* Save-the-Date Calendar 3D Page-Turn Entrance */
+.calendar-card {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(-8deg) translateY(14px) scale(0.97);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.05s,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+}
+
+.calendar-reveal.visible .calendar-card {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0deg) translateY(0) scale(1);
+}
+
+/* Countdown Tile Stagger & Seconds Pulse */
+.countdown-tile {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+  transition-delay: calc(var(--t, 0) * 55ms + 40ms);
+}
+
+.countdown-reveal.visible .countdown-tile {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.countdown-tile:hover {
+  border-color: rgba(232, 213, 181, 0.7);
+}
+
+/* Interactive Gold-Foil Scratch Card */
+.scratch-wrapper {
+  min-height: 156px;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-canvas.is-cleared {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scratch-underlay.is-revealed {
+  animation: revealShimmer 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes revealShimmer {
+  0% {
+    transform: scale(0.95);
+    filter: brightness(1.15);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.tick-pulse {
+  animation: tickPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tickPop {
+  0% {
+    transform: scale(1.12);
+    color: #f6f1ea;
+  }
+  100% {
+    transform: scale(1);
+    color: #e8d5b5;
+  }
+}
+
+@keyframes gentleBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: gentleBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-ring {
+  animation: pulseRing 2.6s ease-in-out infinite;
+}
+
+/* Envelope Lace Flap Pattern */
+.envelope-body {
+  background:
+    radial-gradient(circle at 12px 12px, rgba(216, 194, 157, 0.16) 1.5px, transparent 2px),
+    linear-gradient(145deg, #21060b 0%, #3d0c14 55%, #190408 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+/* Arched Venue Photo Frame */
+.arch-frame {
+  border-radius: 999px 999px 12px 12px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0b0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5a1420;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d8c29d;
+}

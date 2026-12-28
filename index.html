@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acuriqs Studio | Digital Wedding Invitation Templates</title>
+  <meta
+    name="description"
+    content="Explore Standard and Premium mobile-first digital wedding invitation templates by Acuriqs Studio."
+  />
+  <link rel="stylesheet" href="./portfolio-style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-monogram" aria-hidden="true">AS</span>
+        <span class="brand-name" id="brandName">Acuriqs Studio</span>
+      </a>
+      <a
+        id="headerWhatsappBtn"
+        class="header-cta"
+        href="https://wa.me/918904050147"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Book on WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow" id="heroEyebrow">Bespoke Digital Wedding Invitations</span>
+        <h1>Invitations Crafted for Every Tap &amp; Celebration</h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          Mobile-first, interactive wedding invitations crafted for modern celebrations. Instant delivery, live countdowns, Google Maps integration, and one-tap WhatsApp RSVP.
+        </p>
+        <div class="tier-summary">
+          <div class="tier-pill"><strong>Standard</strong> · ₹3,000 · Reveal + Countdown + RSVP</div>
+          <div class="tier-pill"><strong>Premium</strong> · ₹6,000 · Dancing Couple Video + Synced Audio</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-label="Wedding Invitation Templates">
+      <div class="container">
+        <div class="filter-bar" role="tablist" aria-label="Filter templates by tier">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+            All
+          </button>
+          <button type="button" class="filter-btn" data-filter="standard" role="tab" aria-selected="false">
+            Standard (₹3,000)
+          </button>
+          <button type="button" class="filter-btn" data-filter="premium" role="tab" aria-selected="false">
+            Premium (₹6,000)
+          </button>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="templateCount">Showing 8 templates</span>
+          <span>Optimized for 360px–430px mobile &amp; desktop</span>
+        </div>
+
+        <div class="template-grid" id="templateGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <strong id="footerBrand">Acuriqs Studio</strong> · Custom Digital Wedding Invitations · WhatsApp:
+        <a id="footerPhoneLink" href="https://wa.me/918904050147" target="_blank" rel="noopener noreferrer">+91 89040 50147</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="./portfolio-config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.PORTFOLIO_CONFIG;
+      if (!cfg) return;
+
+      const brandNameEl = document.getElementById("brandName");
+      const heroEyebrowEl = document.getElementById("heroEyebrow");
+      const heroSubtitleEl = document.getElementById("heroSubtitle");
+      const footerBrandEl = document.getElementById("footerBrand");
+      const headerWhatsappBtn = document.getElementById("headerWhatsappBtn");
+      const footerPhoneLink = document.getElementById("footerPhoneLink");
+      const templateGrid = document.getElementById("templateGrid");
+      const templateCountEl = document.getElementById("templateCount");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+
+      brandNameEl.textContent = cfg.brand.name;
+      heroEyebrowEl.textContent = cfg.brand.tagline;
+      heroSubtitleEl.textContent = cfg.brand.subtitle;
+      footerBrandEl.textContent = cfg.brand.name;
+
+      const waBase = "https://wa.me/" + cfg.brand.whatsappNumber;
+      const generalMsg = encodeURIComponent(
+        "Hi " + cfg.brand.name + "! I would like to enquire about booking a digital wedding invitation."
+      );
+      headerWhatsappBtn.href = waBase + "?text=" + generalMsg;
+      footerPhoneLink.href = waBase + "?text=" + generalMsg;
+
+      function isDarkColor(hex) {
+        const clean = hex.replace("#", "");
+        const r = parseInt(clean.substring(0, 2), 16);
+        const g = parseInt(clean.substring(2, 4), 16);
+        const b = parseInt(clean.substring(4, 6), 16);
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return luminance < 0.5;
+      }
+
+      function buildWhatsAppUrl(tpl) {
+        const text = encodeURIComponent(
+          "Hi " +
+            cfg.brand.name +
+            "! I would like to book template " +
+            tpl.code +
+            " (" +
+            tpl.title +
+            " - " +
+            tpl.price +
+            ")."
+        );
+        return waBase + "?text=" + text;
+      }
+
+      function renderTemplates(filter) {
+        const items = cfg.templates.filter(function (tpl) {
+          return filter === "all" || tpl.tier === filter;
+        });
+
+        templateCountEl.textContent =
+          "Showing " + items.length + (items.length === 1 ? " template" : " templates");
+
+        templateGrid.innerHTML = "";
+
+        items.forEach(function (tpl) {
+          const card = document.createElement("article");
+          card.className = "template-card";
+
+          const bgHex = tpl.palette[0] || "#FAF7F2";
+          const accentHex = tpl.palette[1] || "#7A2332";
+          const goldHex = tpl.palette[2] || "#C59B5F";
+          const darkBg = isDarkColor(bgHex);
+          const previewTextColor = darkBg ? goldHex : accentHex;
+
+          const preview = document.createElement("div");
+          preview.className = "card-preview";
+          preview.style.background =
+            "linear-gradient(135deg, " + bgHex + " 0%, " + (darkBg ? "#231c2b" : "#ffffff") + " 100%)";
+          preview.style.color = previewTextColor;
+
+          preview.innerHTML =
+            '<span class="preview-code">' +
+            tpl.code +
+            "</span>" +
+            '<div class="preview-initials">' +
+            tpl.previewLabel +
+            "</div>" +
+            '<span class="preview-sub">' +
+            tpl.previewSub +
+            "</span>" +
+            '<div class="palette-dots" aria-hidden="true">' +
+            tpl.palette
+              .map(function (c) {
+                return '<span class="palette-dot" style="background:' + c + '"></span>';
+              })
+              .join("") +
+            "</div>";
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+
+          const tierLabel = tpl.tier === "premium" ? "Premium" : "Standard";
+          const badgeClass =
+            tpl.tier === "premium" ? "tier-badge tier-badge--premium" : "tier-badge tier-badge--standard";
+
+          const featuresHtml = tpl.features
+            .map(function (feat) {
+              return "<li>" + feat + "</li>";
+            })
+            .join("");
+
+          body.innerHTML =
+            '<div class="card-top">' +
+            '<span class="' +
+            badgeClass +
+            '">' +
+            tierLabel +
+            "</span>" +
+            '<span class="card-price">' +
+            tpl.price +
+            "</span>" +
+            "</div>" +
+            '<h2 class="card-title"><span>' +
+            tpl.code +
+            "</span>" +
+            tpl.title +
+            "</h2>" +
+            '<ul class="feature-list">' +
+            featuresHtml +
+            "</ul>" +
+            '<div class="card-actions">' +
+            '<a class="btn btn-demo" href="' +
+            tpl.demoPath +
+            '">Live Demo</a>' +
+            '<a class="btn btn-whatsapp" href="' +
+            buildWhatsAppUrl(tpl) +
+            '" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>' +
+            "</div>";
+
+          card.appendChild(preview);
+          card.appendChild(body);
+          templateGrid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderTemplates(btn.getAttribute("data-filter"));
+        });
+      });
+
+      renderTemplates("all");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia &amp; Sebastian — Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (Calligraphy) & Cormorant Garamond (Editorial Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#0f0b0d",
+            burgundy: {
+              DEFAULT: "#3d0c14",
+              light: "#5a1420",
+              deep: "#24050a"
+            },
+            champagne: {
+              DEFAULT: "#d8c29d",
+              light: "#e8d5b5",
+              dark: "#b89f72"
+            },
+            ivory: {
+              DEFAULT: "#f6f1ea",
+              warm: "#efe7db"
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', "cursive"],
+            serif: ['"Cormorant Garamond"', "Georgia", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="cover-locked bg-obsidian text-ivory antialiased selection:bg-champagne/30 selection:text-champagne-light">
+
+  <!-- ==========================================
+       0. FULL-SCREEN "YOU ARE INVITED" TAP COVER
+  =========================================== -->
+  <div id="cover-overlay" class="cover-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="cover-card">
+      <p class="uppercase tracking-[0.34em] text-[11px] text-champagne-light/85 mb-4">
+        You Are Invited
+      </p>
+      <div
+        id="cover-initials"
+        class="mx-auto mb-5 w-16 h-16 rounded-full border border-champagne/60 bg-burgundy-deep/80 flex items-center justify-center font-script text-2xl text-champagne-light shadow-lg"
+      >
+        A &amp; S
+      </div>
+      <h2 id="cover-names" class="font-script text-4xl sm:text-5xl text-ivory mb-8 leading-tight">
+        Aurelia &amp; Sebastian
+      </h2>
+      <button
+        type="button"
+        id="open-invitation-btn"
+        class="w-full sm:w-auto px-9 py-3.5 rounded-full bg-gradient-to-r from-champagne-light via-champagne to-champagne-dark text-obsidian text-xs uppercase tracking-[0.24em] font-semibold shadow-[0_12px_32px_rgba(216,194,157,0.35)] hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 cursor-pointer"
+      >
+        Open Invitation
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FLOATING MINIMAL NAVIGATION
+  =========================================== -->
+  <nav
+    id="floating-nav"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-24px)] px-4 sm:px-5 py-2.5 rounded-full bg-obsidian/70 backdrop-blur-md border border-champagne/25 shadow-2xl transition-all duration-500 flex items-center gap-3.5 sm:gap-7 text-[10px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.22em] text-champagne-light/90 whitespace-nowrap opacity-0 pointer-events-none"
+  >
+    <a href="#hero" class="hover:text-ivory transition-colors">Home</a>
+    <a href="#details" class="hover:text-ivory transition-colors">Details</a>
+    <a href="#countdown" class="hover:text-ivory transition-colors">Countdown</a>
+    <a href="#events" class="hover:text-ivory transition-colors">Events</a>
+    <a href="#wishes" class="hover:text-ivory transition-colors">Wishes</a>
+  </nav>
+
+  <!-- ==========================================
+       1. CINEMATIC HERO LANDING (3D VIDEO + CURTAINS)
+  =========================================== -->
+  <section id="hero" class="relative h-screen w-full overflow-hidden flex items-start justify-center bg-obsidian">
+    <!-- Theatrical Illuminated Stage Backdrop (sits behind video; visible on desktop sides & fallback) -->
+    <div id="hero-stage" class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center_top,_#2d1016_0%,_#120608_55%,_#0a0506_100%)] pointer-events-none">
+      <div class="spotlight-left absolute inset-0 pointer-events-none"></div>
+      <div class="spotlight-right absolute inset-0 pointer-events-none"></div>
+      <div class="stage-floor-glow absolute bottom-[12%] left-1/2 -translate-x-1/2 w-[300px] sm:w-[460px] h-[56px] sm:h-[78px] rounded-[100%] border border-champagne/30"></div>
+    </div>
+
+    <!-- Primary 3D Couple Dance Video (populated from config.media.introVideo) -->
+    <video
+      id="hero-video"
+      class="absolute inset-0 w-full h-full object-cover object-center sm:object-contain z-[1]"
+      loop
+      muted
+      playsinline
+      webkit-playsinline
+      preload="auto"
+    ></video>
+
+    <!-- Real-Time 3D Couple & Golden Dust Canvas (renders 3D couple stage when MP4 is absent, and bokeh particles over video) -->
+    <canvas id="sparkle-canvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+
+    <!-- Subtle Top & Bottom Vignette for Crisp Typography over 3D Video -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-b from-obsidian/70 via-transparent to-obsidian/65 pointer-events-none"></div>
+
+    <!-- Overlaid Hero Typography (Positioned cleanly above the couple in upper negative space) -->
+    <div
+      id="hero-content"
+      class="relative z-20 text-center px-6 max-w-2xl mx-auto pt-20 sm:pt-20 md:pt-24 transition-all duration-700 opacity-0 translate-y-4"
+    >
+      <p id="hero-tagline" class="uppercase tracking-[0.34em] text-[10px] sm:text-xs text-champagne-light/90 mb-3 drop-shadow">
+        Together With Their Families
+      </p>
+      <h1
+        id="hero-names"
+        class="font-script text-5xl sm:text-7xl md:text-8xl text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] leading-tight"
+      >
+        Aurelia &amp; Sebastian
+      </h1>
+    </div>
+
+    <!-- 3D Velvet Curtain Panels -->
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <!-- Subtle Hero Controls -->
+    <div class="absolute bottom-5 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-2">
+      <button
+        type="button"
+        id="replay-btn"
+        class="px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.18em] border border-champagne/40 bg-obsidian/60 backdrop-blur-sm text-champagne-light hover:bg-champagne hover:text-obsidian transition-all duration-300 cursor-pointer"
+      >
+        Replay
+      </button>
+      <button
+        type="button"
+        id="music-toggle-btn"
+        class="hidden px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.18em] border border-champagne/40 bg-obsidian/60 backdrop-blur-sm text-champagne-light hover:bg-champagne hover:text-obsidian transition-all duration-300 cursor-pointer"
+      >
+        Sound: On
+      </button>
+    </div>
+
+    <div class="absolute bottom-5 right-4 sm:bottom-6 sm:right-6 z-40">
+      <a
+        href="#details"
+        id="skip-btn"
+        class="inline-block px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.18em] border border-champagne/40 bg-obsidian/60 backdrop-blur-sm text-champagne-light hover:bg-champagne hover:text-obsidian transition-all duration-300"
+      >
+        Skip Intro &rarr;
+      </a>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a
+      href="#details"
+      class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-2 text-champagne-light/85 hover:text-ivory transition-colors animate-scroll-cue"
+    >
+      <span class="text-[10px] uppercase tracking-[0.3em]">Scroll to explore</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- Delicate SVG Lace Trim Divider -->
+  <div class="w-full overflow-hidden leading-none bg-obsidian -mb-px">
+    <svg class="w-full h-6 sm:h-8 text-burgundy-deep" preserveAspectRatio="none" viewBox="0 0 1200 32" fill="currentColor">
+      <path d="M0,32 L0,16 Q25,0 50,16 T100,16 T150,16 T200,16 T250,16 T300,16 T350,16 T400,16 T450,16 T500,16 T550,16 T600,16 T650,16 T700,16 T750,16 T800,16 T850,16 T900,16 T950,16 T1000,16 T1050,16 T1100,16 T1150,16 T1200,16 L1200,32 Z" opacity="0.95" />
+      <path d="M0,20 Q25,6 50,20 T100,20 T150,20 T200,20 T250,20 T300,20 T350,20 T400,20 T450,20 T500,20 T550,20 T600,20 T650,20 T700,20 T750,20 T800,20 T850,20 T900,20 T950,20 T1000,20 T1050,20 T1100,20 T1150,20 T1200,20" fill="none" stroke="#d8c29d" stroke-opacity="0.35" stroke-width="1" />
+    </svg>
+  </div>
+
+  <!-- ==========================================
+       2. COUPLE DETAILS & INVITATION CARD
+  =========================================== -->
+  <section id="details" class="relative py-20 sm:py-32 px-4 sm:px-6 bg-velvet-silk overflow-hidden">
+    <div class="details-aura absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-champagne/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Ambient Floating Golden Sparkles on Second Page -->
+    <div class="details-particles pointer-events-none" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="max-w-3xl mx-auto relative z-10">
+      <!-- Ornate Envelope + Ivory Letter Container -->
+      <div class="reveal envelope-stage relative pt-8 sm:pt-12 pb-6 px-3 sm:px-6 envelope-body rounded-2xl border border-champagne/30 shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
+        <div class="flex items-center justify-center gap-3 mb-4 opacity-80">
+          <span class="h-px w-12 bg-champagne/50"></span>
+          <svg class="w-4 h-4 text-champagne envelope-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="h-px w-12 bg-champagne/50"></span>
+        </div>
+
+        <!-- Ivory Parchment Invitation Letter -->
+        <div class="letter-sheet bg-parchment text-obsidian rounded-xl px-5 py-10 sm:px-14 sm:py-16 shadow-2xl border border-champagne/40 text-center relative">
+          <div class="absolute inset-3 sm:inset-4 border border-champagne/45 rounded-lg pointer-events-none"></div>
+
+          <p class="letter-stagger uppercase tracking-[0.3em] text-[10px] sm:text-xs text-burgundy/80 mb-3" style="--d:1">
+            With Love &amp; Joy
+          </p>
+          <h2 class="letter-stagger font-script text-4xl sm:text-6xl text-burgundy mb-6 leading-tight" style="--d:2">
+            Dear family and friends
+          </h2>
+
+          <p id="invite-message" class="letter-stagger max-w-lg mx-auto text-base sm:text-xl text-obsidian/85 leading-relaxed font-light mb-8" style="--d:3">
+            We have waited for this evening for a long time and would love to spend it with the people we hold closest.
+          </p>
+
+          <div class="letter-stagger" style="--d:4">
+            <h3 id="invite-names" class="font-script text-4xl sm:text-6xl text-burgundy-light mb-2">
+              Aurelia &amp; Sebastian
+            </h3>
+            <p class="text-xs uppercase tracking-[0.28em] text-champagne-dark font-medium mb-8">
+              Invite you to celebrate their marriage
+            </p>
+          </div>
+
+          <div class="letter-stagger grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-lg mx-auto py-6 border-y border-champagne/40 mb-8 text-obsidian/80" style="--d:5">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-burgundy/75 mb-1">Daughter of</p>
+              <p id="bride-parents" class="text-lg font-medium">Lady Eleanor &amp; Mr. Arthur Vance</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-burgundy/75 mb-1">Son of</p>
+              <p id="groom-parents" class="text-lg font-medium">Mrs. Claire &amp; Dr. Julian Sterling</p>
+            </div>
+          </div>
+
+          <blockquote id="invite-quote" class="letter-stagger italic text-base sm:text-lg text-obsidian/70 max-w-md mx-auto" style="--d:6">
+            &ldquo;In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.&rdquo;
+          </blockquote>
+        </div>
+
+        <!-- Minimalist Wax Seal Badge -->
+        <div
+          id="wax-seal-initials"
+          class="wax-seal mx-auto -mt-5 relative z-20 w-12 h-12 rounded-full bg-gradient-to-br from-burgundy-light to-burgundy-deep border border-champagne/70 shadow-lg flex items-center justify-center text-champagne-light font-script text-xl"
+        >
+          A&amp;S
+        </div>
+      </div>
+
+      <!-- Interactive Scratch-to-Reveal Wedding Date Card -->
+      <div class="reveal scratch-reveal mt-16 max-w-sm mx-auto text-center">
+        <p class="uppercase tracking-[0.3em] text-[10px] sm:text-xs text-champagne/85 mb-2">A Special Reveal</p>
+        <h3 class="font-script text-4xl sm:text-5xl text-champagne-light mb-1">Scratch to Reveal</h3>
+        <p class="text-xs uppercase tracking-[0.24em] text-ivory/70 mb-6">Scratch the card to reveal the date</p>
+
+        <div class="scratch-card-frame rounded-2xl p-2 bg-gradient-to-br from-champagne/45 via-champagne/15 to-champagne/45 shadow-[0_24px_65px_rgba(0,0,0,0.65)]">
+          <div id="scratch-wrapper" class="scratch-wrapper relative rounded-xl overflow-hidden bg-parchment text-obsidian select-none">
+            <div id="scratch-underlay" class="scratch-underlay px-6 py-9 text-center relative">
+              <div class="absolute inset-2.5 border border-champagne/45 rounded-lg pointer-events-none"></div>
+              <p class="uppercase tracking-[0.28em] text-[10px] text-burgundy/80 mb-2">Save The Date</p>
+              <p id="scratch-reveal-date" class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy tracking-wide mb-2">
+                February 14, 2027
+              </p>
+              <p id="scratch-reveal-meta" class="text-xs uppercase tracking-[0.2em] text-champagne-dark font-medium">
+                4:00 PM Onwards &bull; Chicago, Illinois
+              </p>
+            </div>
+            <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Scratch card to reveal wedding date"></canvas>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            id="scratch-tap-reveal-btn"
+            class="text-[11px] uppercase tracking-[0.22em] text-champagne/75 hover:text-champagne-light underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Tap to reveal
+          </button>
+          <button
+            type="button"
+            id="scratch-reset-btn"
+            class="hidden text-[11px] uppercase tracking-[0.22em] text-champagne/80 hover:text-champagne-light underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Scratch Again
+          </button>
+        </div>
+      </div>
+
+      <!-- Save The Date Calendar Card -->
+      <div class="reveal calendar-reveal mt-16 max-w-sm mx-auto text-center">
+        <h3 class="font-script text-4xl sm:text-5xl text-champagne-light mb-1">Save the date</h3>
+        <p class="text-xs uppercase tracking-[0.28em] text-ivory/70 mb-6">Turn the page to our day</p>
+
+        <div class="calendar-card bg-parchment text-obsidian rounded-2xl p-6 sm:p-8 shadow-2xl border border-champagne/40">
+          <div class="flex items-center justify-between border-b border-champagne/40 pb-3 mb-4">
+            <span id="cal-month" class="font-serif text-2xl font-medium tracking-wider text-burgundy">February</span>
+            <span id="cal-year" class="text-sm uppercase tracking-[0.2em] text-champagne-dark font-medium">2027</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-[10px] uppercase tracking-widest text-obsidian/50 mb-2">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-sm sm:text-base font-light text-obsidian/80"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           LIVE WEDDING COUNTDOWN TIMER
+      =========================================== -->
+      <div id="countdown" class="reveal countdown-reveal mt-16 max-w-xl mx-auto text-center">
+        <p class="uppercase tracking-[0.32em] text-[11px] text-champagne/85 mb-2">Counting Down To Forever</p>
+        <h3 class="font-script text-4xl sm:text-5xl text-champagne-light mb-6">Until We Say &ldquo;I Do&rdquo;</h3>
+
+        <div
+          id="countdown-grid"
+          class="grid grid-cols-4 gap-2.5 sm:gap-4"
+        >
+          <div class="countdown-tile rounded-2xl border border-champagne/35 bg-obsidian/65 backdrop-blur-sm py-4 px-2 shadow-xl" style="--t:0">
+            <div id="cd-days" class="font-serif text-3xl sm:text-5xl font-medium text-champagne-light leading-none">00</div>
+            <div class="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-ivory/70">Days</div>
+          </div>
+          <div class="countdown-tile rounded-2xl border border-champagne/35 bg-obsidian/65 backdrop-blur-sm py-4 px-2 shadow-xl" style="--t:1">
+            <div id="cd-hours" class="font-serif text-3xl sm:text-5xl font-medium text-champagne-light leading-none">00</div>
+            <div class="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-ivory/70">Hours</div>
+          </div>
+          <div class="countdown-tile rounded-2xl border border-champagne/35 bg-obsidian/65 backdrop-blur-sm py-4 px-2 shadow-xl" style="--t:2">
+            <div id="cd-minutes" class="font-serif text-3xl sm:text-5xl font-medium text-champagne-light leading-none">00</div>
+            <div class="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-ivory/70">Mins</div>
+          </div>
+          <div class="countdown-tile rounded-2xl border border-champagne/35 bg-obsidian/65 backdrop-blur-sm py-4 px-2 shadow-xl" style="--t:3">
+            <div id="cd-seconds" class="font-serif text-3xl sm:text-5xl font-medium text-champagne-light leading-none">00</div>
+            <div class="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-ivory/70">Secs</div>
+          </div>
+        </div>
+        <p id="countdown-status" class="hidden mt-5 font-script text-3xl text-champagne-light"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delicate Lace Divider -->
+  <div class="w-full overflow-hidden leading-none bg-burgundy-deep -mb-px">
+    <svg class="w-full h-7 sm:h-9 text-obsidian" preserveAspectRatio="none" viewBox="0 0 1200 36" fill="currentColor">
+      <path d="M0,36 L0,18 Q30,0 60,18 T120,18 T180,18 T240,18 T300,18 T360,18 T420,18 T480,18 T540,18 T600,18 T660,18 T720,18 T780,18 T840,18 T900,18 T960,18 T1020,18 T1080,18 T1140,18 T1200,18 L1200,36 Z" />
+      <path d="M0,22 Q30,6 60,22 T120,22 T180,22 T240,22 T300,22 T360,22 T420,22 T480,22 T540,22 T600,22 T660,22 T720,22 T780,22 T840,22 T900,22 T960,22 T1020,22 T1080,22 T1140,22 T1200,22" fill="none" stroke="#d8c29d" stroke-opacity="0.4" stroke-width="1" />
+    </svg>
+  </div>
+
+  <!-- ==========================================
+       3. EVENTS & VENUE
+  =========================================== -->
+  <section id="events" class="relative py-20 sm:py-32 px-4 sm:px-6 bg-obsidian">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal text-center mb-12">
+        <p class="uppercase tracking-[0.35em] text-[11px] text-champagne/80 mb-2">The Celebration</p>
+        <h2 class="font-script text-6xl sm:text-7xl text-champagne-light leading-none">Where</h2>
+      </div>
+
+      <!-- Arched Venue Frame -->
+      <div class="reveal max-w-md sm:max-w-lg mx-auto text-center mb-20">
+        <div class="relative p-2.5 sm:p-3 arch-frame border border-champagne/35 bg-gradient-to-b from-champagne/15 to-transparent shadow-[0_24px_70px_rgba(0,0,0,0.8)] mb-8">
+          <div class="arch-frame overflow-hidden aspect-[4/5] bg-burgundy-deep relative group">
+            <img
+              id="venue-img"
+              src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80"
+              alt="Wedding Venue"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/24050a/d8c29d?text=Wedding+Venue';"
+              class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+        </div>
+
+        <h3 id="venue-name" class="font-serif text-3xl sm:text-4xl text-ivory tracking-wide mb-2">
+          The Hartwell Ballroom
+        </h3>
+        <p id="venue-address" class="text-sm sm:text-base tracking-[0.14em] uppercase text-champagne/80 mb-2">
+          48 Lakeshore Drive, Chicago, Illinois
+        </p>
+        <p id="venue-time" class="text-xs uppercase tracking-[0.22em] text-ivory/60 mb-7">
+          4:00 PM Onwards
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            id="directions-btn"
+            href="https://maps.google.com/?q=Chicago+Illinois"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-8 py-3 rounded-full bg-gradient-to-r from-champagne-light via-champagne to-champagne-dark text-obsidian text-xs uppercase tracking-[0.22em] font-semibold shadow-lg hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300"
+          >
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <!-- Editorial Events Timeline -->
+      <div class="reveal mt-20">
+        <div class="text-center mb-12">
+          <h3 class="font-script text-4xl sm:text-5xl text-champagne-light mb-2">Order of Events</h3>
+          <div class="w-16 h-px bg-champagne/45 mx-auto"></div>
+        </div>
+
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delicate Lace Divider into Wishes -->
+  <div class="w-full overflow-hidden leading-none bg-obsidian -mb-px">
+    <svg class="w-full h-6 sm:h-8 text-burgundy-deep" preserveAspectRatio="none" viewBox="0 0 1200 32" fill="currentColor">
+      <path d="M0,32 L0,16 Q25,0 50,16 T100,16 T150,16 T200,16 T250,16 T300,16 T350,16 T400,16 T450,16 T500,16 T550,16 T600,16 T650,16 T700,16 T750,16 T800,16 T850,16 T900,16 T950,16 T1000,16 T1050,16 T1100,16 T1150,16 T1200,16 L1200,32 Z" />
+    </svg>
+  </div>
+
+  <!-- ==========================================
+       4. WISHES FOR THE COUPLE (GUESTBOOK)
+  =========================================== -->
+  <section id="wishes" class="relative py-20 sm:py-32 px-4 sm:px-6 bg-velvet-silk">
+    <div class="max-w-3xl mx-auto">
+      <div class="reveal bg-parchment text-obsidian rounded-2xl shadow-[0_28px_80px_rgba(0,0,0,0.6)] border border-champagne/40 overflow-hidden">
+        <div class="h-4 bg-obsidian relative">
+          <div class="absolute inset-x-0 bottom-0 h-2 bg-[radial-gradient(circle_at_8px_0,_transparent_5px,_#f6f1ea_5.5px)] bg-[length:16px_16px]"></div>
+        </div>
+
+        <div class="px-5 py-10 sm:px-14 sm:py-16">
+          <div class="text-center mb-10">
+            <p class="uppercase tracking-[0.28em] text-[10px] sm:text-xs text-burgundy/80 mb-2">Guestbook</p>
+            <h2 class="font-script text-5xl sm:text-6xl text-burgundy leading-tight">Wishes for the Couple</h2>
+            <p id="wishes-subtitle" class="text-base sm:text-lg text-obsidian/70 mt-2 font-light">
+              Share a heartfelt blessing, favorite memory, or toast for Aurelia &amp; Sebastian.
+            </p>
+          </div>
+
+          <form id="wish-form" class="space-y-6 max-w-xl mx-auto">
+            <div>
+              <label for="guest-name" class="block text-xs uppercase tracking-[0.22em] text-burgundy font-semibold mb-2">
+                Your Name
+              </label>
+              <input
+                type="text"
+                id="guest-name"
+                name="guestName"
+                required
+                placeholder="e.g., Lady Clara Bennett"
+                class="w-full px-4 py-3.5 rounded-lg bg-white/75 border border-champagne/60 text-obsidian placeholder-obsidian/40 focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy transition-all text-base"
+              />
+            </div>
+
+            <div>
+              <label for="guest-wish" class="block text-xs uppercase tracking-[0.22em] text-burgundy font-semibold mb-2">
+                Your Wish
+              </label>
+              <textarea
+                id="guest-wish"
+                name="guestWish"
+                rows="4"
+                required
+                placeholder="Write your heartfelt message for the couple..."
+                class="w-full px-4 py-3.5 rounded-lg bg-white/75 border border-champagne/60 text-obsidian placeholder-obsidian/40 focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy transition-all text-base resize-y"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 text-center">
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-10 py-3.5 rounded-full bg-gradient-to-r from-burgundy to-burgundy-light text-ivory text-xs uppercase tracking-[0.25em] font-medium shadow-xl hover:-translate-y-0.5 hover:shadow-2xl hover:brightness-110 transition-all duration-300 cursor-pointer"
+              >
+                Send Your Wish
+              </button>
+            </div>
+          </form>
+
+          <div id="wish-toast" class="hidden mt-6 max-w-xl mx-auto px-5 py-3 rounded-xl bg-burgundy/10 border border-burgundy/25 text-burgundy text-center text-sm sm:text-base">
+            Thank you! Your wish has been added to the guestbook with love.
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal mt-16">
+        <div class="text-center mb-8">
+          <h3 class="font-script text-4xl text-champagne-light">Words of Love</h3>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-ivory/60 mt-1">From Our Dearest Guests</p>
+        </div>
+
+        <div id="wishes-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian border-t border-champagne/20 py-12 px-4 text-center">
+    <p id="footer-names" class="font-script text-4xl text-champagne-light mb-2">Aurelia &amp; Sebastian</p>
+    <p id="footer-meta" class="text-[11px] uppercase tracking-[0.3em] text-ivory/50 mb-4">
+      February 14, 2027 &bull; The Hartwell Ballroom
+    </p>
+    <a href="../../index.html" class="text-[10px] uppercase tracking-[0.25em] text-champagne/65 hover:text-champagne-light transition-colors">
+      Crafted by Acuriqs Studio
+    </a>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

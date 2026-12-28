@@ -1,0 +1,88 @@
+:root {
+  --bg: #151821;
+  --card: #1d2230;
+  --ink: #f4efe6;
+  --muted: #b5bccb;
+  --accent: #e5c384;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.scaffold-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  animation: fadeIn 0.9s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.back-pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 195, 132, 0.3);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.scaffold-card {
+  background: var(--card);
+  border: 1px solid rgba(229, 195, 132, 0.25);
+  border-radius: 22px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+.tier-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.initials { margin: 0 0 6px; color: var(--accent); font-weight: 700; }
+h1 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 2rem; }
+.tagline { margin: 0 0 12px; font-style: italic; color: var(--muted); }
+.parents { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
+.meta-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+.meta-box p { margin: 4px 0; }
+.countdown { font-weight: 700; color: var(--accent); margin-bottom: 16px; font-size: 0.92rem; }
+.schedule-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; text-align: left; }
+.schedule-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.86rem;
+}
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.btn-outline { border: 1px solid var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent); color: #151821; }
