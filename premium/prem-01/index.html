@@ -46,7 +46,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=4" />
 </head>
 <body class="cover-locked bg-obsidian text-ivory antialiased selection:bg-champagne/30 selection:text-champagne-light">
 
@@ -259,15 +259,15 @@
         </div>
       </div>
 
-      <!-- Interactive Scratch-to-Reveal Wedding Date Card -->
-      <div class="reveal scratch-reveal mt-16 max-w-sm mx-auto text-center">
+      <!-- Interactive Red Flowers Shake-to-Reveal Wedding Date Card -->
+      <div class="reveal flower-reveal mt-16 max-w-sm mx-auto text-center">
         <p class="uppercase tracking-[0.3em] text-[10px] sm:text-xs text-champagne/85 mb-2">A Special Reveal</p>
-        <h3 class="font-script text-4xl sm:text-5xl text-champagne-light mb-1">Scratch to Reveal</h3>
-        <p class="text-xs uppercase tracking-[0.24em] text-ivory/70 mb-6">Scratch the card to reveal the date</p>
+        <h3 class="font-script text-4xl sm:text-5xl text-champagne-light mb-1">Shake to Reveal</h3>
+        <p class="text-xs uppercase tracking-[0.22em] text-ivory/70 mb-6">Shake your phone or swipe the red flowers to reveal the date</p>
 
-        <div class="scratch-card-frame rounded-2xl p-2 bg-gradient-to-br from-champagne/45 via-champagne/15 to-champagne/45 shadow-[0_24px_65px_rgba(0,0,0,0.65)]">
-          <div id="scratch-wrapper" class="scratch-wrapper relative rounded-xl overflow-hidden bg-parchment text-obsidian select-none">
-            <div id="scratch-underlay" class="scratch-underlay px-6 py-9 text-center relative">
+        <div id="flower-card-frame" class="flower-card-frame rounded-2xl p-2 bg-gradient-to-br from-champagne/45 via-champagne/15 to-champagne/45 shadow-[0_24px_65px_rgba(0,0,0,0.65)]">
+          <div id="flower-wrapper" class="flower-wrapper relative rounded-xl overflow-hidden bg-parchment text-obsidian select-none" style="background-color: #f6f1ea;">
+            <div id="flower-underlay" class="flower-underlay px-6 py-10 text-center relative">
               <div class="absolute inset-2.5 border border-champagne/45 rounded-lg pointer-events-none"></div>
               <p class="uppercase tracking-[0.28em] text-[10px] text-burgundy/80 mb-2">Save The Date</p>
               <p id="scratch-reveal-date" class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy tracking-wide mb-2">
@@ -277,24 +277,29 @@
                 4:00 PM Onwards &bull; Chicago, Illinois
               </p>
             </div>
-            <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Scratch card to reveal wedding date"></canvas>
+            <canvas id="flower-canvas" class="flower-canvas" aria-label="Red flowers covering wedding date — shake or swipe to reveal"></canvas>
+            <div id="flower-prompt" class="flower-prompt pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4">
+              <span class="px-4 py-2 rounded-full bg-obsidian/70 backdrop-blur-sm border border-champagne/45 text-[11px] uppercase tracking-[0.2em] text-champagne-light shadow-xl">
+                Shake to Reveal Date
+              </span>
+            </div>
           </div>
         </div>
 
         <div class="mt-4 flex items-center justify-center gap-4">
           <button
             type="button"
-            id="scratch-tap-reveal-btn"
-            class="text-[11px] uppercase tracking-[0.22em] text-champagne/75 hover:text-champagne-light underline underline-offset-4 transition-colors cursor-pointer"
+            id="shake-flowers-btn"
+            class="px-5 py-2 rounded-full border border-champagne/45 bg-obsidian/55 text-[11px] uppercase tracking-[0.22em] text-champagne-light hover:bg-champagne hover:text-obsidian transition-all duration-300 cursor-pointer"
           >
-            Tap to reveal
+            Shake Flowers
           </button>
           <button
             type="button"
-            id="scratch-reset-btn"
+            id="reset-flowers-btn"
             class="hidden text-[11px] uppercase tracking-[0.22em] text-champagne/80 hover:text-champagne-light underline underline-offset-4 transition-colors cursor-pointer"
           >
-            Scratch Again
+            Bloom Again
           </button>
         </div>
       </div>
@@ -512,6 +517,6 @@
   </footer>
 
   <script src="./config.js"></script>
-  <script src="./script.js"></script>
+  <script src="./script.js?v=4"></script>
 </body>
 </html>

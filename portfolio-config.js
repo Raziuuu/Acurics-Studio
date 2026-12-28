@@ -3,7 +3,7 @@ window.PORTFOLIO_CONFIG = {
     name: "Acuriqs Studio",
     tagline: "Bespoke Digital Wedding Invitations",
     subtitle:
-      "Mobile-first, interactive wedding invitations crafted for modern celebrations. Instant delivery, live countdowns, Google Maps integration, and one-tap WhatsApp RSVP.",
+      "Mobile-first, interactive wedding invitations crafted for modern celebrations. Instant delivery, live countdowns, event schedules, and Google Maps integration.",
     whatsappNumber: "918904050147",
     currency: "₹"
   },
@@ -47,7 +47,7 @@ window.PORTFOLIO_CONFIG = {
       features: [
         "Smooth botanical fade-in",
         "Live countdown timer",
-        "One-tap WhatsApp RSVP"
+        "Event schedule & venue map"
       ]
     },
     {
@@ -92,7 +92,7 @@ window.PORTFOLIO_CONFIG = {
       features: [
         "Traditional arch intro",
         "Multi-ceremony schedule",
-        "Instant WhatsApp RSVP"
+        "Google Maps directions"
       ]
     },
     {
@@ -137,7 +137,7 @@ window.PORTFOLIO_CONFIG = {
       features: [
         "Slow-motion couple showcase",
         "Synced ambient soundtrack",
-        "Live countdown & RSVP"
+        "Live countdown & venue map"
       ]
     }
   ]

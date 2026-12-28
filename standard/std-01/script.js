@@ -2,7 +2,7 @@
   const cfg = window.INVITATION_CONFIG;
   if (!cfg) return;
 
-  const { couple, event, schedule, media, contact } = cfg;
+  const { couple, event, schedule, media } = cfg;
 
   // Populate document title & couple details
   document.title = couple.bride + " & " + couple.groom + " | Wedding Invitation";
@@ -49,19 +49,6 @@
     row.appendChild(time);
     scheduleList.appendChild(row);
   });
-
-  // Populate WhatsApp RSVP link
-  const rsvpBtn = document.getElementById("rsvpBtn");
-  const rsvpMsg = encodeURIComponent(
-    "Hello! I am delighted to RSVP for the wedding of " +
-      couple.bride +
-      " & " +
-      couple.groom +
-      " on " +
-      event.displayDate +
-      "."
-  );
-  rsvpBtn.href = "https://wa.me/" + contact.rsvpPhone + "?text=" + rsvpMsg;
 
   // Lightweight opening curtain animation
   const curtain = document.getElementById("introCurtain");

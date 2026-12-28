@@ -1,7 +1,7 @@
 (function () {
   const cfg = window.INVITATION_CONFIG;
   if (!cfg) return;
-  const { couple, event, schedule, contact } = cfg;
+  const { couple, event, schedule } = cfg;
 
   document.title = couple.bride + " & " + couple.groom + " | Wedding Invitation";
   document.getElementById("coupleInitials").textContent = couple.initials;
@@ -13,11 +13,6 @@
   document.getElementById("eventTime").textContent = event.time;
   document.getElementById("venueInfo").textContent = event.venueName + " • " + event.city;
   document.getElementById("mapLinkBtn").href = event.mapLink || "#";
-
-  const rsvpMsg = encodeURIComponent(
-    "Hello! Confirming RSVP for " + couple.bride + " & " + couple.groom + " (" + event.displayDate + ")."
-  );
-  document.getElementById("rsvpBtn").href = "https://wa.me/" + contact.rsvpPhone + "?text=" + rsvpMsg;
 
   const list = document.getElementById("scheduleList");
   (schedule || []).forEach(function (item) {

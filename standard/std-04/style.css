@@ -73,7 +73,7 @@ h1 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 2rem; }
   background: rgba(255, 255, 255, 0.04);
   font-size: 0.86rem;
 }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .btn {
   display: inline-flex;
   align-items: center;

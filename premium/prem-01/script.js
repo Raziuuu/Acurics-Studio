@@ -8,18 +8,15 @@
   const SEEDED_WISHES = [
     {
       name: "Lady Clara Bennett",
-      wish: "May your marriage be filled with quiet mornings, endless laughter, and a love that deepens with every passing season.",
-      date: "December 2026"
+      wish: "May your marriage be filled with quiet mornings, endless laughter, and a love that deepens with every passing season."
     },
     {
       name: "Julian & Margot",
-      wish: "Watching the two of you together is pure magic. We cannot wait to raise a glass under the chandeliers!",
-      date: "December 2026"
+      wish: "Watching the two of you together is pure magic. We cannot wait to raise a glass under the chandeliers!"
     },
     {
       name: "Dr. Evelyn Harper",
-      wish: "Wishing you both a lifetime of grand adventures, warm candlelight, and unwavering grace side by side.",
-      date: "December 2026"
+      wish: "Wishing you both a lifetime of grand adventures, warm candlelight, and unwavering grace side by side."
     }
   ];
 
@@ -435,168 +432,389 @@
   }
 
   /**
-   * 3b. Interactive Gold-Foil Scratch Card to Reveal Wedding Date
+   * 3b. Interactive Red Flowers Shake-to-Reveal Date Card
    */
-  function initScratchCard() {
-    const wrapper = document.getElementById("scratch-wrapper");
-    const canvas = document.getElementById("scratch-canvas");
-    const underlay = document.getElementById("scratch-underlay");
-    const tapRevealBtn = document.getElementById("scratch-tap-reveal-btn");
-    const resetBtn = document.getElementById("scratch-reset-btn");
+  function initFlowerReveal() {
+    const cardFrame = document.getElementById("flower-card-frame");
+    const wrapper = document.getElementById("flower-wrapper");
+    const canvas = document.getElementById("flower-canvas");
+    const underlay = document.getElementById("flower-underlay");
+    const promptBadge = document.getElementById("flower-prompt");
+    const shakeBtn = document.getElementById("shake-flowers-btn");
+    const resetBtn = document.getElementById("reset-flowers-btn");
     if (!wrapper || !canvas) return;
 
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    let isDrawing = false;
+    const ctx = canvas.getContext("2d");
+    const crimsonPalette = [
+      "#7a0d1b",
+      "#991224",
+      "#b5192e",
+      "#c9233a",
+      "#630914",
+      "#8a1020",
+      "#d42f46"
+    ];
+
+    let width = 340;
+    let height = 176;
+    let dpr = 1;
+    let blooms = [];
     let isRevealed = false;
-    let lastPt = null;
-    let strokeCounter = 0;
+    let isAnimating = false;
+    let rafId = null;
+    let time = 0;
 
-    function paintFoil() {
+    function buildFlowerBed() {
       const rect = wrapper.getBoundingClientRect();
-      const w = Math.max(rect.width, 280);
-      const h = Math.max(rect.height, 156);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(rect.width, 280);
+      height = Math.max(rect.height, 176);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
 
-      // Brushed champagne-gold foil background
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#b89f72");
-      grad.addColorStop(0.28, "#e8d5b5");
-      grad.addColorStop(0.5, "#d4b886");
-      grad.addColorStop(0.75, "#efe0c4");
-      grad.addColorStop(1, "#a98c5c");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      blooms = [];
 
-      // Subtle metallic shimmer lines
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
-      ctx.lineWidth = 1;
-      for (let x = -h; x < w + h; x += 14) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + h * 0.5, h);
-        ctx.stroke();
+      // Dense grid + organic jitter so red flowers & petals completely cover the date
+      const cols = 10;
+      const rows = 5;
+      for (let r = 0; r <= rows; r++) {
+        for (let c = 0; c <= cols; c++) {
+          const x = (c / cols) * width + (Math.random() - 0.5) * 26;
+          const y = (r / rows) * height + (Math.random() - 0.5) * 22;
+          const isRose = (r + c) % 2 === 0 || Math.random() > 0.45;
+          blooms.push({
+            x: x,
+            y: y,
+            vx: 0,
+            vy: 0,
+            rot: Math.random() * Math.PI * 2,
+            vrot: 0,
+            size: isRose ? 26 + Math.random() * 14 : 18 + Math.random() * 12,
+            kind: isRose ? "rose" : "petal",
+            color: crimsonPalette[Math.floor(Math.random() * crimsonPalette.length)],
+            accent: crimsonPalette[Math.floor(Math.random() * crimsonPalette.length)],
+            phase: Math.random() * Math.PI * 2,
+            alpha: 1,
+            scattered: false
+          });
+        }
       }
 
-      // Inner luxury border
-      ctx.strokeStyle = "rgba(61, 12, 20, 0.35)";
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(10, 10, w - 20, h - 20);
-
-      // Foil prompt label
-      ctx.fillStyle = "#3d0c14";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = '600 13px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText("✦  SCRATCH HERE  ✦", w / 2, h / 2 - 11);
-      ctx.font = 'italic 15px "Cormorant Garamond", Georgia, serif';
-      ctx.fillStyle = "rgba(61, 12, 20, 0.8)";
-      ctx.fillText("to reveal our wedding date", w / 2, h / 2 + 13);
+      // Extra lush top-layer petals to ensure zero gaps over text
+      for (let i = 0; i < 42; i++) {
+        blooms.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: 0,
+          vy: 0,
+          rot: Math.random() * Math.PI * 2,
+          vrot: 0,
+          size: 16 + Math.random() * 14,
+          kind: i % 5 === 0 ? "leaf" : "petal",
+          color: i % 5 === 0 ? "#2e4729" : crimsonPalette[Math.floor(Math.random() * crimsonPalette.length)],
+          accent: "#e8d5b5",
+          phase: Math.random() * Math.PI * 2,
+          alpha: 1,
+          scattered: false
+        });
+      }
     }
 
-    function revealDateCard() {
-      if (isRevealed) return;
-      isRevealed = true;
-      canvas.classList.add("is-cleared");
-      underlay.classList.add("is-revealed");
-      tapRevealBtn.classList.add("hidden");
-      resetBtn.classList.remove("hidden");
-    }
-
-    function resetScratchCard() {
-      isRevealed = false;
-      isDrawing = false;
-      lastPt = null;
-      strokeCounter = 0;
-      canvas.classList.remove("is-cleared");
-      underlay.classList.remove("is-revealed");
-      resetBtn.classList.add("hidden");
-      tapRevealBtn.classList.remove("hidden");
-      paintFoil();
-    }
-
-    function getPoint(e) {
-      const rect = canvas.getBoundingClientRect();
-      return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top
-      };
-    }
-
-    function scratchTo(pt) {
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 36;
+    function drawPetal(item, swayX, swayY) {
+      ctx.save();
+      ctx.translate(item.x + swayX, item.y + swayY);
+      ctx.rotate(item.rot);
+      ctx.globalAlpha = item.alpha;
 
       ctx.beginPath();
-      if (lastPt) {
-        ctx.moveTo(lastPt.x, lastPt.y);
-        ctx.lineTo(pt.x, pt.y);
-      } else {
-        ctx.moveTo(pt.x - 0.1, pt.y);
-        ctx.lineTo(pt.x, pt.y);
-      }
+      const s = item.size;
+      ctx.moveTo(0, -s * 0.6);
+      ctx.bezierCurveTo(s * 0.75, -s * 0.45, s * 0.8, s * 0.5, 0, s * 0.75);
+      ctx.bezierCurveTo(-s * 0.8, s * 0.5, -s * 0.75, -s * 0.45, 0, -s * 0.6);
+      ctx.fillStyle = item.color;
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(255, 220, 220, 0.16)";
+      ctx.lineWidth = 0.8;
       ctx.stroke();
-      lastPt = pt;
+      ctx.restore();
     }
 
-    function checkClearedRatio() {
-      if (isRevealed) return;
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let transparent = 0;
-      let sampled = 0;
-      const step = 16 * 4;
-      for (let i = 3; i < data.length; i += step) {
-        sampled++;
-        if (data[i] < 128) transparent++;
+    function drawRose(item, swayX, swayY) {
+      ctx.save();
+      ctx.translate(item.x + swayX, item.y + swayY);
+      ctx.rotate(item.rot);
+      ctx.globalAlpha = item.alpha;
+
+      const s = item.size;
+      // Outer ring of 5 lush rose petals
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i / 5) * Math.PI * 2);
+        ctx.beginPath();
+        ctx.ellipse(0, -s * 0.34, s * 0.36, s * 0.44, 0, 0, Math.PI * 2);
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(40, 4, 10, 0.35)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
       }
-      if (sampled > 0 && transparent / sampled >= 0.42) {
-        revealDateCard();
+
+      // Inner curled petals
+      for (let i = 0; i < 4; i++) {
+        ctx.save();
+        ctx.rotate((i / 4) * Math.PI * 2 + 0.4);
+        ctx.beginPath();
+        ctx.ellipse(0, -s * 0.18, s * 0.22, s * 0.28, 0, 0, Math.PI * 2);
+        ctx.fillStyle = item.accent;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Deep velvety center + subtle gold stamen spark
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.14, 0, Math.PI * 2);
+      ctx.fillStyle = "#3f060e";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.05, 0, Math.PI * 2);
+      ctx.fillStyle = "#e8d5b5";
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawLeaf(item, swayX, swayY) {
+      ctx.save();
+      ctx.translate(item.x + swayX, item.y + swayY);
+      ctx.rotate(item.rot);
+      ctx.globalAlpha = item.alpha * 0.85;
+      const s = item.size;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.65);
+      ctx.quadraticCurveTo(s * 0.5, 0, 0, s * 0.65);
+      ctx.quadraticCurveTo(-s * 0.5, 0, 0, -s * 0.65);
+      ctx.fillStyle = item.color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderFrame() {
+      time += 0.03;
+      ctx.clearRect(0, 0, width, height);
+
+      // Soft crimson backdrop veil while unrevealed so no text shows through tiny gaps
+      let scatteredCount = 0;
+      for (const b of blooms) {
+        if (b.scattered) scatteredCount++;
+      }
+      const scatterRatio = blooms.length ? scatteredCount / blooms.length : 1;
+      if (scatterRatio < 0.72) {
+        ctx.fillStyle = "rgba(74, 8, 18, " + (1 - scatterRatio / 0.72).toFixed(2) + ")";
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      let anyMoving = false;
+      for (const b of blooms) {
+        if (b.scattered) {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.16; // gentle gravity
+          b.vx *= 0.99;
+          b.rot += b.vrot;
+          b.alpha -= 0.015;
+          if (b.alpha > 0.02) anyMoving = true;
+        }
+
+        if (b.alpha <= 0.02) continue;
+        const swayX = b.scattered ? 0 : Math.sin(time + b.phase) * 1.4;
+        const swayY = b.scattered ? 0 : Math.cos(time * 0.9 + b.phase) * 1.1;
+
+        if (b.kind === "rose") {
+          drawRose(b, swayX, swayY);
+        } else if (b.kind === "leaf") {
+          drawLeaf(b, swayX, swayY);
+        } else {
+          drawPetal(b, swayX, swayY);
+        }
+      }
+
+      if (!isRevealed && scatterRatio >= 0.62) {
+        completeReveal();
+      }
+
+      if (!isRevealed || anyMoving) {
+        rafId = requestAnimationFrame(renderFrame);
+      } else {
+        isAnimating = false;
+        canvas.classList.add("is-cleared");
+      }
+    }
+
+    function ensureAnimating() {
+      if (!isAnimating) {
+        isAnimating = true;
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    }
+
+    function completeReveal() {
+      if (isRevealed) return;
+      isRevealed = true;
+      promptBadge.classList.add("is-hidden");
+      underlay.classList.add("is-revealed");
+      shakeBtn.classList.add("hidden");
+      resetBtn.classList.remove("hidden");
+
+      // Scatter any remaining flowers gracefully
+      for (const b of blooms) {
+        if (!b.scattered) {
+          b.scattered = true;
+          const angle = Math.atan2(b.y - height / 2, b.x - width / 2) + (Math.random() - 0.5) * 0.8;
+          const speed = 2.6 + Math.random() * 4.5;
+          b.vx = Math.cos(angle) * speed;
+          b.vy = Math.sin(angle) * speed - 2.2;
+          b.vrot = (Math.random() - 0.5) * 0.18;
+        }
+      }
+      ensureAnimating();
+    }
+
+    function triggerShakeReveal() {
+      if (isRevealed) return;
+      cardFrame.classList.remove("is-shaking");
+      void cardFrame.offsetWidth;
+      cardFrame.classList.add("is-shaking");
+      promptBadge.classList.add("is-hidden");
+
+      for (const b of blooms) {
+        b.scattered = true;
+        const angle = Math.atan2(b.y - height / 2, b.x - width / 2) + (Math.random() - 0.5) * 1.1;
+        const speed = 3 + Math.random() * 5.5;
+        b.vx = Math.cos(angle) * speed;
+        b.vy = Math.sin(angle) * speed - 2.8;
+        b.vrot = (Math.random() - 0.5) * 0.22;
+      }
+
+      isRevealed = true;
+      underlay.classList.add("is-revealed");
+      shakeBtn.classList.add("hidden");
+      resetBtn.classList.remove("hidden");
+      ensureAnimating();
+    }
+
+    function resetFlowers() {
+      if (rafId) cancelAnimationFrame(rafId);
+      isAnimating = false;
+      isRevealed = false;
+      canvas.classList.remove("is-cleared");
+      underlay.classList.remove("is-revealed");
+      promptBadge.classList.remove("is-hidden");
+      resetBtn.classList.add("hidden");
+      shakeBtn.classList.remove("hidden");
+      buildFlowerBed();
+      ensureAnimating();
+    }
+
+    // Swipe / pointer scatter across the flowers
+    let isPointerDown = false;
+    function scatterNear(clientX, clientY, boost) {
+      if (isRevealed) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      let hit = false;
+
+      for (const b of blooms) {
+        if (b.scattered) continue;
+        const dx = b.x - px;
+        const dy = b.y - py;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 58) {
+          b.scattered = true;
+          hit = true;
+          const nx = dist > 1 ? dx / dist : Math.random() - 0.5;
+          const ny = dist > 1 ? dy / dist : -1;
+          const speed = (2.5 + Math.random() * 3.5) * (boost || 1);
+          b.vx = nx * speed + (Math.random() - 0.5) * 2;
+          b.vy = ny * speed - 1.8;
+          b.vrot = (Math.random() - 0.5) * 0.2;
+        }
+      }
+
+      if (hit) {
+        promptBadge.classList.add("is-hidden");
+        ensureAnimating();
       }
     }
 
     canvas.addEventListener("pointerdown", function (e) {
-      if (isRevealed) return;
-      isDrawing = true;
-      lastPt = null;
-      if (canvas.setPointerCapture) {
-        try {
-          canvas.setPointerCapture(e.pointerId);
-        } catch (_) {}
-      }
-      scratchTo(getPoint(e));
+      isPointerDown = true;
+      scatterNear(e.clientX, e.clientY, 1.25);
     });
 
     canvas.addEventListener("pointermove", function (e) {
-      if (!isDrawing || isRevealed) return;
-      scratchTo(getPoint(e));
-      strokeCounter++;
-      if (strokeCounter % 6 === 0) {
-        checkClearedRatio();
+      if (isPointerDown || e.pointerType === "mouse") {
+        scatterNear(e.clientX, e.clientY, 1);
       }
     });
 
-    function endScratch() {
-      if (!isDrawing) return;
-      isDrawing = false;
-      lastPt = null;
-      checkClearedRatio();
+    window.addEventListener("pointerup", function () {
+      isPointerDown = false;
+    });
+
+    // Real mobile accelerometer shake detection
+    let lastAccel = null;
+    let lastShakeTime = 0;
+
+    function handleMotion(e) {
+      if (isRevealed) return;
+      const acc = e.accelerationIncludingGravity || e.acceleration;
+      if (!acc || acc.x === null) return;
+
+      if (lastAccel) {
+        const delta =
+          Math.abs(acc.x - lastAccel.x) +
+          Math.abs(acc.y - lastAccel.y) +
+          Math.abs(acc.z - lastAccel.z);
+
+        const now = Date.now();
+        if (delta > 16 && now - lastShakeTime > 500) {
+          lastShakeTime = now;
+          triggerShakeReveal();
+        }
+      }
+      lastAccel = { x: acc.x, y: acc.y, z: acc.z };
     }
 
-    canvas.addEventListener("pointerup", endScratch);
-    canvas.addEventListener("pointercancel", endScratch);
-    tapRevealBtn.addEventListener("click", revealDateCard);
-    resetBtn.addEventListener("click", resetScratchCard);
+    if ("DeviceMotionEvent" in window) {
+      window.addEventListener("devicemotion", handleMotion, { passive: true });
+    }
 
-    paintFoil();
+    shakeBtn.addEventListener("click", function () {
+      if (
+        typeof DeviceMotionEvent !== "undefined" &&
+        typeof DeviceMotionEvent.requestPermission === "function"
+      ) {
+        DeviceMotionEvent.requestPermission().catch(function () {});
+      }
+      triggerShakeReveal();
+    });
+
+    resetBtn.addEventListener("click", resetFlowers);
+
+    buildFlowerBed();
+    ensureAnimating();
+
     if ("ResizeObserver" in window) {
       const ro = new ResizeObserver(function () {
-        if (!isRevealed) paintFoil();
+        if (!isRevealed) {
+          buildFlowerBed();
+        }
       });
       ro.observe(wrapper);
     }
@@ -672,16 +890,13 @@
     list.innerHTML = wishes
       .map(function (item) {
         return (
-          '<article class="bg-parchment/95 text-obsidian rounded-xl p-6 border border-champagne/40 shadow-lg flex flex-col justify-between">' +
+          '<article class="bg-ivory bg-parchment text-obsidian rounded-xl p-6 border border-champagne/40 shadow-lg flex flex-col justify-between" style="background-color: #f6f1ea; color: #0f0b0d;">' +
           '<p class="italic text-lg text-obsidian/85 leading-relaxed mb-4">&ldquo;' +
           escapeHtml(item.wish) +
           "&rdquo;</p>" +
           '<div class="flex items-center justify-between border-t border-champagne/35 pt-3">' +
           '<span class="font-medium text-burgundy tracking-wide">' +
           escapeHtml(item.name) +
-          "</span>" +
-          '<span class="text-[10px] uppercase tracking-[0.2em] text-obsidian/50">' +
-          escapeHtml(item.date || "Just now") +
           "</span>" +
           "</div>" +
           "</article>"
@@ -701,11 +916,7 @@
       if (!name || !wish) return;
 
       const wishes = loadWishes();
-      const dateStr = new Date().toLocaleDateString("en-US", {
-        month: "short",
-        year: "numeric"
-      });
-      wishes.unshift({ name: name, wish: wish, date: dateStr });
+      wishes.unshift({ name: name, wish: wish });
       saveWishes(wishes);
       renderWishes();
 
@@ -740,7 +951,7 @@
   // Boot
   initConfig();
   init3DStageCanvas();
-  initScratchCard();
+  initFlowerReveal();
   initCountdown();
   renderWishes();
   initWishForm();
