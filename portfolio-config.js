@@ -22,13 +22,13 @@ window.PORTFOLIO_CONFIG = {
   templates: [
     {
       code: "STD-01",
-      title: "Royal Ivory",
+      title: "Midnight Gold",
       tier: "standard",
       price: "₹3,000",
       demoPath: "./standard/std-01/index.html",
-      palette: ["#FDF9F3", "#8B2635", "#C59B5F"],
+      palette: ["#090F1C", "#E7D391", "#F5EED9"],
       previewLabel: "A & R",
-      previewSub: "Ivory & Champagne",
+      previewSub: "Midnight & Champagne",
       features: [
         "Wax-seal envelope reveal",
         "Live wedding countdown",
