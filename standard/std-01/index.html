@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&family=Pinyon+Script&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./style.css" />
@@ -15,139 +15,270 @@
 <body class="is-locked">
   <a href="#main-invitation" class="skip-link">Skip to invitation</a>
 
-  <div class="celestial-backdrop" aria-hidden="true"></div>
+  <!-- Ambient Golden Starlight Particles Canvas -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
 
-  <!-- Lightweight Envelope Opening Reveal -->
+  <!-- Delicate Botanical Gold Corner Sprigs -->
+  <svg class="corner-sprig corner-sprig--tl" viewBox="0 0 64 96" fill="none" aria-hidden="true">
+    <path d="M12 8 C18 32, 26 56, 46 86" stroke="currentColor" stroke-width="1" />
+    <path d="M16 24 C28 18, 34 22, 24 32" stroke="currentColor" stroke-width="1" />
+    <path d="M22 42 C10 38, 8 48, 22 48" stroke="currentColor" stroke-width="1" />
+    <path d="M32 58 C44 52, 48 60, 34 66" stroke="currentColor" stroke-width="1" />
+  </svg>
+  <svg class="corner-sprig corner-sprig--br" viewBox="0 0 64 96" fill="none" aria-hidden="true">
+    <path d="M12 8 C18 32, 26 56, 46 86" stroke="currentColor" stroke-width="1" />
+    <path d="M16 24 C28 18, 34 22, 24 32" stroke="currentColor" stroke-width="1" />
+    <path d="M22 42 C10 38, 8 48, 22 48" stroke="currentColor" stroke-width="1" />
+    <path d="M32 58 C44 52, 48 60, 34 66" stroke="currentColor" stroke-width="1" />
+  </svg>
+
+  <!-- 1. Animated Navy Envelope + Gold Wax Seal + Ivory Card Overlay -->
   <div
     class="envelope-overlay"
     id="envelopeOverlay"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="envelopeTitle"
+    aria-labelledby="envNames"
   >
-    <div class="envelope-card">
-      <p class="envelope-eyebrow">You Are Invited</p>
-      <h2 class="envelope-names" id="envelopeTitle">Anees &amp; Rana</h2>
-      <button
-        type="button"
-        class="wax-seal-btn"
-        id="openEnvelopeBtn"
-        aria-label="Open wedding invitation"
-      >
-        <span class="wax-seal-initials" id="envelopeInitials" aria-hidden="true">A &amp; R</span>
-        <span class="wax-seal-action">Open</span>
-      </button>
-    </div>
+    <button
+      type="button"
+      class="envelope-trigger"
+      id="openEnvelopeBtn"
+      aria-label="Tap to open wedding invitation"
+    >
+      <div class="envelope-box">
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+
+        <div class="envelope-inner-card">
+          <p class="inner-card-kicker">You Are Invited</p>
+          <p class="inner-card-names" id="innerCardNames">Rayyan &amp; Alisha</p>
+        </div>
+
+        <div class="envelope-front">
+          <p class="env-kicker">A Celebration of Love</p>
+          <p class="env-names" id="envNames">Rayyan &amp; Alisha</p>
+          <div class="env-rule" aria-hidden="true"></div>
+          <p class="env-date" id="envDate">18 April 2027</p>
+        </div>
+
+        <div class="gold-seal" aria-hidden="true"></div>
+      </div>
+
+      <span class="tap-open-label">Tap to open</span>
+    </button>
   </div>
 
-  <!-- Top Navigation & Controls -->
-  <header class="top-bar">
-    <a href="../../index.html" class="pill-control">&larr; Studio</a>
-    <div class="utility-actions">
-      <button type="button" class="pill-control" id="replayBtn">Replay</button>
-      <button
-        type="button"
-        class="pill-control"
-        id="musicToggle"
-        hidden
-        aria-pressed="false"
-        aria-label="Toggle background music"
-      >
-        Music: Off
-      </button>
-    </div>
-  </header>
+  <!-- Floating Back & Audio Controls -->
+  <a href="../../index.html" class="studio-back-link">&larr; Studio</a>
+  <div class="floating-controls">
+    <button
+      type="button"
+      class="icon-fab"
+      id="replayBtn"
+      title="Replay Envelope"
+      aria-label="Replay envelope opening animation"
+    >
+      &#8634;
+    </button>
+    <button
+      type="button"
+      class="icon-fab"
+      id="musicToggle"
+      hidden
+      aria-pressed="false"
+      title="Toggle Music"
+      aria-label="Toggle background music"
+    >
+      &#9835;
+    </button>
+  </div>
 
-  <main id="main-invitation" class="invite-shell">
-    <article class="invitation-card">
-      <!-- Hero Section -->
-      <section class="card-section reveal-on-scroll is-visible" aria-labelledby="coupleHeading">
-        <p class="eyebrow">Wedding Invitation</p>
-        <div class="monogram-badge" id="coupleInitials" aria-hidden="true">A &amp; R</div>
-        <h1 class="couple-names" id="coupleHeading">
-          <span id="brideName">Anees</span>
-          <span class="couple-ampersand" aria-hidden="true">&amp;</span>
-          <span id="groomName">Rana</span>
+  <main id="main-invitation" class="page-main">
+    <!-- 2. Celestial Hero Section -->
+    <section class="hero-section" aria-labelledby="heroCouple">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner reveal-on-scroll is-visible">
+        <p class="arabic-blessing" id="arabicLine" dir="rtl" lang="ar" hidden></p>
+        <p class="arabic-translation" id="arabicTranslation" hidden></p>
+        <p class="eyebrow-rule" id="heroEyebrow">Nikah &amp; Reception Of</p>
+        <h1 class="hero-couple" id="heroCouple">
+          <span id="groomName">Rayyan</span>
+          <span class="hero-amp" aria-hidden="true">&amp;</span>
+          <span id="brideName">Alisha</span>
         </h1>
-        <p class="tagline" id="coupleTagline"></p>
-        <p class="parents-text" id="parentsText"></p>
-        <div class="date-chip">
-          <span id="heroDate"></span>
-          <span class="date-chip-sep" aria-hidden="true">&bull;</span>
-          <span id="heroCity"></span>
+        <div class="hero-diamond-divider" aria-hidden="true">
+          <span></span>
+          <span class="diamond-dot"></span>
+          <span></span>
         </div>
-      </section>
+        <p class="hero-tagline" id="coupleTagline"></p>
+        <p class="hero-date-meta" id="heroDate"></p>
+        <p class="hero-venue-meta" id="heroVenue"></p>
+      </div>
 
-      <!-- Live Countdown Section -->
-      <section class="card-section reveal-on-scroll" aria-labelledby="countdownHeading">
-        <p class="eyebrow">Save The Moment</p>
-        <h2 class="section-heading" id="countdownHeading">Counting Down To Forever</h2>
-        <p class="section-sub">Until the celebration begins</p>
+      <a href="#surprise" class="scroll-cue" aria-label="Scroll down to surprise section">
+        <span>Scroll down</span>
+        <span aria-hidden="true">&darr;</span>
+      </a>
+    </section>
 
-        <div class="countdown-grid" id="countdownGrid" role="timer" aria-label="Time remaining until wedding">
-          <div class="count-box">
-            <span class="count-value" id="cdDays">00</span>
-            <span class="count-unit">Days</span>
-          </div>
-          <div class="count-box">
-            <span class="count-value" id="cdHours">00</span>
-            <span class="count-unit">Hours</span>
-          </div>
-          <div class="count-box">
-            <span class="count-value" id="cdMinutes">00</span>
-            <span class="count-unit">Mins</span>
-          </div>
-          <div class="count-box">
-            <span class="count-value" id="cdSeconds">00</span>
-            <span class="count-unit">Secs</span>
-          </div>
-        </div>
-        <p class="status-banner" id="countdownStatus" hidden role="status" aria-live="polite"></p>
-      </section>
+    <!-- 3. Gold Heart Scratch-to-Reveal Surprise -->
+    <section id="surprise" class="story-band reveal-on-scroll" aria-labelledby="surpriseTitle">
+      <div class="section-container">
+        <p class="section-kicker">A Little Surprise</p>
+        <h2 class="section-title" id="surpriseTitle">
+          Something beautiful <em>awaits.</em>
+        </h2>
 
-      <!-- Venue & Timing Section -->
-      <section class="card-section reveal-on-scroll" aria-labelledby="venueName">
-        <p class="eyebrow">When &amp; Where</p>
-        <h2 class="section-heading" id="venueName"></h2>
-        <p class="section-sub" id="venueCity"></p>
-
-        <div class="detail-rows">
-          <div class="detail-row">
-            <span class="detail-key">Date</span>
-            <span class="detail-val" id="eventDate"></span>
+        <div class="heart-stage">
+          <div class="heart-underlay">
+            <p class="heart-reveal-kicker">Save The Date</p>
+            <p class="heart-reveal-date" id="heartRevealDate"></p>
+            <p class="heart-reveal-sub" id="heartRevealSub"></p>
           </div>
-          <div class="detail-row">
-            <span class="detail-key">Time</span>
-            <span class="detail-val" id="eventTime"></span>
-          </div>
+          <canvas
+            id="heart-scratch-canvas"
+            width="210"
+            height="192"
+            aria-label="Gold heart scratch card to reveal the date"
+          ></canvas>
         </div>
 
-        <a
-          id="mapLinkBtn"
-          class="btn-primary"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open Location in Google Maps
-        </a>
-      </section>
+        <p class="scratch-caption-kicker">Scratch to reveal</p>
+        <p class="scratch-caption-sub" id="surpriseCaption"></p>
+        <button type="button" class="text-action-btn" id="heartTapBtn">Tap to reveal</button>
+        <button type="button" class="text-action-btn" id="heartResetBtn" hidden>Reset heart</button>
+      </div>
+    </section>
 
-      <!-- Celebration Schedule Section -->
-      <section class="card-section reveal-on-scroll" aria-labelledby="scheduleHeading">
-        <p class="eyebrow">Celebration Timeline</p>
-        <h2 class="section-heading" id="scheduleHeading">Order of Events</h2>
-        <p class="section-sub">Ceremonies &amp; timings</p>
-        <div class="schedule-list" id="scheduleList"></div>
-      </section>
-    </article>
+    <!-- 4. Live Countdown Section -->
+    <section id="countdown" class="story-band reveal-on-scroll" aria-labelledby="countdownTitle">
+      <div class="section-container">
+        <p class="section-kicker">The Countdown</p>
+        <h2 class="section-title" id="countdownTitle">
+          Until our <em>forever begins.</em>
+        </h2>
 
-    <footer class="invite-footer">
-      <p>
-        Crafted by <a href="../../index.html" class="footer-link">Acuriqs Studio</a> &middot; Standard Edition
-      </p>
-    </footer>
+        <div class="midnight-card">
+          <p class="countdown-card-label">Celebration Countdown</p>
+          <div class="countdown-grid" id="countdownGrid" role="timer" aria-label="Wedding countdown">
+            <div class="count-box">
+              <span class="count-value" id="cdDays">00</span>
+              <span class="count-unit">Days</span>
+            </div>
+            <div class="count-box">
+              <span class="count-value" id="cdHours">00</span>
+              <span class="count-unit">Hours</span>
+            </div>
+            <div class="count-box">
+              <span class="count-value" id="cdMinutes">00</span>
+              <span class="count-unit">Minutes</span>
+            </div>
+            <div class="count-box">
+              <span class="count-value" id="cdSeconds">00</span>
+              <span class="count-unit">Seconds</span>
+            </div>
+          </div>
+          <p class="status-banner" id="countdownStatus" hidden role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="countdown-footer">
+          <p class="hero-date-meta" id="countdownDateMeta"></p>
+          <p class="hero-venue-meta" id="countdownVenueMeta"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Wedding Timeline -->
+    <section id="timeline" class="story-band reveal-on-scroll" aria-labelledby="timelineTitle">
+      <div class="section-container">
+        <p class="section-kicker">Continue The Celebration</p>
+        <h2 class="section-title" id="timelineTitle">
+          Wedding <em>Timeline</em>
+        </h2>
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- 6. Our Families -->
+    <section id="families" class="story-band families-band reveal-on-scroll" aria-labelledby="familiesTitle">
+      <div class="section-container">
+        <p class="section-kicker">With Blessings</p>
+        <h2 class="section-title" id="familiesTitle">Our Families</h2>
+        <p class="section-subtitle" id="parentsText"></p>
+
+        <div class="families-grid">
+          <div class="midnight-card family-card">
+            <p class="family-role">Groom's Family</p>
+            <p class="family-names" id="groomFamily"></p>
+          </div>
+          <div class="midnight-card family-card">
+            <p class="family-role">Bride's Family</p>
+            <p class="family-names" id="brideFamily"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Find Us Map Card -->
+    <section id="venue" class="story-band reveal-on-scroll" aria-labelledby="venueTitle">
+      <div class="section-container">
+        <p class="section-kicker">The Celebration</p>
+        <h2 class="section-title" id="venueTitle">
+          Find <em>Us</em>
+        </h2>
+        <p class="section-subtitle">
+          We would be delighted to have you with us on this beautiful occasion.
+        </p>
+
+        <div class="midnight-card map-card">
+          <div class="map-frame-wrap">
+            <iframe
+              id="mapEmbedFrame"
+              title="Venue location map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <p class="venue-label">Venue</p>
+          <p class="venue-title" id="venueName"></p>
+          <a
+            id="mapLinkBtn"
+            class="pill-map-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Google Maps &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Closing Section -->
+    <section class="story-band closing-band reveal-on-scroll" aria-labelledby="closingTitle">
+      <div class="section-container">
+        <p class="section-kicker">With All Our Love</p>
+        <h2 class="section-title" id="closingTitle">
+          Until we meet <em>in celebration.</em>
+        </h2>
+        <p class="closing-note" id="closingNote"></p>
+        <div class="closing-monogram" id="closingMonogram" aria-hidden="true">R &bull; A</div>
+        <p class="closing-names" id="closingNames">Rayyan &amp; Alisha</p>
+        <p class="hero-date-meta" id="closingDate"></p>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p class="footer-motto">Moments made memorable.</p>
+    <p class="footer-brand">
+      <a href="../../index.html">Acuriqs Studio</a> &middot; Standard Edition
+    </p>
+  </footer>
+
+  <audio id="bgAudioEl" preload="auto" loop playsinline></audio>
 
   <script src="./config.js"></script>
   <script src="./script.js"></script>

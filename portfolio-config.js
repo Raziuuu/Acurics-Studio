@@ -27,12 +27,12 @@ window.PORTFOLIO_CONFIG = {
       price: "₹3,000",
       demoPath: "./standard/std-01/index.html",
       palette: ["#090F1C", "#E7D391", "#F5EED9"],
-      previewLabel: "A & R",
+      previewLabel: "R & A",
       previewSub: "Midnight & Champagne",
       features: [
-        "Wax-seal envelope reveal",
-        "Live wedding countdown",
-        "Schedule & venue map link"
+        "Animated envelope & gold wax seal",
+        "Gold heart scratch-to-reveal",
+        "Countdown, families & live map"
       ]
     },
     {

@@ -1,40 +1,55 @@
 window.INVITATION_CONFIG = {
   couple: {
-    bride: "Anees",
-    groom: "Rana",
-    initials: "A & R",
-    tagline: "Two souls, one luminous promise",
-    parentsText:
-      "Together with their families, Anees and Rana joyfully invite you to share in the blessing and celebration of their wedding evening."
+    bride: "Alisha",
+    groom: "Rayyan",
+    initials: "R • A",
+    eyebrow: "NIKAH & RECEPTION OF",
+    arabicLine: "وَخَلَقْنَاكُمْ أَزْوَاجًا",
+    arabicTranslation: "\"And We created you in pairs\"",
+    tagline: "Join us as we begin our forever, surrounded by the people we love most.",
+    parentsText: "With love, blessings, and the warmth of family.",
+    groomFamily: "Mr. Tariq & Farah Rahman",
+    brideFamily: "Mr. Nadeem & Yasmin Siddiqui",
+    closingTitle: "Until we meet in celebration.",
+    closingNote:
+      "Thank you for being part of our journey. Your presence, your blessings, and your love mean more than words can say."
   },
   event: {
-    date: "2027-02-20T19:00:00+05:30",
-    displayDate: "Saturday, 20 February 2027",
-    time: "7:00 PM Onwards",
-    venueName: "The Glasshouse Pavilion",
+    date: "2027-04-18T11:00:00+05:30",
+    displayDate: "18 April 2027",
+    time: "11:00 AM Onwards",
+    venueName: "The Emerald Courtyard",
     city: "Bengaluru, Karnataka",
-    mapLink: "https://maps.google.com/?q=Bengaluru+Karnataka"
+    mapLink: "https://maps.google.com/?q=Bengaluru+Karnataka",
+    mapEmbedUrl: ""
+  },
+  surprise: {
+    heading: "Something beautiful awaits.",
+    caption: "A little surprise awaits",
+    revealTitle: "18 April 2027",
+    revealSub: "Save the date for our celebration"
   },
   schedule: [
     {
-      title: "Welcome Reception",
-      time: "6:30 PM",
-      place: "Moonlit Courtyard"
+      title: "Nikah Ceremony",
+      dateTime: "18 April 2027 • 11:00 AM",
+      time: "11:00 AM",
+      place: "The Emerald Courtyard",
+      description: "The sacred Nikah ceremony with the blessings and prayers of our elders.",
+      mapLink: "https://maps.google.com/?q=Bengaluru+Karnataka"
     },
     {
-      title: "Nikah & Vows Ceremony",
-      time: "7:30 PM",
-      place: "Main Pavilion"
-    },
-    {
-      title: "Grand Candlelight Dinner",
-      time: "9:00 PM",
-      place: "Celestial Ballroom"
+      title: "Wedding Reception",
+      dateTime: "18 April 2027 • 1:30 PM",
+      time: "1:30 PM",
+      place: "Grand Pavilion Hall",
+      description: "Celebratory banquet and joyful moments with family and friends.",
+      mapLink: "https://maps.google.com/?q=MG+Road+Bengaluru"
     }
   ],
   media: {
     introVideo: "",
-    bgMusic: ""
+    bgMusic: "./assets/bg-music.mp3"
   },
   contact: {
     rsvpPhone: "918904050147"
