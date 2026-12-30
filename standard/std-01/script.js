@@ -78,9 +78,10 @@
   const timelineList = document.getElementById("timelineList");
   timelineList.innerHTML = "";
   const items = Array.isArray(schedule) ? schedule : [];
-  items.forEach(function (item) {
+  items.forEach(function (item, idx) {
     const card = document.createElement("article");
     card.className = "midnight-card timeline-card";
+    card.style.setProperty("--card-idx", String(idx));
 
     const title = document.createElement("p");
     title.className = "timeline-event-name";
@@ -117,6 +118,7 @@
   const openBtn = document.getElementById("openEnvelopeBtn");
   const replayBtn = document.getElementById("replayBtn");
   const musicToggle = document.getElementById("musicToggle");
+  const heroInner = document.getElementById("heroInner");
 
   const bgAudio = document.getElementById("bgAudioEl");
   let isAudioPlaying = false;
@@ -165,13 +167,18 @@
       overlay.classList.add("is-done");
       overlay.setAttribute("aria-hidden", "true");
       document.body.classList.remove("is-locked");
-    }, 1500);
+      if (heroInner) {
+        void heroInner.offsetWidth;
+        heroInner.classList.add("is-visible");
+      }
+    }, 1450);
   }
 
   function replayEnvelope() {
     if (!overlay) return;
     if (openTimer) clearTimeout(openTimer);
     isEnvelopeOpened = false;
+    if (heroInner) heroInner.classList.remove("is-visible");
     window.scrollTo({ top: 0, behavior: "smooth" });
     document.body.classList.add("is-locked");
     overlay.setAttribute("aria-hidden", "false");
@@ -432,10 +439,16 @@
         return;
       }
       const total = Math.floor(diff / 1000);
+      const nextSecs = pad(total % 60);
       daysEl.textContent = pad(Math.floor(total / 86400));
       hoursEl.textContent = pad(Math.floor((total % 86400) / 3600));
       minsEl.textContent = pad(Math.floor((total % 3600) / 60));
-      secsEl.textContent = pad(total % 60);
+      if (secsEl.textContent !== nextSecs) {
+        secsEl.textContent = nextSecs;
+        secsEl.classList.remove("tick-pulse");
+        void secsEl.offsetWidth;
+        secsEl.classList.add("tick-pulse");
+      }
     }
 
     tick();
