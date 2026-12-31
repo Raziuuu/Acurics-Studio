@@ -373,27 +373,28 @@
     setInterval(tick, 1000);
   }
 
-  // 12. Scroll Reveal Observer
+  // 12. Scroll Reveal & Page-to-Page Active Transition Observer
   function initScrollReveal() {
-    const sections = document.querySelectorAll(".reveal-section");
+    const pages = document.querySelectorAll(".page-slide");
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
-        function (entries, observer) {
+        function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
+              entry.target.classList.add("is-visible", "is-active-page");
+            } else {
+              entry.target.classList.remove("is-active-page");
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.32 }
       );
-      sections.forEach(function (sec) {
-        obs.observe(sec);
+      pages.forEach(function (pg) {
+        obs.observe(pg);
       });
     } else {
-      sections.forEach(function (sec) {
-        sec.classList.add("is-visible");
+      pages.forEach(function (pg) {
+        pg.classList.add("is-visible", "is-active-page");
       });
     }
   }

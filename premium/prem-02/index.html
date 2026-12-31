@@ -79,8 +79,8 @@
     <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
     <main id="pondMain">
-      <!-- Hero Lily Pad Stage -->
-      <section class="lily-pad-stage hero-anim" aria-labelledby="heroGroom">
+      <!-- Page 1: Hero Lily Pad Stage -->
+      <section class="lily-pad-stage hero-anim page-slide is-active-page" aria-labelledby="heroGroom">
         <div class="lily-pad-disc">
           <p class="bismillah-text anim-text" id="bismillahText" dir="rtl" lang="ar" style="--stagger:0"></p>
           <p class="hero-kicker anim-text" id="inviteLead" style="--stagger:1"></p>
@@ -93,10 +93,14 @@
           <div class="gold-flourish anim-text" style="--stagger:6" aria-hidden="true"><span></span></div>
           <p class="hero-verse-copy anim-text" id="coupleTagline" style="--stagger:7"></p>
         </div>
+        <a href="#saveDateSection" class="pond-scroll-cue" aria-label="Scroll to next page">
+          <span>Scroll</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
       </section>
 
-      <!-- Save the Date Wooden Diamond -->
-      <section class="section-block lotus-leaf-section reveal-section" aria-labelledby="saveDateHeading">
+      <!-- Page 2: Save the Date Wooden Diamond -->
+      <section id="saveDateSection" class="section-block lotus-leaf-section reveal-section page-slide" aria-labelledby="saveDateHeading">
         <h2 class="section-script-title gold-shimmer anim-text" id="saveDateHeading" style="--stagger:0">
           Save the date
         </h2>
@@ -116,8 +120,11 @@
         <p class="quran-verse-en anim-text" id="verseTranslation" style="--stagger:6"></p>
       </section>
 
-      <!-- Wooden Boat Countdown -->
-      <section class="section-block reveal-section" aria-label="Wedding Countdown">
+      <!-- Page 3: Wooden Boat Countdown -->
+      <section class="section-block reveal-section page-slide" aria-label="Wedding Countdown">
+        <p class="section-eyebrow anim-text" style="--stagger:0">Counting Down</p>
+        <h2 class="section-script-title gold-shimmer anim-text" style="--stagger:1">Until Forever Begins</h2>
+        <div class="gold-flourish anim-text" style="--stagger:2" aria-hidden="true"><span></span></div>
         <div class="boat-pond-wrap">
           <div class="water-ripple" aria-hidden="true"></div>
           <div class="wooden-boat" role="timer" aria-label="Time until wedding">
@@ -141,8 +148,8 @@
         </div>
       </section>
 
-      <!-- Our Families -->
-      <section class="section-block reveal-section" aria-labelledby="familiesHeading">
+      <!-- Page 4: Groom's Family -->
+      <section class="section-block reveal-section page-slide" aria-labelledby="familiesHeading">
         <h2 class="section-script-title gold-shimmer anim-text" id="familiesHeading" style="--stagger:0">
           Our Families
         </h2>
@@ -163,7 +170,17 @@
             <p class="family-sublabel">Grandparents</p>
             <p class="family-subval" id="groomGrandparents"></p>
           </article>
+        </div>
+      </section>
 
+      <!-- Page 5: Bride's Family -->
+      <section class="section-block reveal-section page-slide" aria-label="Bride's Family">
+        <h2 class="section-script-title gold-shimmer anim-text" style="--stagger:0">
+          Our Families
+        </h2>
+        <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
+
+        <div class="families-stack">
           <article class="family-arch-card">
             <p class="family-card-title">Bride's Family</p>
             <p class="family-relation">daughter of</p>
@@ -181,8 +198,8 @@
         </div>
       </section>
 
-      <!-- When & Where -->
-      <section class="section-block lotus-leaf-section reveal-section" aria-labelledby="whenWhereHeading">
+      <!-- Page 6: When & Where -->
+      <section class="section-block lotus-leaf-section reveal-section page-slide" aria-labelledby="whenWhereHeading">
         <p class="section-eyebrow anim-text" style="--stagger:0">The Celebration</p>
         <h2 class="section-script-title gold-shimmer anim-text" id="whenWhereHeading" style="--stagger:1">
           When &amp; Where
@@ -192,8 +209,8 @@
         <div class="schedule-stack" id="scheduleStack"></div>
       </section>
 
-      <!-- Dress Code -->
-      <section class="section-block reveal-section" aria-label="Dress Code">
+      <!-- Page 7: Dress Code -->
+      <section class="section-block reveal-section page-slide" aria-label="Dress Code">
         <div class="emerald-glass-card">
           <p class="event-heading-label anim-text" style="--stagger:0">Dress Code</p>
           <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
@@ -206,8 +223,8 @@
         </div>
       </section>
 
-      <!-- Our Moments Gallery -->
-      <section class="section-block reveal-section" aria-labelledby="momentsHeading">
+      <!-- Page 8: Our Moments Gallery -->
+      <section class="section-block reveal-section page-slide" aria-labelledby="momentsHeading">
         <h2 class="section-script-title gold-shimmer anim-text" id="momentsHeading" style="--stagger:0">
           Our Moments
         </h2>
@@ -230,8 +247,8 @@
         <div class="carousel-dots" id="momentsDots" role="tablist" aria-label="Moments slides"></div>
       </section>
 
-      <!-- Our Story Polaroid -->
-      <section class="section-block reveal-section" aria-labelledby="storyHeading">
+      <!-- Page 9: Our Story Polaroid -->
+      <section class="section-block reveal-section page-slide" aria-labelledby="storyHeading">
         <h2 class="section-script-title gold-shimmer anim-text" id="storyHeading" style="--stagger:0">
           Our Story
         </h2>
@@ -252,8 +269,8 @@
         </div>
       </section>
 
-      <!-- Wishes for the Couple -->
-      <section class="section-block reveal-section" aria-labelledby="wishesHeading">
+      <!-- Page 10: Wishes for the Couple -->
+      <section class="section-block reveal-section page-slide" aria-labelledby="wishesHeading">
         <p class="section-eyebrow anim-text" style="--stagger:0">Blessings</p>
         <h2 class="section-script-title gold-shimmer anim-text" id="wishesHeading" style="--stagger:1">
           Wishes for the couple
@@ -276,25 +293,22 @@
         <div class="wishes-list" id="wishesList"></div>
       </section>
 
-      <!-- Marquee Ribbon -->
-      <div class="marquee-ribbon" aria-hidden="true">
-        <div class="marquee-track" id="marqueeTrack"></div>
-      </div>
-
-      <!-- Closing Section -->
-      <section class="section-block reveal-section" aria-label="Closing">
+      <!-- Page 11: Marquee Ribbon + Closing + Footer -->
+      <section class="section-block closing-page reveal-section page-slide" aria-label="Closing">
+        <div class="marquee-ribbon" aria-hidden="true">
+          <div class="marquee-track" id="marqueeTrack"></div>
+        </div>
         <p class="cover-script-name gold-shimmer anim-text" id="closingGroom" style="--stagger:0">Bheem</p>
         <div class="heart-medallion anim-text" style="--stagger:1" aria-hidden="true">&#9829;</div>
         <p class="cover-script-name gold-shimmer anim-text" id="closingBride" style="--stagger:2">Indumathi</p>
         <div class="gold-flourish anim-text" style="--stagger:3" aria-hidden="true"><span></span></div>
         <p class="closing-thankyou anim-text" style="--stagger:4">Thank You</p>
         <p class="anim-text" style="--stagger:5">for being with us</p>
+        <footer class="site-footer">
+          Crafted with love by <a href="../../index.html">Acuriqs Studio</a>
+        </footer>
       </section>
     </main>
-
-    <footer class="site-footer">
-      Crafted with love by <a href="../../index.html">Acuriqs Studio</a>
-    </footer>
   </div>
 
   <audio id="bgAudioEl" preload="auto" loop playsinline></audio>
