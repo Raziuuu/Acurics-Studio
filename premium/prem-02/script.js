@@ -398,9 +398,92 @@
     }
   }
 
+  // 13. Click / Tap Anywhere Ivory Blossoms & Gold Sparkles Burst
+  function initTapBlossoms() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    function createFlowerSvg(size) {
+      return (
+        '<svg width="' +
+        size +
+        '" height="' +
+        size +
+        '" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<g fill="#fcf8eb">' +
+        '<ellipse cx="20" cy="9" rx="5.2" ry="8.2" />' +
+        '<ellipse cx="20" cy="9" rx="5.2" ry="8.2" transform="rotate(72 20 20)" />' +
+        '<ellipse cx="20" cy="9" rx="5.2" ry="8.2" transform="rotate(144 20 20)" />' +
+        '<ellipse cx="20" cy="9" rx="5.2" ry="8.2" transform="rotate(216 20 20)" />' +
+        '<ellipse cx="20" cy="9" rx="5.2" ry="8.2" transform="rotate(288 20 20)" />' +
+        "</g>" +
+        '<circle cx="20" cy="20" r="3.4" fill="#dfc06d" />' +
+        "</svg>"
+      );
+    }
+
+    function createSparkleSvg(size) {
+      return (
+        '<svg width="' +
+        size +
+        '" height="' +
+        size +
+        '" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="#f3dd9a" />' +
+        "</svg>"
+      );
+    }
+
+    document.addEventListener("pointerdown", function (e) {
+      // Ignore buttons, links, and form controls
+      if (e.target && e.target.closest("button, a, input, textarea, select, label")) {
+        return;
+      }
+
+      const layer = document.createElement("div");
+      layer.className = "tap-bloom-layer";
+      layer.style.left = e.clientX + "px";
+      layer.style.top = e.clientY + "px";
+
+      const items = [
+        { type: "flower", size: 24, dx: 0, dy: -2, rot: -10, delay: 0, dur: 980 },
+        { type: "flower", size: 17, dx: -16, dy: 8, rot: 22, delay: 40, dur: 950 },
+        { type: "flower", size: 18, dx: 16, dy: 6, rot: -24, delay: 55, dur: 1020 },
+        { type: "flower", size: 14, dx: -2, dy: -24, rot: 16, delay: 75, dur: 980 },
+        { type: "flower", size: 11, dx: -15, dy: -12, rot: 35, delay: 90, dur: 900 },
+        { type: "sparkle", size: 11, dx: -24, dy: -2, rot: 20, delay: 30, dur: 880 },
+        { type: "sparkle", size: 9, dx: 22, dy: -12, rot: -15, delay: 65, dur: 920 },
+        { type: "sparkle", size: 8, dx: 10, dy: 20, rot: 28, delay: 95, dur: 940 },
+        { type: "sparkle", size: 7, dx: -10, dy: 22, rot: -22, delay: 110, dur: 900 }
+      ];
+
+      items.forEach(function (cfgItem) {
+        const el = document.createElement("div");
+        el.className = "tap-bloom-item";
+        el.style.setProperty("--dx", cfgItem.dx + (Math.random() - 0.5) * 8 + "px");
+        el.style.setProperty("--dy", cfgItem.dy + (Math.random() - 0.5) * 8 + "px");
+        el.style.setProperty("--rot", cfgItem.rot + "deg");
+        el.style.setProperty("--delay", cfgItem.delay + "ms");
+        el.style.setProperty("--dur", cfgItem.dur + "ms");
+        el.innerHTML =
+          cfgItem.type === "flower"
+            ? createFlowerSvg(cfgItem.size)
+            : createSparkleSvg(cfgItem.size);
+        layer.appendChild(el);
+      });
+
+      document.body.appendChild(layer);
+      setTimeout(function () {
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+      }, 1250);
+    });
+  }
+
   initPetalCanvas();
   initMomentsCarousel();
   initWishes();
   initCountdown();
   initScrollReveal();
+  initTapBlossoms();
 })();
