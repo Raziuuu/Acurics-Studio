@@ -40,6 +40,7 @@
         <div class="tier-summary">
           <div class="tier-pill"><strong>Standard</strong> · ₹3,000 · Reveal + Countdown + Map</div>
           <div class="tier-pill"><strong>Premium</strong> · ₹6,000 · Dancing Couple Video + Synced Audio</div>
+          <a href="#songs-collection" class="tier-pill"><strong>Music Library</strong> · Listen to Saved Songs &darr;</a>
         </div>
       </div>
     </section>
@@ -64,6 +65,17 @@
         </div>
 
         <div class="template-grid" id="templateGrid"></div>
+      </div>
+    </section>
+
+    <section class="songs-section" id="songs-collection" aria-label="Collections of Songs">
+      <div class="container">
+        <div class="songs-header">
+          <span class="songs-eyebrow">Soundtrack Library</span>
+          <h2>Collections of Songs</h2>
+          <p>Listen to all saved wedding background tracks and pick your favorite for any template.</p>
+        </div>
+        <div class="song-grid" id="songGrid"></div>
       </div>
     </section>
   </main>
@@ -233,6 +245,158 @@
       });
 
       renderTemplates("all");
+
+      // Collections of Songs interactive audio players
+      const songGrid = document.getElementById("songGrid");
+      const songs = Array.isArray(cfg.songs) ? cfg.songs : [];
+      let activeAudio = null;
+      let activeBtn = null;
+      let activeCard = null;
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ":" + (s < 10 ? "0" + s : s);
+      }
+
+      if (songGrid) {
+        songGrid.innerHTML = "";
+        songs.forEach(function (song) {
+          const card = document.createElement("article");
+          card.className = "song-card";
+
+          const top = document.createElement("div");
+          top.className = "song-card-top";
+
+          const meta = document.createElement("div");
+          const title = document.createElement("h3");
+          title.className = "song-title";
+          title.textContent = song.title;
+
+          const mood = document.createElement("p");
+          mood.className = "song-mood";
+          mood.textContent = song.mood || "";
+
+          meta.appendChild(title);
+          meta.appendChild(mood);
+
+          const badge = document.createElement("span");
+          badge.className = "song-badge";
+          badge.textContent = song.assignedTo || "Saved";
+
+          top.appendChild(meta);
+          top.appendChild(badge);
+
+          const playerRow = document.createElement("div");
+          playerRow.className = "song-player-row";
+
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "song-play-btn";
+          playBtn.setAttribute("aria-label", "Play " + song.title);
+          playBtn.textContent = "▶";
+
+          const progressWrap = document.createElement("div");
+          progressWrap.className = "song-progress-wrap";
+
+          const seek = document.createElement("input");
+          seek.type = "range";
+          seek.min = "0";
+          seek.max = "100";
+          seek.value = "0";
+          seek.className = "song-seek";
+          seek.setAttribute("aria-label", "Seek " + song.title);
+
+          const timeRow = document.createElement("div");
+          timeRow.className = "song-time-row";
+          const curEl = document.createElement("span");
+          curEl.textContent = "0:00";
+          const durEl = document.createElement("span");
+          durEl.textContent = "0:00";
+          timeRow.appendChild(curEl);
+          timeRow.appendChild(durEl);
+
+          progressWrap.appendChild(seek);
+          progressWrap.appendChild(timeRow);
+          playerRow.appendChild(playBtn);
+          playerRow.appendChild(progressWrap);
+
+          const audio = new Audio(song.file);
+          audio.preload = "metadata";
+
+          audio.addEventListener("loadedmetadata", function () {
+            durEl.textContent = formatTime(audio.duration);
+          });
+
+          audio.addEventListener("timeupdate", function () {
+            curEl.textContent = formatTime(audio.currentTime);
+            if (audio.duration > 0) {
+              seek.value = String((audio.currentTime / audio.duration) * 100);
+            }
+          });
+
+          audio.addEventListener("ended", function () {
+            playBtn.textContent = "▶";
+            card.classList.remove("is-playing");
+            seek.value = "0";
+            curEl.textContent = "0:00";
+            if (activeAudio === audio) {
+              activeAudio = null;
+              activeBtn = null;
+              activeCard = null;
+            }
+          });
+
+          seek.addEventListener("input", function () {
+            if (audio.duration > 0) {
+              audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+            }
+          });
+
+          playBtn.addEventListener("click", function () {
+            if (activeAudio && activeAudio !== audio) {
+              activeAudio.pause();
+              if (activeBtn) activeBtn.textContent = "▶";
+              if (activeCard) activeCard.classList.remove("is-playing");
+            }
+
+            if (audio.paused) {
+              audio
+                .play()
+                .then(function () {
+                  playBtn.textContent = "❚❚";
+                  card.classList.add("is-playing");
+                  activeAudio = audio;
+                  activeBtn = playBtn;
+                  activeCard = card;
+                })
+                .catch(function () {});
+            } else {
+              audio.pause();
+              playBtn.textContent = "▶";
+              card.classList.remove("is-playing");
+            }
+          });
+
+          const selectLink = document.createElement("a");
+          selectLink.className = "song-select-link";
+          selectLink.target = "_blank";
+          selectLink.rel = "noopener noreferrer";
+          selectLink.textContent = "Book With This Song on WhatsApp";
+          selectLink.href =
+            waBase +
+            "?text=" +
+            encodeURIComponent(
+              "Hi " + cfg.brand.name + '! I would like to use the song "' + song.title + '" for my wedding invitation.'
+            );
+
+          card.appendChild(top);
+          card.appendChild(playerRow);
+          card.appendChild(selectLink);
+          songGrid.appendChild(card);
+        });
+      }
     })();
   </script>
 </body>

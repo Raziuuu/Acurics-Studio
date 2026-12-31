@@ -140,5 +140,28 @@ window.PORTFOLIO_CONFIG = {
         "Live countdown & venue map"
       ]
     }
+  ],
+  songs: [
+    {
+      id: "song-01",
+      title: "Jiya Dhadak Dhadak Jaye",
+      mood: "Romantic Bollywood Ballad",
+      assignedTo: "PREM-02",
+      file: "./songs/jiya-dhadak.mp3"
+    },
+    {
+      id: "song-02",
+      title: "Nazar Lagi",
+      mood: "Soft Melodic Acoustic",
+      assignedTo: "Saved Collection",
+      file: "./songs/nazar-lagi.mp3"
+    },
+    {
+      id: "song-03",
+      title: "Ala Jabeeni (Wedding Nasheed)",
+      mood: "Ceremonial Arabic Vocal",
+      assignedTo: "STD-01",
+      file: "./songs/ala-jabeeni-nasheed.mp3"
+    }
   ]
 };
