@@ -48,7 +48,7 @@ window.INVITATION_CONFIG = {
   media: {
     introVideo: "./assets/couple-dance.mp4",
     videoSpeed: 0.5,
-    bgMusic: ""
+    bgMusic: "./assets/bg-music.mp3"
   },
   contact: {
     rsvpPhone: "918904050147"

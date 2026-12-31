@@ -160,7 +160,7 @@ window.PORTFOLIO_CONFIG = {
       id: "song-03",
       title: "Ala Jabeeni (Wedding Nasheed)",
       mood: "Ceremonial Arabic Vocal",
-      assignedTo: "STD-01",
+      assignedTo: "STD-01 & PREM-01",
       file: "./songs/ala-jabeeni-nasheed.mp3"
     }
   ]
