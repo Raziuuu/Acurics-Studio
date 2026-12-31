@@ -1,462 +1,596 @@
+/* Fresco Standard Engine — dynamically binds all details from window.INVITATION_CONFIG */
 (function () {
-  const cfg = window.INVITATION_CONFIG;
-  if (!cfg) return;
+  "use strict";
 
-  const { couple, event, surprise, schedule, media } = cfg;
-  const groom = (couple && couple.groom) || "Rayyan";
-  const bride = (couple && couple.bride) || "Alisha";
-  const coupleDisplay = groom + " & " + bride;
-  const initials = (couple && couple.initials) || groom.charAt(0) + " • " + bride.charAt(0);
+  var cfg = window.INVITATION_CONFIG || {};
+  var couple = cfg.couple || {};
+  var ev = cfg.event || {};
+  var schedule = Array.isArray(cfg.schedule) ? cfg.schedule : [];
+  var media = cfg.media || {};
 
-  // 1. Populate dynamic config values
-  document.title = coupleDisplay + " — Invitation";
-  document.getElementById("innerCardNames").textContent = coupleDisplay;
-  document.getElementById("envNames").textContent = coupleDisplay;
-  document.getElementById("envDate").textContent = (event && event.displayDate) || "";
+  var groom = couple.groom || "Zaid";
+  var bride = couple.bride || "Inaya";
+  var initials = couple.initials || (groom.charAt(0) + " & " + bride.charAt(0));
+  var weddingStr = ev.date || "2027-05-15T11:30:00+05:30";
+  var weddingAt = new Date(weddingStr);
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var opened = false;
 
-  if (couple && couple.arabicLine) {
-    const ar = document.getElementById("arabicLine");
-    ar.textContent = couple.arabicLine;
-    ar.hidden = false;
-  }
-  if (couple && couple.arabicTranslation) {
-    const arTr = document.getElementById("arabicTranslation");
-    arTr.textContent = couple.arabicTranslation;
-    arTr.hidden = false;
-  }
+  var $ = function (s) {
+    return document.querySelector(s);
+  };
 
-  document.getElementById("heroEyebrow").textContent =
-    (couple && couple.eyebrow) || "Wedding Invitation Of";
-  document.getElementById("groomName").textContent = groom;
-  document.getElementById("brideName").textContent = bride;
-  document.getElementById("coupleTagline").textContent = (couple && couple.tagline) || "";
-  document.getElementById("heroDate").textContent = (event && event.displayDate) || "";
-  document.getElementById("heroVenue").textContent = (event && event.venueName) || "";
-
-  document.getElementById("countdownDateMeta").textContent = (event && event.displayDate) || "";
-  document.getElementById("countdownVenueMeta").textContent = (event && event.venueName) || "";
-
-  // Surprise heart underlay
-  document.getElementById("heartRevealDate").textContent =
-    (surprise && surprise.revealTitle) || (event && event.displayDate) || "";
-  document.getElementById("heartRevealSub").textContent =
-    (surprise && surprise.revealSub) || (event && event.time) || "";
-  document.getElementById("surpriseCaption").textContent =
-    (surprise && surprise.caption) || "A little surprise awaits";
-
-  // Families
-  document.getElementById("parentsText").textContent = (couple && couple.parentsText) || "";
-  document.getElementById("groomFamily").textContent = (couple && couple.groomFamily) || "Groom's Parents";
-  document.getElementById("brideFamily").textContent = (couple && couple.brideFamily) || "Bride's Parents";
-
-  // Venue & Map Embed
-  const venueName = (event && event.venueName) || "Wedding Venue";
-  const city = (event && event.city) || "";
-  document.getElementById("venueName").textContent = venueName;
-
-  const mapBtn = document.getElementById("mapLinkBtn");
-  if (event && event.mapLink) {
-    mapBtn.href = event.mapLink;
-  } else {
-    mapBtn.removeAttribute("href");
-    mapBtn.setAttribute("aria-disabled", "true");
+  var toastTimer = null;
+  function showToast(msg, isErr, ms) {
+    var t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.toggle("err", !!isErr);
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      t.classList.remove("show");
+    }, ms || 3000);
   }
 
-  const mapFrame = document.getElementById("mapEmbedFrame");
-  const embedUrl =
-    (event && event.mapEmbedUrl) ||
-    "https://maps.google.com/maps?q=" + encodeURIComponent(venueName + " " + city) + "&output=embed";
-  mapFrame.src = embedUrl;
+  /* ---------- 1. INJECT CONFIG DETAILS ---------- */
+  document.title = groom + " & " + bride + " — Nikah Invitation";
 
-  // Closing section
-  document.getElementById("closingNote").textContent = (couple && couple.closingNote) || "";
-  document.getElementById("closingMonogram").textContent = initials;
-  document.getElementById("closingNames").textContent = coupleDisplay;
-  document.getElementById("closingDate").textContent = (event && event.displayDate) || "";
+  $("#coverEyebrow").textContent = couple.eyebrow || "The Nikah";
+  $("#coverNames").textContent = groom + " & " + bride;
+  $("#coverSeal").textContent = initials;
 
-  // 2. Render Wedding Timeline Cards
-  const timelineList = document.getElementById("timelineList");
-  timelineList.innerHTML = "";
-  const items = Array.isArray(schedule) ? schedule : [];
-  items.forEach(function (item, idx) {
-    const card = document.createElement("article");
-    card.className = "midnight-card timeline-card";
-    card.style.setProperty("--card-idx", String(idx));
+  $("#heroArabic").textContent = couple.arabicLine || "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+  $("#heroEyebrow").textContent = couple.eyebrow || "The Nikah";
+  $("#heroGroom").textContent = groom;
+  $("#heroBride").textContent = bride;
+  $("#heroWelcomeLine").textContent =
+    couple.welcomeLine || "We invite you to grace the nikah of our beloved children";
 
-    const title = document.createElement("p");
-    title.className = "timeline-event-name";
-    title.textContent = item.title || "Celebration";
+  var monthName = weddingAt.toLocaleDateString("en-US", { month: "long" });
+  var weekdayName = weddingAt.toLocaleDateString("en-US", { weekday: "long" });
+  var dayNum = String(weddingAt.getDate()).padStart(2, "0");
+  var yearNum = String(weddingAt.getFullYear());
 
-    const dt = document.createElement("p");
-    dt.className = "timeline-datetime";
-    dt.textContent = item.dateTime || ((event ? event.displayDate : "") + " • " + (item.time || ""));
+  $("#heroMonth").textContent = monthName;
+  $("#heroDay").textContent = dayNum;
+  $("#heroWeekday").textContent = weekdayName;
+  $("#heroYear").textContent = yearNum;
+  $("#heroPlace").textContent =
+    (ev.venueName || "") + (ev.venueName && ev.city ? ", " : "") + (ev.city || "");
 
-    const desc = document.createElement("p");
-    desc.className = "timeline-desc";
-    desc.textContent = item.description || item.place || "";
+  $("#cdSub").textContent = "Until " + (ev.shortDate || dayNum + " " + monthName + " " + yearNum);
 
-    card.appendChild(title);
-    card.appendChild(dt);
-    card.appendChild(desc);
+  $("#welcomeTagline").textContent = couple.tagline || "";
+  $("#welcomeVerse").textContent = couple.verse || "";
+  $("#welcomeRef").textContent = couple.verseRef || "";
+  $("#welcomeSig").textContent = couple.parentsText || "";
 
-    const locLink = item.mapLink || (event && event.mapLink);
-    if (locLink) {
-      const link = document.createElement("a");
-      link.className = "timeline-map-link";
-      link.href = locLink;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "View Location";
-      card.appendChild(link);
-    }
-
-    timelineList.appendChild(card);
+  var galleryUrls = Array.isArray(media.gallery) && media.gallery.length >= 3
+    ? media.gallery
+    : [
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80"
+      ];
+  ["gPhoto1", "gPhoto2", "gPhoto3"].forEach(function (id, idx) {
+    var img = document.getElementById(id);
+    if (img && galleryUrls[idx]) img.src = galleryUrls[idx];
   });
 
-  // 3. Animated Navy Envelope + Ivory Card Slide-Out + Optional Audio
-  const overlay = document.getElementById("envelopeOverlay");
-  const openBtn = document.getElementById("openEnvelopeBtn");
-  const replayBtn = document.getElementById("replayBtn");
-  const musicToggle = document.getElementById("musicToggle");
-  const heroInner = document.getElementById("heroInner");
+  $("#celVenue").textContent = ev.venueName || "";
+  $("#celCity").textContent = ev.city || "";
+  $("#celDate").textContent = ev.displayDate || (weekdayName + ", " + dayNum + " " + monthName + " " + yearNum);
+  $("#celTime").textContent = ev.time || "";
+  $("#celMapLink").href = ev.mapLink || "#";
 
-  const bgAudio = document.getElementById("bgAudioEl");
-  let isAudioPlaying = false;
-  if (media && media.bgMusic && bgAudio) {
-    bgAudio.src = media.bgMusic;
-    bgAudio.loop = true;
-    bgAudio.load();
-    musicToggle.hidden = false;
-    musicToggle.addEventListener("click", function () {
-      if (isAudioPlaying) {
-        bgAudio.pause();
-        isAudioPlaying = false;
-        musicToggle.setAttribute("aria-pressed", "false");
-      } else {
-        bgAudio
-          .play()
-          .then(function () {
-            isAudioPlaying = true;
-            musicToggle.setAttribute("aria-pressed", "true");
-          })
-          .catch(function () {});
-      }
-    });
-  }
+  $("#dayCaption").textContent = "Nikah · " + weekdayName + " " + weddingAt.getDate() + " " + monthName;
 
-  let openTimer = null;
-  let isEnvelopeOpened = false;
-
-  function openEnvelope() {
-    if (isEnvelopeOpened || !overlay) return;
-    isEnvelopeOpened = true;
-
-    if (media && media.bgMusic && bgAudio && !isAudioPlaying) {
-      bgAudio
-        .play()
-        .then(function () {
-          isAudioPlaying = true;
-          musicToggle.setAttribute("aria-pressed", "true");
-        })
-        .catch(function () {});
-    }
-
-    overlay.classList.add("is-opening");
-
-    openTimer = setTimeout(function () {
-      overlay.classList.add("is-done");
-      overlay.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("is-locked");
-      if (heroInner) {
-        void heroInner.offsetWidth;
-        heroInner.classList.add("is-visible");
-      }
-    }, 1450);
-  }
-
-  function replayEnvelope() {
-    if (!overlay) return;
-    if (openTimer) clearTimeout(openTimer);
-    isEnvelopeOpened = false;
-    if (heroInner) heroInner.classList.remove("is-visible");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    document.body.classList.add("is-locked");
-    overlay.setAttribute("aria-hidden", "false");
-    overlay.classList.remove("is-done", "is-opening");
-    openBtn.focus();
-  }
-
-  if (openBtn) openBtn.addEventListener("click", openEnvelope);
-  if (overlay) overlay.addEventListener("click", openEnvelope);
-  if (replayBtn) replayBtn.addEventListener("click", replayEnvelope);
-
-  // 4. Drifting Golden Starlight Particles
-  function initStarfield() {
-    const canvas = document.getElementById("starfield-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const stars = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    for (let i = 0; i < 42; i++) {
-      stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.9 + 0.6,
-        vy: Math.random() * 0.28 + 0.08,
-        vx: (Math.random() - 0.5) * 0.14,
-        alpha: Math.random() * 0.55 + 0.2,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-
-    function loop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const s of stars) {
-        s.y -= s.vy;
-        s.x += s.vx;
-        s.phase += 0.02;
-        if (s.y < -8) {
-          s.y = canvas.height + 8;
-          s.x = Math.random() * canvas.width;
-        }
-        const a = Math.max(0.08, s.alpha + Math.sin(s.phase) * 0.2);
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(231, 211, 145, " + a.toFixed(2) + ")";
-        ctx.fill();
-      }
-      requestAnimationFrame(loop);
-    }
-    loop();
-  }
-
-  // 5. Heart-Shaped Gold Scratch Card
-  function initHeartScratch() {
-    const canvas = document.getElementById("heart-scratch-canvas");
-    const tapBtn = document.getElementById("heartTapBtn");
-    const resetBtn = document.getElementById("heartResetBtn");
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    const w = 210;
-    const h = 192;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let isDrawing = false;
-    let isRevealed = false;
-    let lastPt = null;
-    let strokes = 0;
-    let initialOpaque = 0;
-
-    function countOpaquePixels() {
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let opaque = 0;
-      for (let i = 3; i < data.length; i += 64) {
-        if (data[i] >= 40) opaque++;
-      }
-      return opaque;
-    }
-
-    function buildHeartPath() {
-      ctx.beginPath();
-      const topCurveHeight = h * 0.28;
-      ctx.moveTo(w / 2, h * 0.28);
-      ctx.bezierCurveTo(w / 2, h * 0.06, w * 0.06, h * 0.04, w * 0.06, topCurveHeight + 14);
-      ctx.bezierCurveTo(w * 0.06, h * 0.62, w * 0.34, h * 0.78, w / 2, h * 0.94);
-      ctx.bezierCurveTo(w * 0.66, h * 0.78, w * 0.94, h * 0.62, w * 0.94, topCurveHeight + 14);
-      ctx.bezierCurveTo(w * 0.94, h * 0.04, w / 2, h * 0.06, w / 2, h * 0.28);
-      ctx.closePath();
-    }
-
-    function paintGoldHeart() {
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.save();
-      buildHeartPath();
-      ctx.clip();
-
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#b8964c");
-      grad.addColorStop(0.35, "#f5e3ad");
-      grad.addColorStop(0.65, "#d8b467");
-      grad.addColorStop(1, "#9a7733");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.fillStyle = "#5c4214";
-      ctx.font = '500 9px "Jost", sans-serif';
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("— SCRATCH HERE —", w / 2, h * 0.49);
-      ctx.restore();
-      initialOpaque = countOpaquePixels();
-    }
-
-    function revealHeart() {
-      if (isRevealed) return;
-      isRevealed = true;
-      canvas.classList.add("is-cleared");
-      tapBtn.hidden = true;
-      resetBtn.hidden = false;
-    }
-
-    function resetHeart() {
-      isRevealed = false;
-      isDrawing = false;
-      lastPt = null;
-      strokes = 0;
-      canvas.classList.remove("is-cleared");
-      resetBtn.hidden = true;
-      tapBtn.hidden = false;
-      paintGoldHeart();
-    }
-
-    function getPt(e) {
-      const rect = canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    }
-
-    function scratch(pt) {
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 28;
-      ctx.beginPath();
-      if (lastPt) {
-        ctx.moveTo(lastPt.x, lastPt.y);
-        ctx.lineTo(pt.x, pt.y);
-      } else {
-        ctx.moveTo(pt.x - 0.1, pt.y);
-        ctx.lineTo(pt.x, pt.y);
-      }
-      ctx.stroke();
-      lastPt = pt;
-    }
-
-    function checkCleared() {
-      if (isRevealed || initialOpaque <= 0) return;
-      const currentOpaque = countOpaquePixels();
-      const scratchedRatio = 1 - currentOpaque / initialOpaque;
-      if (scratchedRatio >= 0.45) {
-        revealHeart();
-      }
-    }
-
-    canvas.addEventListener("pointerdown", function (e) {
-      if (isRevealed) return;
-      isDrawing = true;
-      lastPt = null;
-      if (canvas.setPointerCapture) {
-        try {
-          canvas.setPointerCapture(e.pointerId);
-        } catch (_) {}
-      }
-      scratch(getPt(e));
-    });
-
-    canvas.addEventListener("pointermove", function (e) {
-      if (!isDrawing || isRevealed) return;
-      scratch(getPt(e));
-      strokes++;
-      if (strokes % 5 === 0) checkCleared();
-    });
-
-    function endScratch() {
-      if (!isDrawing) return;
-      isDrawing = false;
-      lastPt = null;
-      checkCleared();
-    }
-
-    canvas.addEventListener("pointerup", endScratch);
-    canvas.addEventListener("pointercancel", endScratch);
-    tapBtn.addEventListener("click", revealHeart);
-    resetBtn.addEventListener("click", resetHeart);
-
-    paintGoldHeart();
-  }
-
-  // 6. Scroll Reveal Observer
-  function initScrollReveal() {
-    const els = document.querySelectorAll(".reveal-on-scroll");
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.06 }
-      );
-      els.forEach(function (el) {
-        if (!el.classList.contains("is-visible")) obs.observe(el);
-      });
+  /* 5-day date strip centered on wedding date */
+  var strip = $("#dateStrip");
+  strip.textContent = "";
+  for (var offset = -2; offset <= 2; offset++) {
+    var dTemp = new Date(weddingAt);
+    dTemp.setDate(weddingAt.getDate() + offset);
+    if (offset === 0) {
+      var activeSpan = document.createElement("span");
+      activeSpan.className = "on";
+      activeSpan.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-8.5-5.3-8.5-11.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg>' +
+        "<i>" + dTemp.getDate() + "</i>";
+      strip.appendChild(activeSpan);
     } else {
-      els.forEach(function (el) {
-        el.classList.add("is-visible");
+      var sp = document.createElement("span");
+      sp.textContent = dTemp.getDate();
+      strip.appendChild(sp);
+    }
+  }
+
+  /* Timeline motifs SVG snippets */
+  var motifSvgs = [
+    '<svg class="motif" viewBox="0 0 80 60" fill="none" aria-hidden="true"><path d="M15,54 V26 C15,12 28,6 40,6 C52,6 65,12 65,26 V54 Z" stroke="currentColor" stroke-width="1.2"/><path d="M24,54 V28 C24,18 32,14 40,14 C48,14 56,18 56,28 V54" stroke="currentColor" stroke-opacity="0.55" stroke-width="1"/></svg>',
+    '<svg class="motif" viewBox="0 0 80 60" fill="none" aria-hidden="true"><circle cx="40" cy="30" r="18" stroke="currentColor" stroke-width="1.2"/><path d="M22,30 H58 M40,12 V48" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/><circle cx="40" cy="30" r="5" fill="currentColor" fill-opacity="0.22"/></svg>',
+    '<svg class="motif" viewBox="0 0 80 60" fill="none" aria-hidden="true"><path d="M20,44 C30,22 50,22 60,44" stroke="currentColor" stroke-width="1.2"/><path d="M40,10 L44,24 L40,34 L36,24 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1"/></svg>'
+  ];
+
+  var tl = $("#timeline");
+  tl.textContent = "";
+  schedule.forEach(function (item, idx) {
+    var row = document.createElement("div");
+    row.className = "ti rv";
+    var textBlock = document.createElement("div");
+    textBlock.className = "t";
+    textBlock.innerHTML =
+      "<small></small><h3></h3><p></p>";
+    textBlock.querySelector("small").textContent = item.time || item.dateTime || "";
+    textBlock.querySelector("h3").textContent = item.title || "";
+    textBlock.querySelector("p").textContent = item.place || item.description || "";
+    row.appendChild(textBlock);
+    row.insertAdjacentHTML("beforeend", motifSvgs[idx % motifSvgs.length]);
+    tl.appendChild(row);
+  });
+
+  $("#famGroom").textContent = groom;
+  $("#famGroomLine").innerHTML =
+    "Son of " + (couple.groomFamily || "") +
+    (couple.groomAddress ? "<br>" + couple.groomAddress : "");
+  $("#famGroomGrand").textContent = couple.groomGrandparents || "";
+
+  $("#famBride").textContent = bride;
+  $("#famBrideLine").innerHTML =
+    "Daughter of " + (couple.brideFamily || "") +
+    (couple.brideAddress ? "<br>" + couple.brideAddress : "");
+
+  $("#cardVenue").textContent = ev.venueName || "";
+  $("#cardBigDate").textContent = weddingAt.getDate() + " " + monthName;
+  $("#cardDayTime").textContent = weekdayName + " · " + (ev.time || "");
+  $("#cardAddress").textContent = ev.address || ((ev.venueName || "") + ", " + (ev.city || ""));
+  $("#cardDirectionsLink").href = ev.mapLink || "#";
+  $("#cardRoute").textContent = ev.routeNote || "Accessible via main city approach road";
+
+  /* Generate .ics Calendar File Download */
+  (function () {
+    var endAt = new Date(weddingAt.getTime() + 4 * 3600000);
+    var fmtIcs = function (d) {
+      return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    };
+    var ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Acuriqs Studio//Nikah Invitation//EN",
+      "BEGIN:VEVENT",
+      "UID:fresco-" + yearNum + "@acuriqs.studio",
+      "DTSTAMP:" + fmtIcs(new Date()),
+      "DTSTART:" + fmtIcs(weddingAt),
+      "DTEND:" + fmtIcs(endAt),
+      "SUMMARY:Nikah · " + groom + " & " + bride,
+      "LOCATION:" + (ev.venueName || "") + (ev.city ? ", " + ev.city : ""),
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    var btn = $("#icsDownloadBtn");
+    btn.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+    btn.download = (groom + "-" + bride + "-Nikah.ics").replace(/\s+/g, "-");
+  })();
+
+  $("#wishesSub").textContent = "A word for " + groom + " & " + bride;
+  $("#footGroom").textContent = groom;
+  $("#footBride").textContent = bride;
+  $("#footDate").textContent = ev.shortDate || (weddingAt.getDate() + " " + monthName + " " + yearNum);
+  $("#footClosing").textContent = couple.closingTitle || "";
+  $("#footNote").textContent = couple.closingNote || "";
+
+  /* ---------- 2. GALLERY SWIPE DOT SYNC ---------- */
+  (function () {
+    var gal = $("#gal");
+    var dots = [].slice.call(document.querySelectorAll("#gdots i"));
+    if (!gal || !dots.length) return;
+    gal.addEventListener(
+      "scroll",
+      function () {
+        var slide = gal.firstElementChild;
+        if (!slide) return;
+        var w = slide.offsetWidth + 18;
+        var k = Math.round(gal.scrollLeft / Math.max(1, w));
+        dots.forEach(function (d, i) {
+          d.classList.toggle("on", i === k);
+        });
+      },
+      { passive: true }
+    );
+  })();
+
+  /* ---------- 3. COUNTDOWN ---------- */
+  var cdNodes = {
+    d: $("#cdDays"),
+    h: $("#cdHours"),
+    m: $("#cdMins"),
+    s: $("#cdSecs"),
+    head: $("#cdHeading"),
+    sub: $("#cdSub")
+  };
+  var cdTimer = null;
+
+  function updateCountdown() {
+    var diff = weddingAt.getTime() - Date.now();
+    var past = diff <= 0;
+    var d = Math.abs(diff);
+    cdNodes.d.textContent = String(Math.floor(d / 86400000)).padStart(2, "0");
+    cdNodes.h.textContent = String(Math.floor((d % 86400000) / 3600000)).padStart(2, "0");
+    cdNodes.m.textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, "0");
+    cdNodes.s.textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, "0");
+    if (past && cdNodes.head.dataset.flipped !== "1") {
+      cdNodes.head.dataset.flipped = "1";
+      cdNodes.head.textContent = "Together for";
+      cdNodes.sub.textContent = "Married since " + (ev.shortDate || "");
+    }
+  }
+
+  updateCountdown();
+  cdTimer = setInterval(updateCountdown, 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      clearInterval(cdTimer);
+    } else {
+      updateCountdown();
+      cdTimer = setInterval(updateCountdown, 1000);
+    }
+  });
+
+  /* ---------- 4. MUSIC CONTROL ---------- */
+  var bgmAudio = $("#bgmAudio");
+  var bgmBtn = $("#bgmBtn");
+  var bgmReady = false;
+  var bgmUserPaused = false;
+  var bgmHiddenPause = false;
+
+  if (media.bgMusic) {
+    bgmAudio.src = media.bgMusic;
+    bgmReady = true;
+    bgmAudio.load();
+  }
+
+  function setMusicIcon(playing) {
+    bgmBtn.classList.toggle("on", !!playing);
+    bgmBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+  }
+
+  bgmBtn.addEventListener("click", function () {
+    if (!bgmReady) return;
+    if (bgmAudio.paused) {
+      bgmUserPaused = false;
+      bgmAudio.play().catch(function () {});
+    } else {
+      bgmUserPaused = true;
+      bgmAudio.pause();
+    }
+  });
+
+  bgmAudio.addEventListener("play", function () { setMusicIcon(true); });
+  bgmAudio.addEventListener("pause", function () { setMusicIcon(false); });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (!bgmAudio.paused) {
+        bgmHiddenPause = true;
+        bgmAudio.pause();
+      }
+    } else if (bgmHiddenPause) {
+      bgmHiddenPause = false;
+      if (!bgmUserPaused) bgmAudio.play().catch(function () {});
+    }
+  });
+
+  /* ---------- 5. COVER UNTYING + REVEAL ---------- */
+  var root = document.documentElement;
+  var cover = $("#cover");
+  var gone = false;
+
+  function dropCover() {
+    if (gone) return;
+    gone = true;
+    cover.classList.add("gone");
+    root.classList.remove("covered");
+    window.scrollTo(0, 0);
+    setTimeout(function () {
+      root.classList.add("shown");
+    }, 120);
+  }
+
+  function openInvite() {
+    if (opened) return;
+    opened = true;
+    cover.classList.add("playing");
+
+    if (bgmReady && !bgmUserPaused) {
+      bgmBtn.hidden = false;
+      bgmAudio.play().catch(function () {});
+    }
+
+    setTimeout(dropCover, still ? 100 : 850);
+    startAutoScroll();
+  }
+
+  cover.addEventListener("click", openInvite);
+  cover.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openInvite();
+    }
+  });
+
+  /* Scroll reveals */
+  var rv = [].slice.call(document.querySelectorAll(".rv"));
+  if (!("IntersectionObserver" in window) || still) {
+    rv.forEach(function (el) { el.classList.add("vis"); });
+  } else {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("vis");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    rv.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- 6. LOCAL GUESTBOOK WISHES ---------- */
+  var LS_WISHES = "acuriqs_std01_wishes_v3";
+  var LS_LIKED = "acuriqs_std01_liked_v3_";
+  var starterWishes = [
+    {
+      id: "w-1",
+      name: "Amina & Faisal",
+      msg: "Barakallahu lakuma wa baraka alaikuma — wishing you a lifetime of peace and joy.",
+      time: "14 Apr 2027",
+      likes: 5
+    },
+    {
+      id: "w-2",
+      name: "Dr. Khalid",
+      msg: "Warmest prayers and congratulations to both families ahead of the blessed nikah!",
+      time: "22 Apr 2027",
+      likes: 3
+    }
+  ];
+  var wishesShown = 6;
+
+  function readWishes() {
+    try {
+      var raw = localStorage.getItem(LS_WISHES);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (e) {}
+    return starterWishes.slice();
+  }
+
+  function saveWishes(list) {
+    try {
+      localStorage.setItem(LS_WISHES, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function renderWishes() {
+    var all = readWishes();
+    var countEl = $("#wishCount");
+    var grid = $("#wgrid");
+    var moreWrap = $("#loadmore-wrap");
+
+    countEl.textContent = all.length
+      ? "✨ " + all.length + (all.length === 1 ? " blessing received" : " blessings received")
+      : "Be the first to send your duas 🤍";
+
+    grid.textContent = "";
+    if (!all.length) {
+      var e = document.createElement("div");
+      e.className = "wish-empty";
+      e.textContent = "Be the first to send your blessings 🤍";
+      grid.appendChild(e);
+      moreWrap.hidden = true;
+      return;
+    }
+
+    all.slice(0, wishesShown).forEach(function (w) {
+      var card = document.createElement("article");
+      card.className = "gw";
+      card.innerHTML =
+        '<p class="wn"></p><p class="wm"></p><div class="wf"><span class="wd"></span>' +
+        '<button class="wlike no-pdf" type="button" aria-label="Bless this wish">' +
+        '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 21s-7.5-4.7-9.4-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>' +
+        "<span></span></button></div>";
+      card.querySelector(".wn").textContent = w.name || "";
+      card.querySelector(".wm").textContent = "“" + (w.msg || "") + "”";
+      card.querySelector(".wd").textContent = w.time || "";
+      var like = card.querySelector(".wlike");
+      like.querySelector("span").textContent = w.likes ? String(w.likes) : "";
+      try {
+        if (localStorage.getItem(LS_LIKED + w.id)) like.classList.add("liked");
+      } catch (e) {}
+
+      like.addEventListener("click", function () {
+        try {
+          if (localStorage.getItem(LS_LIKED + w.id)) return;
+          localStorage.setItem(LS_LIKED + w.id, "1");
+        } catch (e) {}
+        var cur = readWishes();
+        for (var i = 0; i < cur.length; i++) {
+          if (cur[i].id === w.id) {
+            cur[i].likes = (cur[i].likes || 0) + 1;
+            break;
+          }
+        }
+        saveWishes(cur);
+        renderWishes();
       });
-    }
+      grid.appendChild(card);
+    });
+
+    moreWrap.hidden = !(all.length > wishesShown);
   }
 
-  // 7. Live Countdown Timer
-  function initCountdown() {
-    const daysEl = document.getElementById("cdDays");
-    const hoursEl = document.getElementById("cdHours");
-    const minsEl = document.getElementById("cdMinutes");
-    const secsEl = document.getElementById("cdSeconds");
-    const gridEl = document.getElementById("countdownGrid");
-    const statusEl = document.getElementById("countdownStatus");
-    const targetMs = event && event.date ? new Date(event.date).getTime() : NaN;
+  $("#loadMoreBtn").addEventListener("click", function () {
+    wishesShown += 6;
+    renderWishes();
+  });
 
-    function pad(n) {
-      return n < 10 ? "0" + n : String(n);
+  $("#wishForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nameInput = $("#wisherName");
+    var msgInput = $("#wisherMsg");
+    var n = nameInput.value.trim();
+    var m = msgInput.value.trim();
+    if (!n || !m) {
+      showToast("Please enter your name and a wish.", true);
+      return;
     }
+    var cur = readWishes();
+    cur.unshift({
+      id: "w-" + Date.now(),
+      name: n,
+      msg: m,
+      time: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+      likes: 1
+    });
+    saveWishes(cur);
+    nameInput.value = "";
+    msgInput.value = "";
+    renderWishes();
+    showToast("Your blessing has been saved 🤍");
+  });
 
-    function tick() {
-      if (Number.isNaN(targetMs)) {
-        gridEl.hidden = true;
-        statusEl.hidden = false;
-        statusEl.textContent = "Wedding date will be announced soon.";
-        return;
-      }
-      const diff = targetMs - Date.now();
-      if (diff <= 0) {
-        gridEl.hidden = true;
-        statusEl.hidden = false;
-        statusEl.textContent = "The celebration has begun!";
-        return;
-      }
-      const total = Math.floor(diff / 1000);
-      const nextSecs = pad(total % 60);
-      daysEl.textContent = pad(Math.floor(total / 86400));
-      hoursEl.textContent = pad(Math.floor((total % 86400) / 3600));
-      minsEl.textContent = pad(Math.floor((total % 3600) / 60));
-      if (secsEl.textContent !== nextSecs) {
-        secsEl.textContent = nextSecs;
-        secsEl.classList.remove("tick-pulse");
-        void secsEl.offsetWidth;
-        secsEl.classList.add("tick-pulse");
-      }
-    }
+  renderWishes();
 
-    tick();
-    setInterval(tick, 1000);
+  /* Print / Save invitation */
+  $("#pdfDownloadBtn").addEventListener("click", function () {
+    window.print();
+  });
+
+  /* ---------- 7. IDLE AUTO-SCROLL ---------- */
+  var asRunning = false;
+  var asDone = false;
+  var asArmed = false;
+  var asRaf = 0;
+  var asLast = 0;
+  var asAcc = 0;
+  var asPauseUntil = 0;
+  var asIdleT = 0;
+  var asStartT = 0;
+  var asPanels = [];
+  var asPanelsAt = 0;
+  var asSc = null;
+  var asOldBehavior = "";
+
+  function getScroller() {
+    return document.scrollingElement || document.documentElement;
   }
 
-  initStarfield();
-  initHeartScratch();
-  initScrollReveal();
-  initCountdown();
+  function stopY() {
+    var max = asSc.scrollHeight - asSc.clientHeight;
+    var targets = ["#wishes", "footer"];
+    for (var i = 0; i < targets.length; i++) {
+      var el = document.querySelector(targets[i]);
+      if (el && el.offsetHeight > 0) {
+        return Math.min(Math.round(el.getBoundingClientRect().top + asSc.scrollTop), max);
+      }
+    }
+    return max;
+  }
+
+  function asBlocked() {
+    var a = document.activeElement;
+    if (root.classList.contains("covered")) return true;
+    return !!(a && a.matches && a.matches("input, select, textarea"));
+  }
+
+  function asStep(t) {
+    if (!asRunning) return;
+    if (!asLast) asLast = t;
+    var dt = Math.min(100, t - asLast);
+    asLast = t;
+    if (t < asPauseUntil) {
+      asRaf = requestAnimationFrame(asStep);
+      return;
+    }
+    var pos = asSc.scrollTop;
+    var end = stopY();
+    if (pos >= end - 1) {
+      asDone = true;
+      asStop();
+      return;
+    }
+    asAcc += (45 * dt) / 1000;
+    var move = Math.floor(asAcc);
+    if (move >= 1) {
+      asAcc -= move;
+      var y = Math.min(end, pos + move);
+      var hit = null;
+      if (t - asPanelsAt > 1000) {
+        asPanelsAt = t;
+        asPanels = [].slice.call(document.querySelectorAll("section")).filter(function (s) {
+          return s.offsetHeight > 0;
+        });
+      }
+      for (var i = 0; i < asPanels.length; i++) {
+        var p = asPanels[i];
+        if (p._asRested) continue;
+        var top = Math.round(p.getBoundingClientRect().top + asSc.scrollTop);
+        if (top > pos && top <= y) {
+          hit = p;
+          y = top;
+          break;
+        }
+      }
+      asSc.scrollTop = y;
+      if (hit) {
+        hit._asRested = true;
+        asPauseUntil = t + 2600;
+      }
+    }
+    asRaf = requestAnimationFrame(asStep);
+  }
+
+  function asStart() {
+    if (asDone || asRunning) return;
+    if (asBlocked()) {
+      clearTimeout(asStartT);
+      asStartT = setTimeout(asStart, 500);
+      return;
+    }
+    asSc = getScroller();
+    asOldBehavior = asSc.style.scrollBehavior;
+    asSc.style.scrollBehavior = "auto";
+    asRunning = true;
+    asLast = 0;
+    asPanelsAt = 0;
+    asRaf = requestAnimationFrame(asStep);
+  }
+
+  function asStop() {
+    clearTimeout(asStartT);
+    if (!asRunning) return;
+    asRunning = false;
+    cancelAnimationFrame(asRaf);
+    if (asSc) asSc.style.scrollBehavior = asOldBehavior;
+  }
+
+  function guestTook() {
+    asStop();
+    clearTimeout(asIdleT);
+    if (!asDone) asIdleT = setTimeout(asStart, 10000);
+  }
+
+  function startAutoScroll() {
+    if (asArmed || still) return;
+    asArmed = true;
+    ["touchstart", "touchmove", "wheel", "mousedown", "keydown"].forEach(function (evName) {
+      window.addEventListener(evName, guestTook, { passive: true });
+    });
+    asStartT = setTimeout(asStart, 3200);
+  }
 })();

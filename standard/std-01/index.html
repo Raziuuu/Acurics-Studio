@@ -1,284 +1,316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="covered">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf7ef" />
+  <title>Nikah Invitation | Fresco</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&family=Pinyon+Script&display=swap"
     rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Reenie+Beanie&family=Pinyon+Script&family=Amiri&display=swap"
   />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="is-locked">
-  <a href="#main-invitation" class="skip-link">Skip to invitation</a>
+<body>
+  <!-- Opening ribbon-tied envelope cover -->
+  <div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
+    <div class="env-wrap">
+      <div class="env-couple">
+        <small id="coverEyebrow">The Nikah</small>
+        <p id="coverNames">Zaid &amp; Inaya</p>
+      </div>
+      <div class="env-flap-top"></div>
+      <div class="env-flap-bot"></div>
+      <div class="env-ribbon-v"></div>
+      <div class="env-ribbon-h"></div>
+      <div class="env-seal" id="coverSeal">Z &amp; I</div>
+    </div>
+    <span class="tap" id="tap">Tap to open</span>
+  </div>
 
-  <!-- Ambient Golden Starlight Particles Canvas -->
-  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
-
-  <!-- Delicate Botanical Gold Corner Sprigs -->
-  <svg class="corner-sprig corner-sprig--tl" viewBox="0 0 64 96" fill="none" aria-hidden="true">
-    <path d="M12 8 C18 32, 26 56, 46 86" stroke="currentColor" stroke-width="1" />
-    <path d="M16 24 C28 18, 34 22, 24 32" stroke="currentColor" stroke-width="1" />
-    <path d="M22 42 C10 38, 8 48, 22 48" stroke="currentColor" stroke-width="1" />
-    <path d="M32 58 C44 52, 48 60, 34 66" stroke="currentColor" stroke-width="1" />
-  </svg>
-  <svg class="corner-sprig corner-sprig--br" viewBox="0 0 64 96" fill="none" aria-hidden="true">
-    <path d="M12 8 C18 32, 26 56, 46 86" stroke="currentColor" stroke-width="1" />
-    <path d="M16 24 C28 18, 34 22, 24 32" stroke="currentColor" stroke-width="1" />
-    <path d="M22 42 C10 38, 8 48, 22 48" stroke="currentColor" stroke-width="1" />
-    <path d="M32 58 C44 52, 48 60, 34 66" stroke="currentColor" stroke-width="1" />
-  </svg>
-
-  <!-- 1. Animated Navy Envelope + Gold Wax Seal + Ivory Card Overlay -->
-  <div
-    class="envelope-overlay"
-    id="envelopeOverlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="envNames"
+  <audio id="bgmAudio" preload="auto" loop playsinline></audio>
+  <button
+    type="button"
+    class="music-btn no-pdf"
+    id="bgmBtn"
+    aria-label="Play music"
+    hidden
   >
-    <button
-      type="button"
-      class="envelope-trigger"
-      id="openEnvelopeBtn"
-      aria-label="Tap to open wedding invitation"
-    >
-      <div class="envelope-box">
-        <div class="envelope-back"></div>
-        <div class="envelope-flap"></div>
+    <span class="bars"><i></i><i></i><i></i></span>
+  </button>
 
-        <div class="envelope-inner-card">
-          <p class="inner-card-kicker">You Are Invited</p>
-          <p class="inner-card-names" id="innerCardNames">Rayyan &amp; Alisha</p>
-        </div>
+  <div class="pg">
+    <!-- 1. The Painted Hero Card -->
+    <header class="hero">
+      <svg class="hero__botanicals" viewBox="0 0 390 844" fill="none" aria-hidden="true">
+        <g stroke="#585b2f" stroke-opacity="0.22" stroke-width="1.2">
+          <path d="M-10,130 Q75,165 110,85" />
+          <path d="M22,125 C34,104 52,102 58,122 C42,132 28,136 22,125 Z" fill="#8fa078" fill-opacity="0.28" />
+          <path d="M68,108 C80,86 98,84 104,104 C88,114 74,118 68,108 Z" fill="#8fa078" fill-opacity="0.22" />
+          <path d="M400,145 Q315,180 280,100" />
+          <path d="M368,138 C356,118 338,116 332,136 C348,146 362,150 368,138 Z" fill="#8fa078" fill-opacity="0.28" />
+          <path d="M322,118 C310,96 292,94 286,114 C302,124 316,128 322,118 Z" fill="#8fa078" fill-opacity="0.22" />
+          <path d="M-10,740 Q95,705 140,790" />
+          <path d="M32,740 C48,718 68,722 68,744 C52,750 38,748 32,740 Z" fill="#8fa078" fill-opacity="0.26" />
+          <path d="M400,745 Q295,705 245,795" />
+          <path d="M358,742 C342,720 322,724 322,746 C338,752 352,750 358,742 Z" fill="#8fa078" fill-opacity="0.26" />
+        </g>
+        <rect x="18" y="18" width="354" height="808" stroke="#585b2f" stroke-opacity="0.14" stroke-width="1" />
+      </svg>
 
-        <div class="envelope-front">
-          <p class="env-kicker">A Celebration of Love</p>
-          <p class="env-names" id="envNames">Rayyan &amp; Alisha</p>
-          <div class="env-rule" aria-hidden="true"></div>
-          <p class="env-date" id="envDate">18 April 2027</p>
-        </div>
-
-        <div class="gold-seal" aria-hidden="true"></div>
-      </div>
-
-      <span class="tap-open-label">Tap to open</span>
-    </button>
-  </div>
-
-  <!-- Floating Back & Audio Controls -->
-  <a href="../../index.html" class="studio-back-link">&larr; Studio</a>
-  <div class="floating-controls">
-    <button
-      type="button"
-      class="icon-fab"
-      id="replayBtn"
-      title="Replay Envelope"
-      aria-label="Replay envelope opening animation"
-    >
-      &#8634;
-    </button>
-    <button
-      type="button"
-      class="icon-fab"
-      id="musicToggle"
-      hidden
-      aria-pressed="false"
-      title="Toggle Music"
-      aria-label="Toggle background music"
-    >
-      &#9835;
-    </button>
-  </div>
-
-  <main id="main-invitation" class="page-main">
-    <!-- 2. Celestial Hero Section -->
-    <section class="hero-section" aria-labelledby="heroCouple">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner" id="heroInner">
-        <p class="arabic-blessing" id="arabicLine" dir="rtl" lang="ar" hidden></p>
-        <p class="arabic-translation" id="arabicTranslation" hidden></p>
-        <p class="eyebrow-rule" id="heroEyebrow">Nikah &amp; Reception Of</p>
-        <h1 class="hero-couple" id="heroCouple">
-          <span id="groomName">Rayyan</span>
-          <span class="hero-amp" aria-hidden="true">&amp;</span>
-          <span id="brideName">Alisha</span>
+      <div class="in">
+        <p class="bl ar g" id="heroArabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="ro g" id="heroEyebrow">The Nikah</p>
+        <h1 class="g g2">
+          <span id="heroGroom">Zaid</span>
+          <span class="a">&amp;</span>
+          <span id="heroBride">Inaya</span>
         </h1>
-        <div class="hero-diamond-divider" aria-hidden="true">
-          <span></span>
-          <span class="diamond-dot"></span>
-          <span></span>
+        <p class="iv g g2" id="heroWelcomeLine">We invite you to grace the nikah of our beloved children</p>
+        <div class="dt g g3">
+          <svg class="bud l" viewBox="0 0 60 40" fill="none" aria-hidden="true">
+            <path d="M55,34 Q30,22 10,8" stroke="currentColor" stroke-width="1.2" />
+            <path d="M30,22 C24,10 14,10 10,16 C18,22 25,25 30,22 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1" />
+            <path d="M44,28 C42,16 32,14 27,20 C34,26 40,29 44,28 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+          </svg>
+          <svg class="bud r" viewBox="0 0 60 40" fill="none" aria-hidden="true">
+            <path d="M55,34 Q30,22 10,8" stroke="currentColor" stroke-width="1.2" />
+            <path d="M30,22 C24,10 14,10 10,16 C18,22 25,25 30,22 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1" />
+            <path d="M44,28 C42,16 32,14 27,20 C34,26 40,29 44,28 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+          </svg>
+          <small id="heroMonth">May</small>
+          <b id="heroDay">15</b>
+          <small class="w" id="heroWeekday">Saturday</small>
+          <small id="heroYear">2027</small>
         </div>
-        <p class="hero-tagline" id="coupleTagline"></p>
-        <p class="hero-date-meta" id="heroDate"></p>
-        <p class="hero-venue-meta" id="heroVenue"></p>
+        <p class="ha g g4">In shaa Allah, at</p>
+        <p class="pl g g4" id="heroPlace">The Olive Terrace Pavilion, Hyderabad</p>
       </div>
 
-      <a href="#surprise" class="scroll-cue" aria-label="Scroll down to surprise section">
-        <span>Scroll down</span>
-        <span aria-hidden="true">&darr;</span>
+      <a class="go" href="#countdown" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </a>
+    </header>
+
+    <!-- 2. Countdown in Checker Tile Frame -->
+    <section class="cdw" id="countdown">
+      <h2 class="h2 rv" id="cdHeading">Countdown</h2>
+      <p class="sub rv" id="cdSub">Until 15 May 2027</p>
+      <svg class="fr" viewBox="0 0 350 456" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="334" height="440" rx="167" stroke="#585b2f" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 4" />
+        <rect x="18" y="18" width="314" height="420" rx="157" stroke="#585b2f" stroke-opacity="0.55" stroke-width="1" />
+        <circle cx="175" cy="18" r="5" fill="#585b2f" fill-opacity="0.65" />
+        <circle cx="175" cy="438" r="5" fill="#585b2f" fill-opacity="0.65" />
+        <path d="M12,418 h24 v24 h-24 z M314,418 h24 v24 h-24 z" stroke="#585b2f" stroke-opacity="0.28" fill="#585b2f" fill-opacity="0.06" />
+      </svg>
+      <div class="cd" role="timer" aria-label="Time until the nikah">
+        <b class="d" id="cdDays">00</b><span>Days</span>
+        <b id="cdHours">00</b><span>Hours</span>
+        <b id="cdMins">00</b><span>Minutes</span>
+        <b id="cdSecs">00</b><span>Seconds</span>
+      </div>
     </section>
 
-    <!-- 3. Gold Heart Scratch-to-Reveal Surprise -->
-    <section id="surprise" class="story-band reveal-on-scroll" aria-labelledby="surpriseTitle">
-      <div class="section-container">
-        <p class="section-kicker">A Little Surprise</p>
-        <h2 class="section-title" id="surpriseTitle">
-          Something beautiful <em>awaits.</em>
-        </h2>
+    <!-- 3. Welcome Under the Clouds -->
+    <section class="st" id="welcome">
+      <svg class="ab cl" viewBox="0 0 550 120" fill="none" aria-hidden="true">
+        <path d="M40,92 C60,55 110,48 145,70 C175,34 250,24 295,62 C335,32 405,36 440,68 C470,56 510,68 525,94 Z" fill="#e2e7e9" fill-opacity="0.7" />
+        <path d="M80,104 C115,74 175,70 215,92 C255,62 325,66 365,92 C405,74 460,82 485,104 Z" fill="#eef2f3" fill-opacity="0.85" />
+      </svg>
+      <h2 class="h2 rv">Welcome</h2>
+      <p class="tx rv" id="welcomeTagline"></p>
+      <p class="vs rv" id="welcomeVerse"></p>
+      <p class="ref rv" id="welcomeRef">Quran 30 : 21</p>
+      <p class="sig rv" id="welcomeSig"></p>
+    </section>
 
-        <div class="heart-stage">
-          <div class="heart-underlay">
-            <p class="heart-reveal-kicker">Save The Date</p>
-            <p class="heart-reveal-date" id="heartRevealDate"></p>
-            <p class="heart-reveal-sub" id="heartRevealSub"></p>
+    <!-- 4. Moments Polaroid Rail -->
+    <section class="gly" id="gallery">
+      <h2 class="h2 rv">Moments</h2>
+      <p class="cap rv">A few frames to treasure</p>
+      <div class="gal rv" id="gal">
+        <figure class="gslide"><img id="gPhoto1" alt="Wedding preparation moments" loading="lazy" crossorigin="anonymous" /></figure>
+        <figure class="gslide"><img id="gPhoto2" alt="Ceremony blooms" loading="lazy" crossorigin="anonymous" /></figure>
+        <figure class="gslide"><img id="gPhoto3" alt="Courtyard celebration" loading="lazy" crossorigin="anonymous" /></figure>
+      </div>
+      <div class="gdots no-pdf" id="gdots" aria-hidden="true">
+        <i class="on"></i><i></i><i></i>
+      </div>
+    </section>
+
+    <!-- 5. Main Ceremony on Olive Paper -->
+    <section class="cel ol" id="events">
+      <svg class="ab fo" viewBox="0 0 390 90" fill="none" aria-hidden="true">
+        <path d="M0,90 C50,40 120,40 195,70 C270,40 340,40 390,90 Z" fill="#474b26" />
+        <path d="M25,74 C80,30 140,28 195,58 C250,28 310,30 365,74" stroke="#fbf7ef" stroke-opacity="0.3" stroke-width="1" />
+      </svg>
+      <div class="hd rv">
+        <h2 class="h2">The Nikah</h2>
+        <p class="cap">In shaa Allah</p>
+      </div>
+      <svg class="ab fr" viewBox="0 0 330 434" fill="none" aria-hidden="true">
+        <rect x="6" y="6" width="318" height="422" rx="159" stroke="#fbf7ef" stroke-opacity="0.48" stroke-width="1" />
+        <rect x="15" y="15" width="300" height="404" rx="150" stroke="#fbf7ef" stroke-opacity="0.22" stroke-width="1" />
+      </svg>
+      <div class="in rv">
+        <h3 id="celVenue">The Olive Terrace Pavilion</h3>
+        <p class="ar" id="celCity">Hyderabad</p>
+        <p class="ds">Join us for the nikah, in shaa Allah.</p>
+        <p class="dd" id="celDate">Saturday, 15 May 2027</p>
+        <p class="tm" id="celTime">11:30 AM</p>
+        <a class="btn" id="celMapLink" href="#" target="_blank" rel="noopener">View on map</a>
+      </div>
+      <svg class="ab vi" viewBox="0 0 390 64" fill="none" aria-hidden="true">
+        <path d="M0,64 C70,18 135,12 195,38 C255,12 320,18 390,64 Z" fill="#fbf7ef" />
+      </svg>
+    </section>
+
+    <!-- 6. The Day & Vertical Programme Timeline -->
+    <section class="day">
+      <h2 class="h2 rv">The Day</h2>
+      <p class="cap rv" id="dayCaption">Nikah · Saturday 15 May</p>
+      <p class="it rv">A blessed afternoon, in shaa Allah, with all of you beside us.</p>
+      <div class="dates rv" id="dateStrip" aria-hidden="true"></div>
+      <div class="tl" id="timeline"></div>
+    </section>
+
+    <!-- Animated botanical tile frieze -->
+    <div class="tile rv" aria-hidden="true">
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
+    </div>
+
+    <!-- 7. Our Families in the Engraved Arch + Falling Petals -->
+    <div class="faw" id="families">
+      <svg class="ab gl" viewBox="0 0 390 80" fill="none" aria-hidden="true">
+        <path d="M0,12 Q95,70 195,24 Q295,70 390,12" stroke="#585b2f" stroke-width="2" stroke-opacity="0.45" />
+        <path d="M50,38 Q65,55 82,36 M125,46 Q140,64 158,44 M232,44 Q250,64 265,46 M308,36 Q325,55 340,38" stroke="#fbf7ef" stroke-width="1.4" stroke-opacity="0.5" />
+      </svg>
+
+      <section class="fa ol">
+        <svg class="ab ac" viewBox="0 0 334 560" fill="none" aria-hidden="true">
+          <path d="M12,548 V170 C12,78 82,12 167,12 C252,12 322,78 322,170 V548 Z" stroke="#fbf7ef" stroke-opacity="0.45" stroke-width="1" />
+          <path d="M22,538 V172 C22,88 86,22 167,22 C248,22 312,88 312,172 V538 Z" stroke="#fbf7ef" stroke-opacity="0.2" stroke-width="1" />
+        </svg>
+
+        <div class="in rv">
+          <p class="kk">With the blessings of</p>
+          <h3>Our Families</h3>
+          <div class="p">
+            <small>The groom</small>
+            <b id="famGroom">Zaid</b>
+            <span id="famGroomLine"></span>
+            <span class="gp" id="famGroomGrand"></span>
           </div>
-          <canvas
-            id="heart-scratch-canvas"
-            width="210"
-            height="192"
-            aria-label="Gold heart scratch card to reveal the date"
-          ></canvas>
-        </div>
-
-        <p class="scratch-caption-kicker">Scratch to reveal</p>
-        <p class="scratch-caption-sub" id="surpriseCaption"></p>
-        <button type="button" class="text-action-btn" id="heartTapBtn">Tap to reveal</button>
-        <button type="button" class="text-action-btn" id="heartResetBtn" hidden>Reset heart</button>
-      </div>
-    </section>
-
-    <!-- 4. Live Countdown Section -->
-    <section id="countdown" class="story-band reveal-on-scroll" aria-labelledby="countdownTitle">
-      <div class="section-container">
-        <p class="section-kicker">The Countdown</p>
-        <h2 class="section-title" id="countdownTitle">
-          Until our <em>forever begins.</em>
-        </h2>
-
-        <div class="midnight-card">
-          <p class="countdown-card-label">Celebration Countdown</p>
-          <div class="countdown-grid" id="countdownGrid" role="timer" aria-label="Wedding countdown">
-            <div class="count-box">
-              <span class="count-value" id="cdDays">00</span>
-              <span class="count-unit">Days</span>
-            </div>
-            <div class="count-box">
-              <span class="count-value" id="cdHours">00</span>
-              <span class="count-unit">Hours</span>
-            </div>
-            <div class="count-box">
-              <span class="count-value" id="cdMinutes">00</span>
-              <span class="count-unit">Minutes</span>
-            </div>
-            <div class="count-box">
-              <span class="count-value" id="cdSeconds">00</span>
-              <span class="count-unit">Seconds</span>
-            </div>
-          </div>
-          <p class="status-banner" id="countdownStatus" hidden role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="countdown-footer">
-          <p class="hero-date-meta" id="countdownDateMeta"></p>
-          <p class="hero-venue-meta" id="countdownVenueMeta"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Wedding Timeline -->
-    <section id="timeline" class="story-band reveal-on-scroll" aria-labelledby="timelineTitle">
-      <div class="section-container">
-        <p class="section-kicker">Continue The Celebration</p>
-        <h2 class="section-title" id="timelineTitle">
-          Wedding <em>Timeline</em>
-        </h2>
-        <div class="timeline-list" id="timelineList"></div>
-      </div>
-    </section>
-
-    <!-- 6. Our Families -->
-    <section id="families" class="story-band families-band reveal-on-scroll" aria-labelledby="familiesTitle">
-      <div class="section-container">
-        <p class="section-kicker">With Blessings</p>
-        <h2 class="section-title" id="familiesTitle">Our Families</h2>
-        <p class="section-subtitle" id="parentsText"></p>
-
-        <div class="families-grid">
-          <div class="midnight-card family-card">
-            <p class="family-role">Groom's Family</p>
-            <p class="family-names" id="groomFamily"></p>
-          </div>
-          <div class="midnight-card family-card">
-            <p class="family-role">Bride's Family</p>
-            <p class="family-names" id="brideFamily"></p>
+          <div class="p">
+            <small>The bride</small>
+            <b id="famBride">Inaya</b>
+            <span id="famBrideLine"></span>
           </div>
         </div>
+      </section>
+
+      <!-- Floating petals -->
+      <svg class="pet" viewBox="0 0 24 24" style="left: 5%; top: calc(160 * var(--u)); animation-delay: 0s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f2ead9" fill-opacity="0.88" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 12%; top: calc(280 * var(--u)); animation-delay: 3.1s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#d8ddc2" fill-opacity="0.82" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 86%; top: calc(180 * var(--u)); animation-delay: 1.5s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f2ead9" fill-opacity="0.88" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 90%; top: calc(320 * var(--u)); animation-delay: 4.7s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#d8ddc2" fill-opacity="0.82" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 7%; top: calc(440 * var(--u)); animation-delay: 6.2s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f7f1e3" fill-opacity="0.8" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 84%; top: calc(450 * var(--u)); animation-delay: 7.4s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f7f1e3" fill-opacity="0.8" /></svg>
+    </div>
+
+    <!-- 8. Getting There -->
+    <section class="gt" id="venue">
+      <h2 class="h2 rv">Getting There</h2>
+      <p class="cap rv">The venue</p>
+      <div class="card rv">
+        <span class="tag">Find your way</span>
+        <svg class="fl tr sway" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M10,70 Q35,38 68,12" stroke="currentColor" stroke-width="1.3" />
+          <path d="M34,44 C26,30 34,18 46,24 C44,34 40,40 34,44 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+          <path d="M48,30 C44,18 54,10 64,16 C60,26 54,28 48,30 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+        </svg>
+        <svg class="fl bl sway" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M10,70 Q35,38 68,12" stroke="currentColor" stroke-width="1.3" />
+          <path d="M34,44 C26,30 34,18 46,24 C44,34 40,40 34,44 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+          <path d="M48,30 C44,18 54,10 64,16 C60,26 54,28 48,30 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+        </svg>
+        <h3 id="cardVenue">The Olive Terrace Pavilion</h3>
+        <p class="big" id="cardBigDate">15 May</p>
+        <p class="sm" id="cardDayTime">Saturday · 11:30 AM</p>
+        <div class="hr"></div>
+        <div class="row">
+          <small>Nikah</small>
+          <span>
+            <span id="cardAddress"></span><br />
+            <a id="cardDirectionsLink" href="#" target="_blank" rel="noopener">Directions</a>
+          </span>
+        </div>
+        <div class="row route">
+          <small>Route</small>
+          <span id="cardRoute"></span>
+        </div>
+        <a class="btn" id="icsDownloadBtn" href="#" download="wedding-invitation.ics">Add to calendar</a>
       </div>
     </section>
 
-    <!-- 7. Find Us Map Card -->
-    <section id="venue" class="story-band reveal-on-scroll" aria-labelledby="venueTitle">
-      <div class="section-container">
-        <p class="section-kicker">The Celebration</p>
-        <h2 class="section-title" id="venueTitle">
-          Find <em>Us</em>
-        </h2>
-        <p class="section-subtitle">
-          We would be delighted to have you with us on this beautiful occasion.
-        </p>
+    <!-- 9. Duas & Wishes Guestbook -->
+    <section class="ws" id="wishes">
+      <h2 class="h2 rv">Duas &amp; Wishes</h2>
+      <p class="cap rv" id="wishesSub">A word for Zaid &amp; Inaya</p>
+      <div class="wbox" id="wwall">
+        <form id="wishForm" novalidate>
+          <input class="in2" id="wisherName" autocomplete="name" maxlength="60" placeholder="Your name" aria-label="Your name" />
+          <textarea class="in2" id="wisherMsg" maxlength="600" placeholder="Your wish or dua" aria-label="Your wish"></textarea>
+          <button class="send" id="wishSend" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
+            </svg>
+            Send my wish
+          </button>
+        </form>
+      </div>
+      <p class="wcount" id="wishCount"></p>
+      <div class="wgrid" id="wgrid"></div>
+      <div id="loadmore-wrap" hidden>
+        <button class="btn no-pdf" id="loadMoreBtn" type="button">Show more wishes</button>
+      </div>
+    </section>
 
-        <div class="midnight-card map-card">
-          <div class="map-frame-wrap">
-            <iframe
-              id="mapEmbedFrame"
-              title="Venue location map"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-          <p class="venue-label">Venue</p>
-          <p class="venue-title" id="venueName"></p>
-          <a
-            id="mapLinkBtn"
-            class="pill-map-btn"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open in Google Maps &rarr;
-          </a>
+    <!-- 10. Footer in the Stone Gate -->
+    <footer class="ft">
+      <div class="gate">
+        <svg viewBox="0 0 390 520" fill="none" aria-hidden="true">
+          <path d="M45,510 V215 C45,105 110,32 195,32 C280,32 345,105 345,215 V510" stroke="#585b2f" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M62,510 V218 C62,120 120,50 195,50 C270,50 328,120 328,218 V510" stroke="#585b2f" stroke-opacity="0.18" stroke-width="1" />
+          <path d="M26,510 H364" stroke="#585b2f" stroke-opacity="0.28" stroke-width="1.2" />
+        </svg>
+        <div class="in">
+          <p class="n" id="footGroom">Zaid</p>
+          <p class="a">&amp;</p>
+          <p class="n" id="footBride">Inaya</p>
+          <p class="d" id="footDate">15 May 2027</p>
         </div>
       </div>
-    </section>
-
-    <!-- 8. Closing Section -->
-    <section class="story-band closing-band reveal-on-scroll" aria-labelledby="closingTitle">
-      <div class="section-container">
-        <p class="section-kicker">With All Our Love</p>
-        <h2 class="section-title" id="closingTitle">
-          Until we meet <em>in celebration.</em>
-        </h2>
-        <p class="closing-note" id="closingNote"></p>
-        <div class="closing-monogram" id="closingMonogram" aria-hidden="true">R &bull; A</div>
-        <p class="closing-names" id="closingNames">Rayyan &amp; Alisha</p>
-        <p class="hero-date-meta" id="closingDate"></p>
+      <p class="cl" id="footClosing"></p>
+      <p class="sm" id="footNote"></p>
+      <div class="foot-tools no-pdf">
+        <button id="pdfDownloadBtn" type="button" aria-label="Save invitation" title="Save / Print Invitation">
+          ↓ Save Invitation
+        </button>
       </div>
-    </section>
-  </main>
+      <p class="credit no-pdf">Crafted by <a href="../../index.html">Acuriqs Studio</a></p>
+    </footer>
+  </div>
 
-  <footer class="site-footer">
-    <p class="footer-motto">Moments made memorable.</p>
-    <p class="footer-brand">
-      <a href="../../index.html">Acuriqs Studio</a> &middot; Standard Edition
-    </p>
-  </footer>
-
-  <audio id="bgAudioEl" preload="auto" loop playsinline></audio>
+  <div id="toast" role="status"></div>
 
   <script src="./config.js"></script>
   <script src="./script.js"></script>

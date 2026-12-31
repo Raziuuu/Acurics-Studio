@@ -22,17 +22,17 @@ window.PORTFOLIO_CONFIG = {
   templates: [
     {
       code: "STD-01",
-      title: "Midnight Gold",
+      title: "Olive Fresco",
       tier: "standard",
       price: "₹3,000",
       demoPath: "./standard/std-01/index.html",
-      palette: ["#090F1C", "#E7D391", "#F5EED9"],
-      previewLabel: "R & A",
-      previewSub: "Midnight & Champagne",
+      palette: ["#FBF7EF", "#585B2F", "#474B26"],
+      previewLabel: "Z & I",
+      previewSub: "Cream Paper & Olive Ink",
       features: [
-        "Animated envelope & gold wax seal",
-        "Gold heart scratch-to-reveal",
-        "Countdown, families & live map"
+        "Ribbon-tied envelope & painted botanical card",
+        "Engraved olive arch, polaroids & falling petals",
+        "Countdown, .ics calendar, map & wishes"
       ]
     },
     {
