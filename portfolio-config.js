@@ -97,17 +97,17 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       code: "PREM-01",
-      title: "Velvet Gold Cinema",
+      title: "Ruby Hour Cinema",
       tier: "premium",
       price: "₹6,000",
       demoPath: "./premium/prem-01/index.html",
-      palette: ["#3D0C14", "#D8C29D", "#F6F1EA"],
+      palette: ["#1A0207", "#8F1426", "#D9B47C"],
       previewLabel: "A & S",
-      previewSub: "3D Velvet Curtain Intro",
+      previewSub: "Ruby Glitter & Flip Calendar",
       features: [
-        "Tap-to-open 3D video & curtains",
-        "Live countdown & calendar",
-        "Venue map & guestbook wishes"
+        "Falling glitter, slow-mo video & velvet reveal",
+        "Rising envelope letter & 3D flip calendar",
+        "Illuminated timeline, gallery & wishes wall"
       ]
     },
     {
