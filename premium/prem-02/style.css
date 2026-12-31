@@ -342,32 +342,7 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-/* Top & Floating Controls */
-.studio-back-pill {
-  position: fixed;
-  top: 14px;
-  left: max(14px, calc(50% - 204px));
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-cream);
-  background: rgba(15, 58, 51, 0.78);
-  backdrop-filter: blur(8px);
-  color: var(--color-text-primary);
-  font-size: var(--font-size-sm);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background-color var(--motion-instant) ease;
-}
-
-.studio-back-pill:hover {
-  background: var(--color-surface-strong);
-}
-
+/* Floating Controls */
 .floating-fab-group {
   position: fixed;
   bottom: 18px;
