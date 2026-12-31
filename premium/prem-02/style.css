@@ -634,8 +634,8 @@ textarea:focus-visible {
   position: relative;
   z-index: 2;
   margin: 0 auto;
-  width: min(100%, 376px);
-  aspect-ratio: 380 / 124;
+  width: min(100%, 380px);
+  aspect-ratio: 380 / 148;
   display: grid;
   place-items: center;
   animation: boatFloat 5.2s ease-in-out infinite;
@@ -650,14 +650,10 @@ textarea:focus-visible {
 }
 
 .boat-cells-grid {
-  grid-area: 1 / 1;
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  width: 78%;
-  display: grid;
-  grid-template-columns: 0.9fr 1fr 1fr 0.85fr;
-  align-items: center;
-  text-align: center;
+  pointer-events: none;
 }
 
 @keyframes boatFloat {
@@ -671,24 +667,44 @@ textarea:focus-visible {
 }
 
 .boat-cell {
-  padding: 2px;
+  position: absolute;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
+
+.boat-cell--1 { left: 21.8%; }
+.boat-cell--2 { left: 41.0%; }
+.boat-cell--3 { left: 59.5%; }
+.boat-cell--4 { left: 78.2%; }
 
 .boat-val {
   display: block;
-  font-size: clamp(1.25rem, 4.5vw, 1.68rem);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 0.95;
   color: var(--color-text-primary);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.boat-cell--outer .boat-val {
+  font-size: clamp(1rem, 3.8vw, 1.32rem);
+}
+
+.boat-cell--inner .boat-val {
+  font-size: clamp(1.3rem, 4.8vw, 1.72rem);
 }
 
 .boat-unit {
   display: block;
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: 9px;
+  line-height: 1;
   color: var(--color-text-primary);
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 /* ==================================================
