@@ -107,7 +107,48 @@
         <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
 
         <div class="diamond-date-stage">
-          <div class="wooden-diamond">
+          <div class="wooden-diamond-wrap">
+            <svg class="diamond-wood-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="plankDark" x1="30" y1="30" x2="150" y2="150" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#533221" />
+                  <stop offset="50%" stop-color="#3a2013" />
+                  <stop offset="100%" stop-color="#2a150b" />
+                </linearGradient>
+                <linearGradient id="teakBeam" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#9e5936" />
+                  <stop offset="50%" stop-color="#7c4123" />
+                  <stop offset="100%" stop-color="#5b2d16" />
+                </linearGradient>
+                <linearGradient id="hempRope" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f2d399" />
+                  <stop offset="100%" stop-color="#a87c3e" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(45 90 90)">
+                <!-- Inner Walnut Plank Diamond -->
+                <rect x="34" y="34" width="112" height="112" rx="4" fill="url(#plankDark)" />
+                <line x1="36" y1="60" x2="144" y2="60" stroke="rgba(0,0,0,0.45)" stroke-width="1.2" />
+                <line x1="36" y1="88" x2="144" y2="88" stroke="rgba(0,0,0,0.4)" stroke-width="1.2" />
+                <line x1="36" y1="116" x2="144" y2="116" stroke="rgba(0,0,0,0.45)" stroke-width="1.2" />
+                <!-- 4 Crossed Teak Beams -->
+                <rect x="18" y="26" width="144" height="14" rx="2.5" fill="url(#teakBeam)" stroke="#3b1b0c" stroke-width="1" />
+                <rect x="18" y="140" width="144" height="14" rx="2.5" fill="url(#teakBeam)" stroke="#3b1b0c" stroke-width="1" />
+                <rect x="26" y="18" width="14" height="144" rx="2.5" fill="url(#teakBeam)" stroke="#3b1b0c" stroke-width="1" />
+                <rect x="140" y="18" width="14" height="144" rx="2.5" fill="url(#teakBeam)" stroke="#3b1b0c" stroke-width="1" />
+                <!-- Rope Lashings at All 4 Corners -->
+                <g stroke="url(#hempRope)" stroke-width="2.4" stroke-linecap="round">
+                  <!-- Top-Left -->
+                  <path d="M24 24 L42 42 M42 24 L24 42 M25 33 H41 M33 25 V41" />
+                  <!-- Top-Right -->
+                  <path d="M138 24 L156 42 M156 24 L138 42 M139 33 H155 M147 25 V41" />
+                  <!-- Bottom-Left -->
+                  <path d="M24 138 L42 156 M42 138 L24 156 M25 147 H41 M33 139 V155" />
+                  <!-- Bottom-Right -->
+                  <path d="M138 138 L156 156 M156 138 L138 156 M139 147 H155 M147 139 V155" />
+                </g>
+              </g>
+            </svg>
             <span class="diamond-day-number" id="dayNumber">24</span>
           </div>
         </div>
@@ -126,23 +167,76 @@
         <h2 class="section-script-title gold-shimmer anim-text" style="--stagger:1">Until Forever Begins</h2>
         <div class="gold-flourish anim-text" style="--stagger:2" aria-hidden="true"><span></span></div>
         <div class="boat-pond-wrap">
-          <div class="water-ripple" aria-hidden="true"></div>
+          <div class="water-ripple water-ripple--1" aria-hidden="true"></div>
+          <div class="water-ripple water-ripple--2" aria-hidden="true"></div>
+          <div class="water-ripple water-ripple--3" aria-hidden="true"></div>
           <div class="wooden-boat" role="timer" aria-label="Time until wedding">
-            <div class="boat-cell">
-              <span class="boat-val" id="cdDays">00</span>
-              <span class="boat-unit">Days</span>
-            </div>
-            <div class="boat-cell">
-              <span class="boat-val" id="cdHours">00</span>
-              <span class="boat-unit">Hours</span>
-            </div>
-            <div class="boat-cell">
-              <span class="boat-val" id="cdMinutes">00</span>
-              <span class="boat-unit">Min</span>
-            </div>
-            <div class="boat-cell">
-              <span class="boat-val" id="cdSeconds">00</span>
-              <span class="boat-unit">Sec</span>
+            <svg class="canoe-svg" viewBox="0 0 380 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="hullPlanks" x1="0" y1="10" x2="0" y2="114" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3e2011" />
+                  <stop offset="50%" stop-color="#60361f" />
+                  <stop offset="100%" stop-color="#33190b" />
+                </linearGradient>
+                <linearGradient id="gunwaleRim" x1="0" y1="0" x2="380" y2="124" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a86a3b" />
+                  <stop offset="50%" stop-color="#8b4f26" />
+                  <stop offset="100%" stop-color="#c38451" />
+                </linearGradient>
+                <linearGradient id="thwartSeat" x1="0" y1="14" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#9b5f33" />
+                  <stop offset="50%" stop-color="#76421f" />
+                  <stop offset="100%" stop-color="#4e2911" />
+                </linearGradient>
+                <clipPath id="hullClip">
+                  <path d="M14 62 Q190 -4 366 62 Q190 128 14 62 Z" />
+                </clipPath>
+              </defs>
+              <!-- Drop Shadow on Water -->
+              <path d="M10 66 Q190 4 370 66 Q190 132 10 66 Z" fill="rgba(0,0,0,0.45)" />
+              <!-- Boat Hull Interior -->
+              <g clip-path="url(#hullClip)">
+                <rect x="0" y="0" width="380" height="124" fill="url(#hullPlanks)" />
+                <!-- Wood Plank Seams -->
+                <line x1="10" y1="36" x2="370" y2="36" stroke="rgba(22,10,4,0.6)" stroke-width="1.4" />
+                <line x1="10" y1="50" x2="370" y2="50" stroke="rgba(22,10,4,0.55)" stroke-width="1.4" />
+                <line x1="10" y1="64" x2="370" y2="64" stroke="rgba(22,10,4,0.55)" stroke-width="1.4" />
+                <line x1="10" y1="78" x2="370" y2="78" stroke="rgba(22,10,4,0.55)" stroke-width="1.4" />
+                <line x1="10" y1="92" x2="370" y2="92" stroke="rgba(22,10,4,0.6)" stroke-width="1.4" />
+                <!-- Inner Ribs -->
+                <line x1="76" y1="16" x2="76" y2="108" stroke="rgba(165,104,60,0.35)" stroke-width="3" />
+                <line x1="154" y1="10" x2="154" y2="114" stroke="rgba(165,104,60,0.35)" stroke-width="3" />
+                <line x1="226" y1="10" x2="226" y2="114" stroke="rgba(165,104,60,0.35)" stroke-width="3" />
+                <line x1="304" y1="16" x2="304" y2="108" stroke="rgba(165,104,60,0.35)" stroke-width="3" />
+                <!-- Bow & Stern End Decks -->
+                <path d="M12 62 L52 38 L52 86 Z" fill="#6f3e20" stroke="#33190b" stroke-width="1.2" />
+                <path d="M368 62 L328 38 L328 86 Z" fill="#6f3e20" stroke="#33190b" stroke-width="1.2" />
+                <!-- 3 Vertical Wooden Thwart Benches -->
+                <rect x="110" y="16" width="16" height="92" rx="2" fill="url(#thwartSeat)" stroke="#33190b" stroke-width="1.2" />
+                <rect x="184" y="12" width="12" height="100" rx="2" fill="url(#thwartSeat)" stroke="#33190b" stroke-width="1.2" />
+                <rect x="256" y="16" width="13" height="92" rx="2" fill="url(#thwartSeat)" stroke="#33190b" stroke-width="1.2" />
+              </g>
+              <!-- Outer Carved Gunwale Rim -->
+              <path d="M10 62 Q190 -8 370 62 Q190 132 10 62 Z" stroke="url(#gunwaleRim)" stroke-width="7.5" fill="none" />
+              <path d="M10 62 Q190 -8 370 62 Q190 132 10 62 Z" stroke="rgba(255,220,175,0.28)" stroke-width="1.2" fill="none" />
+            </svg>
+            <div class="boat-cells-grid">
+              <div class="boat-cell">
+                <span class="boat-val" id="cdDays">00</span>
+                <span class="boat-unit">Days</span>
+              </div>
+              <div class="boat-cell">
+                <span class="boat-val" id="cdHours">00</span>
+                <span class="boat-unit">Hours</span>
+              </div>
+              <div class="boat-cell">
+                <span class="boat-val" id="cdMinutes">00</span>
+                <span class="boat-unit">Min</span>
+              </div>
+              <div class="boat-cell">
+                <span class="boat-val" id="cdSeconds">00</span>
+                <span class="boat-unit">Sec</span>
+              </div>
             </div>
           </div>
         </div>
