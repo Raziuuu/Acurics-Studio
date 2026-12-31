@@ -27,7 +27,7 @@ window.PORTFOLIO_CONFIG = {
       price: "₹3,000",
       demoPath: "./standard/std-01/index.html",
       palette: ["#FBF7EF", "#585B2F", "#474B26"],
-      previewLabel: "Z & I",
+      previewLabel: "K & M",
       previewSub: "Cream Paper & Olive Ink",
       features: [
         "Ribbon-tied envelope & painted botanical card",

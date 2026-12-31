@@ -1,14 +1,14 @@
 window.INVITATION_CONFIG = {
   couple: {
-    bride: "Inaya",
-    groom: "Zaid",
-    initials: "Z & I",
+    bride: "Muna",
+    groom: "Kai Azer",
+    initials: "K & M",
     eyebrow: "The Nikah",
     arabicLine: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     arabicTranslation: "\"And We created you in pairs\"",
     welcomeLine: "We invite you to grace the nikah of our beloved children",
     tagline:
-      "In the name of Allah, the Most Gracious and the Most Merciful. With the blessings of our families, we joyfully invite you to celebrate the nikah ceremony of our beloved son Zaid with Inaya.",
+      "In the name of Allah, the Most Gracious and the Most Merciful. With the blessings of our families, we joyfully invite you to celebrate the nikah ceremony of our beloved son Kai Azer with Muna.",
     verse:
       "“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”",
     verseRef: "Quran 30 : 21",
