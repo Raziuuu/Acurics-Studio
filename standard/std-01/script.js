@@ -36,9 +36,8 @@
   /* ---------- 1. INJECT CONFIG DETAILS ---------- */
   document.title = groom + " & " + bride + " — Nikah Invitation";
 
-  $("#coverEyebrow").textContent = couple.eyebrow || "The Nikah";
-  $("#coverNames").textContent = groom + " & " + bride;
-  $("#coverSeal").textContent = initials;
+  var coverLabel = $("#coverLabel");
+  if (coverLabel) coverLabel.textContent = initials;
 
   $("#heroArabic").textContent = couple.arabicLine || "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
   $("#heroEyebrow").textContent = couple.eyebrow || "The Nikah";
@@ -120,8 +119,7 @@
     row.className = "ti rv";
     var textBlock = document.createElement("div");
     textBlock.className = "t";
-    textBlock.innerHTML =
-      "<small></small><h3></h3><p></p>";
+    textBlock.innerHTML = "<small></small><h3></h3><p></p>";
     textBlock.querySelector("small").textContent = item.time || item.dateTime || "";
     textBlock.querySelector("h3").textContent = item.title || "";
     textBlock.querySelector("p").textContent = item.place || item.description || "";
@@ -210,15 +208,27 @@
     sub: $("#cdSub")
   };
   var cdTimer = null;
+  var lastSec = "";
 
   function updateCountdown() {
     var diff = weddingAt.getTime() - Date.now();
     var past = diff <= 0;
     var d = Math.abs(diff);
+    var secStr = String(Math.floor((d % 60000) / 1000)).padStart(2, "0");
+
     cdNodes.d.textContent = String(Math.floor(d / 86400000)).padStart(2, "0");
     cdNodes.h.textContent = String(Math.floor((d % 86400000) / 3600000)).padStart(2, "0");
     cdNodes.m.textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, "0");
-    cdNodes.s.textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, "0");
+    cdNodes.s.textContent = secStr;
+
+    if (!still && secStr !== lastSec) {
+      lastSec = secStr;
+      cdNodes.s.classList.add("tick");
+      setTimeout(function () {
+        cdNodes.s.classList.remove("tick");
+      }, 220);
+    }
+
     if (past && cdNodes.head.dataset.flipped !== "1") {
       cdNodes.head.dataset.flipped = "1";
       cdNodes.head.textContent = "Together for";
@@ -281,7 +291,7 @@
     }
   });
 
-  /* ---------- 5. COVER UNTYING + REVEAL ---------- */
+  /* ---------- 5. COVER REVEAL & SCROLL ANIMATIONS ---------- */
   var root = document.documentElement;
   var cover = $("#cover");
   var gone = false;
@@ -294,7 +304,7 @@
     window.scrollTo(0, 0);
     setTimeout(function () {
       root.classList.add("shown");
-    }, 120);
+    }, 100);
   }
 
   function openInvite() {
@@ -307,7 +317,7 @@
       bgmAudio.play().catch(function () {});
     }
 
-    setTimeout(dropCover, still ? 100 : 850);
+    setTimeout(dropCover, still ? 80 : 750);
     startAutoScroll();
   }
 
@@ -319,7 +329,6 @@
     }
   });
 
-  /* Scroll reveals */
   var rv = [].slice.call(document.querySelectorAll(".rv"));
   if (!("IntersectionObserver" in window) || still) {
     rv.forEach(function (el) { el.classList.add("vis"); });

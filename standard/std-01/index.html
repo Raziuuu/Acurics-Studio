@@ -11,22 +11,17 @@
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Reenie+Beanie&family=Pinyon+Script&family=Amiri&display=swap"
   />
+  <link rel="preload" as="image" href="./assets/cover-env.jpg" />
+  <link rel="preload" as="image" href="./assets/hero-card.jpg" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- Opening ribbon-tied envelope cover -->
+  <!-- 0. Ribbon-Tied Painted Coastal Envelope Cover -->
   <div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
-    <div class="env-wrap">
-      <div class="env-couple">
-        <small id="coverEyebrow">The Nikah</small>
-        <p id="coverNames">Zaid &amp; Inaya</p>
-      </div>
-      <div class="env-flap-top"></div>
-      <div class="env-flap-bot"></div>
-      <div class="env-ribbon-v"></div>
-      <div class="env-ribbon-h"></div>
-      <div class="env-seal" id="coverSeal">Z &amp; I</div>
+    <div class="stage">
+      <div class="stage-sheen"></div>
     </div>
+    <span class="seal-pill" id="coverLabel">Z &amp; I</span>
     <span class="tap" id="tap">Tap to open</span>
   </div>
 
@@ -42,24 +37,9 @@
   </button>
 
   <div class="pg">
-    <!-- 1. The Painted Hero Card -->
+    <!-- 1. The Painted Card Hero -->
     <header class="hero">
-      <svg class="hero__botanicals" viewBox="0 0 390 844" fill="none" aria-hidden="true">
-        <g stroke="#585b2f" stroke-opacity="0.22" stroke-width="1.2">
-          <path d="M-10,130 Q75,165 110,85" />
-          <path d="M22,125 C34,104 52,102 58,122 C42,132 28,136 22,125 Z" fill="#8fa078" fill-opacity="0.28" />
-          <path d="M68,108 C80,86 98,84 104,104 C88,114 74,118 68,108 Z" fill="#8fa078" fill-opacity="0.22" />
-          <path d="M400,145 Q315,180 280,100" />
-          <path d="M368,138 C356,118 338,116 332,136 C348,146 362,150 368,138 Z" fill="#8fa078" fill-opacity="0.28" />
-          <path d="M322,118 C310,96 292,94 286,114 C302,124 316,128 322,118 Z" fill="#8fa078" fill-opacity="0.22" />
-          <path d="M-10,740 Q95,705 140,790" />
-          <path d="M32,740 C48,718 68,722 68,744 C52,750 38,748 32,740 Z" fill="#8fa078" fill-opacity="0.26" />
-          <path d="M400,745 Q295,705 245,795" />
-          <path d="M358,742 C342,720 322,724 322,746 C338,752 352,750 358,742 Z" fill="#8fa078" fill-opacity="0.26" />
-        </g>
-        <rect x="18" y="18" width="354" height="808" stroke="#585b2f" stroke-opacity="0.14" stroke-width="1" />
-      </svg>
-
+      <div class="po" aria-hidden="true"></div>
       <div class="in">
         <p class="bl ar g" id="heroArabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         <p class="ro g" id="heroEyebrow">The Nikah</p>
@@ -70,15 +50,15 @@
         </h1>
         <p class="iv g g2" id="heroWelcomeLine">We invite you to grace the nikah of our beloved children</p>
         <div class="dt g g3">
-          <svg class="bud l" viewBox="0 0 60 40" fill="none" aria-hidden="true">
-            <path d="M55,34 Q30,22 10,8" stroke="currentColor" stroke-width="1.2" />
-            <path d="M30,22 C24,10 14,10 10,16 C18,22 25,25 30,22 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1" />
-            <path d="M44,28 C42,16 32,14 27,20 C34,26 40,29 44,28 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+          <svg class="bud l" viewBox="0 0 60 44" fill="none" aria-hidden="true">
+            <path d="M56,36 Q32,24 10,8" stroke="#585b2f" stroke-width="1.3" />
+            <ellipse cx="22" cy="18" rx="9" ry="5" transform="rotate(-28 22 18)" fill="#efb5b5" stroke="#585b2f" stroke-width="0.9" />
+            <ellipse cx="38" cy="27" rx="8" ry="4" transform="rotate(-22 38 27)" fill="#8fa078" stroke="#585b2f" stroke-width="0.8" />
           </svg>
-          <svg class="bud r" viewBox="0 0 60 40" fill="none" aria-hidden="true">
-            <path d="M55,34 Q30,22 10,8" stroke="currentColor" stroke-width="1.2" />
-            <path d="M30,22 C24,10 14,10 10,16 C18,22 25,25 30,22 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1" />
-            <path d="M44,28 C42,16 32,14 27,20 C34,26 40,29 44,28 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1" />
+          <svg class="bud r" viewBox="0 0 60 44" fill="none" aria-hidden="true">
+            <path d="M4,36 Q28,24 50,8" stroke="#585b2f" stroke-width="1.3" />
+            <ellipse cx="38" cy="18" rx="9" ry="5" transform="rotate(28 38 18)" fill="#efb5b5" stroke="#585b2f" stroke-width="0.9" />
+            <ellipse cx="22" cy="27" rx="8" ry="4" transform="rotate(22 22 27)" fill="#8fa078" stroke="#585b2f" stroke-width="0.8" />
           </svg>
           <small id="heroMonth">May</small>
           <b id="heroDay">15</b>
@@ -96,18 +76,12 @@
       </a>
     </header>
 
-    <!-- 2. Countdown in Checker Tile Frame -->
+    <!-- 2. Countdown in Painted Checker Tile Frame -->
     <section class="cdw" id="countdown">
       <h2 class="h2 rv" id="cdHeading">Countdown</h2>
       <p class="sub rv" id="cdSub">Until 15 May 2027</p>
-      <svg class="fr" viewBox="0 0 350 456" fill="none" aria-hidden="true">
-        <rect x="8" y="8" width="334" height="440" rx="167" stroke="#585b2f" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 4" />
-        <rect x="18" y="18" width="314" height="420" rx="157" stroke="#585b2f" stroke-opacity="0.55" stroke-width="1" />
-        <circle cx="175" cy="18" r="5" fill="#585b2f" fill-opacity="0.65" />
-        <circle cx="175" cy="438" r="5" fill="#585b2f" fill-opacity="0.65" />
-        <path d="M12,418 h24 v24 h-24 z M314,418 h24 v24 h-24 z" stroke="#585b2f" stroke-opacity="0.28" fill="#585b2f" fill-opacity="0.06" />
-      </svg>
-      <div class="cd" role="timer" aria-label="Time until the nikah">
+      <img class="fr rv" src="./assets/checker-frame.jpg" alt="" loading="lazy" />
+      <div class="cd rv" role="timer" aria-label="Time until the nikah">
         <b class="d" id="cdDays">00</b><span>Days</span>
         <b id="cdHours">00</b><span>Hours</span>
         <b id="cdMins">00</b><span>Minutes</span>
@@ -115,11 +89,11 @@
       </div>
     </section>
 
-    <!-- 3. Welcome Under the Clouds -->
+    <!-- 3. Welcome Under Drifting Clouds -->
     <section class="st" id="welcome">
-      <svg class="ab cl" viewBox="0 0 550 120" fill="none" aria-hidden="true">
-        <path d="M40,92 C60,55 110,48 145,70 C175,34 250,24 295,62 C335,32 405,36 440,68 C470,56 510,68 525,94 Z" fill="#e2e7e9" fill-opacity="0.7" />
-        <path d="M80,104 C115,74 175,70 215,92 C255,62 325,66 365,92 C405,74 460,82 485,104 Z" fill="#eef2f3" fill-opacity="0.85" />
+      <svg class="ab cl" viewBox="0 0 560 130" fill="none" aria-hidden="true">
+        <path d="M40,96 C62,56 114,48 150,72 C180,32 256,22 302,64 C344,32 414,36 450,72 C480,58 520,72 536,98 Z" fill="#d9e0e3" fill-opacity="0.72" />
+        <path d="M84,110 C120,76 180,72 222,94 C262,62 332,68 372,96 C412,76 468,86 496,110 Z" fill="#eae2d2" fill-opacity="0.72" />
       </svg>
       <h2 class="h2 rv">Welcome</h2>
       <p class="tx rv" id="welcomeTagline"></p>
@@ -128,7 +102,7 @@
       <p class="sig rv" id="welcomeSig"></p>
     </section>
 
-    <!-- 4. Moments Polaroid Rail -->
+    <!-- 4. Polaroid Moments Rail -->
     <section class="gly" id="gallery">
       <h2 class="h2 rv">Moments</h2>
       <p class="cap rv">A few frames to treasure</p>
@@ -142,34 +116,39 @@
       </div>
     </section>
 
-    <!-- 5. Main Ceremony on Olive Paper -->
+    <!-- 5. Main Ceremony on Olive Paper with Painted Fountain & Hillside Villa -->
     <section class="cel ol" id="events">
-      <svg class="ab fo" viewBox="0 0 390 90" fill="none" aria-hidden="true">
-        <path d="M0,90 C50,40 120,40 195,70 C270,40 340,40 390,90 Z" fill="#474b26" />
-        <path d="M25,74 C80,30 140,28 195,58 C250,28 310,30 365,74" stroke="#fbf7ef" stroke-opacity="0.3" stroke-width="1" />
-      </svg>
-      <div class="hd rv">
-        <h2 class="h2">The Nikah</h2>
-        <p class="cap">In shaa Allah</p>
+      <div class="cel__fo-wrap">
+        <img src="./assets/fountain-top.jpg" alt="" loading="lazy" />
       </div>
-      <svg class="ab fr" viewBox="0 0 330 434" fill="none" aria-hidden="true">
-        <rect x="6" y="6" width="318" height="422" rx="159" stroke="#fbf7ef" stroke-opacity="0.48" stroke-width="1" />
-        <rect x="15" y="15" width="300" height="404" rx="150" stroke="#fbf7ef" stroke-opacity="0.22" stroke-width="1" />
-      </svg>
-      <div class="in rv">
-        <h3 id="celVenue">The Olive Terrace Pavilion</h3>
-        <p class="ar" id="celCity">Hyderabad</p>
-        <p class="ds">Join us for the nikah, in shaa Allah.</p>
-        <p class="dd" id="celDate">Saturday, 15 May 2027</p>
-        <p class="tm" id="celTime">11:30 AM</p>
-        <a class="btn" id="celMapLink" href="#" target="_blank" rel="noopener">View on map</a>
+
+      <div class="cel__body">
+        <div class="hd rv">
+          <h2>The Nikah</h2>
+          <p class="cap">In shaa Allah</p>
+        </div>
+
+        <div class="cel__frame rv">
+          <svg viewBox="0 0 330 390" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="318" height="378" rx="4" stroke="#fbf7ef" stroke-opacity="0.45" stroke-width="1" />
+            <rect x="14" y="14" width="302" height="362" rx="2" stroke="#fbf7ef" stroke-opacity="0.22" stroke-width="1" />
+            <path d="M165,6 Q178,18 165,24 Q152,18 165,6 Z M165,384 Q178,372 165,366 Q152,372 165,384 Z" fill="#fbf7ef" fill-opacity="0.35" />
+          </svg>
+          <h3 id="celVenue">The Olive Terrace Pavilion</h3>
+          <p class="ar" id="celCity">Hyderabad</p>
+          <p class="ds">Join us for the nikah, in shaa Allah.</p>
+          <p class="dd" id="celDate">Saturday, 15 May 2027</p>
+          <p class="tm" id="celTime">11:30 AM</p>
+          <a class="btn" id="celMapLink" href="#" target="_blank" rel="noopener">View on map</a>
+        </div>
       </div>
-      <svg class="ab vi" viewBox="0 0 390 64" fill="none" aria-hidden="true">
-        <path d="M0,64 C70,18 135,12 195,38 C255,12 320,18 390,64 Z" fill="#fbf7ef" />
-      </svg>
+
+      <div class="cel__vi-wrap">
+        <img src="./assets/villa-bot.jpg" alt="" loading="lazy" />
+      </div>
     </section>
 
-    <!-- 6. The Day & Vertical Programme Timeline -->
+    <!-- 6. The Day & Vertical Timeline -->
     <section class="day">
       <h2 class="h2 rv">The Day</h2>
       <p class="cap rv" id="dayCaption">Nikah · Saturday 15 May</p>
@@ -178,29 +157,27 @@
       <div class="tl" id="timeline"></div>
     </section>
 
-    <!-- Animated botanical tile frieze -->
+    <!-- Animated Floral Tile Strip -->
     <div class="tile rv" aria-hidden="true">
-      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
-      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
-      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
-      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
-      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.22"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="#585b2f" stroke-width="1.2" fill="#b45a3c" fill-opacity="0.6"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="#585b2f" stroke-width="1.2" fill="#5e7f76" fill-opacity="0.65"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="#585b2f" stroke-width="1.2" fill="#b45a3c" fill-opacity="0.6"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="#585b2f" stroke-width="1.2" fill="#5e7f76" fill-opacity="0.65"/></svg></div>
+      <div class="tile-cell"><svg viewBox="0 0 40 40" fill="none"><path d="M20,34 V8 M20,26 C12,24 10,16 14,12 C18,16 19,21 20,26 Z M20,20 C28,18 30,10 26,6 C22,10 21,15 20,20 Z" stroke="#585b2f" stroke-width="1.2" fill="#b45a3c" fill-opacity="0.6"/></svg></div>
     </div>
 
-    <!-- 7. Our Families in the Engraved Arch + Falling Petals -->
+    <!-- 7. Our Families Inside Painted Rose Arch + Falling Petals -->
     <div class="faw" id="families">
-      <svg class="ab gl" viewBox="0 0 390 80" fill="none" aria-hidden="true">
-        <path d="M0,12 Q95,70 195,24 Q295,70 390,12" stroke="#585b2f" stroke-width="2" stroke-opacity="0.45" />
-        <path d="M50,38 Q65,55 82,36 M125,46 Q140,64 158,44 M232,44 Q250,64 265,46 M308,36 Q325,55 340,38" stroke="#fbf7ef" stroke-width="1.4" stroke-opacity="0.5" />
-      </svg>
+      <div class="faw__arch-top">
+        <img src="./assets/rose-arch.jpg" alt="" loading="lazy" />
+      </div>
 
-      <section class="fa ol">
-        <svg class="ab ac" viewBox="0 0 334 560" fill="none" aria-hidden="true">
-          <path d="M12,548 V170 C12,78 82,12 167,12 C252,12 322,78 322,170 V548 Z" stroke="#fbf7ef" stroke-opacity="0.45" stroke-width="1" />
-          <path d="M22,538 V172 C22,88 86,22 167,22 C248,22 312,88 312,172 V538 Z" stroke="#fbf7ef" stroke-opacity="0.2" stroke-width="1" />
-        </svg>
-
-        <div class="in rv">
+      <section class="fa">
+        <div class="fa__frame rv">
+          <svg viewBox="0 0 322 460" fill="none" aria-hidden="true">
+            <path d="M10,450 V160 C10,72 78,10 161,10 C244,10 312,72 312,160 V450 Z" stroke="#fbf7ef" stroke-opacity="0.45" stroke-width="1" />
+            <path d="M20,440 V162 C20,82 82,20 161,20 C240,20 302,82 302,162 V440 Z" stroke="#fbf7ef" stroke-opacity="0.22" stroke-width="1" />
+          </svg>
           <p class="kk">With the blessings of</p>
           <h3>Our Families</h3>
           <div class="p">
@@ -217,13 +194,15 @@
         </div>
       </section>
 
-      <!-- Floating petals -->
-      <svg class="pet" viewBox="0 0 24 24" style="left: 5%; top: calc(160 * var(--u)); animation-delay: 0s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f2ead9" fill-opacity="0.88" /></svg>
-      <svg class="pet" viewBox="0 0 24 24" style="left: 12%; top: calc(280 * var(--u)); animation-delay: 3.1s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#d8ddc2" fill-opacity="0.82" /></svg>
-      <svg class="pet" viewBox="0 0 24 24" style="left: 86%; top: calc(180 * var(--u)); animation-delay: 1.5s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f2ead9" fill-opacity="0.88" /></svg>
-      <svg class="pet" viewBox="0 0 24 24" style="left: 90%; top: calc(320 * var(--u)); animation-delay: 4.7s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#d8ddc2" fill-opacity="0.82" /></svg>
-      <svg class="pet" viewBox="0 0 24 24" style="left: 7%; top: calc(440 * var(--u)); animation-delay: 6.2s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f7f1e3" fill-opacity="0.8" /></svg>
-      <svg class="pet" viewBox="0 0 24 24" style="left: 84%; top: calc(450 * var(--u)); animation-delay: 7.4s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f7f1e3" fill-opacity="0.8" /></svg>
+      <div class="faw__arch-bot"></div>
+
+      <!-- Falling Pink Watercolor Petals -->
+      <svg class="pet" viewBox="0 0 24 24" style="left: 5%; top: calc(160 * var(--u)); animation-delay: 0s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f2b8bd" fill-opacity="0.9" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 11%; top: calc(270 * var(--u)); animation-delay: 2.6s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#fbe7e9" fill-opacity="0.88" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 86%; top: calc(175 * var(--u)); animation-delay: 1.4s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f2b8bd" fill-opacity="0.9" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 90%; top: calc(300 * var(--u)); animation-delay: 4.1s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#fbe7e9" fill-opacity="0.88" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 7%; top: calc(390 * var(--u)); animation-delay: 5.8s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f5c6cb" fill-opacity="0.85" /></svg>
+      <svg class="pet" viewBox="0 0 24 24" style="left: 84%; top: calc(410 * var(--u)); animation-delay: 7.2s"><path d="M12,2 C18,6 20,14 12,22 C4,14 6,6 12,2 Z" fill="#f5c6cb" fill-opacity="0.85" /></svg>
     </div>
 
     <!-- 8. Getting There -->
@@ -261,11 +240,27 @@
       </div>
     </section>
 
-    <!-- 9. Duas & Wishes Guestbook -->
+    <!-- 9. Duas & Wishes with Fluttering Butterfly Window -->
     <section class="ws" id="wishes">
+      <div class="win-art rv" aria-hidden="true">
+        <svg class="butterfly" viewBox="0 0 36 36" fill="none">
+          <path d="M18,18 C10,8 4,10 6,18 C4,24 12,26 18,20 C24,26 32,24 30,18 C32,10 26,8 18,18 Z" fill="#5b7aa8" fill-opacity="0.82" stroke="#2c3e5a" stroke-width="0.8" />
+        </svg>
+        <svg viewBox="0 0 180 150" fill="none">
+          <rect x="44" y="14" width="92" height="106" rx="4" fill="#d9e5ef" stroke="#8a7965" stroke-width="3" />
+          <line x1="90" y1="14" x2="90" y2="120" stroke="#8a7965" stroke-width="2" />
+          <line x1="44" y1="67" x2="136" y2="67" stroke="#8a7965" stroke-width="2" />
+          <rect x="30" y="114" width="120" height="24" rx="2" fill="#e6d7be" stroke="#7d6d58" stroke-width="1.5" />
+          <circle cx="52" cy="110" r="9" fill="#f2b8bd" />
+          <circle cx="72" cy="108" r="10" fill="#fbf7ef" stroke="#d5c6b0" />
+          <circle cx="92" cy="111" r="9" fill="#f2b8bd" />
+          <circle cx="114" cy="108" r="10" fill="#fbf7ef" stroke="#d5c6b0" />
+          <circle cx="132" cy="110" r="8" fill="#8fa078" />
+        </svg>
+      </div>
       <h2 class="h2 rv">Duas &amp; Wishes</h2>
       <p class="cap rv" id="wishesSub">A word for Zaid &amp; Inaya</p>
-      <div class="wbox" id="wwall">
+      <div class="wbox rv" id="wwall">
         <form id="wishForm" novalidate>
           <input class="in2" id="wisherName" autocomplete="name" maxlength="60" placeholder="Your name" aria-label="Your name" />
           <textarea class="in2" id="wisherMsg" maxlength="600" placeholder="Your wish or dua" aria-label="Your wish"></textarea>
@@ -284,14 +279,10 @@
       </div>
     </section>
 
-    <!-- 10. Footer in the Stone Gate -->
+    <!-- 10. Footer in Painted Stone Archway -->
     <footer class="ft">
-      <div class="gate">
-        <svg viewBox="0 0 390 520" fill="none" aria-hidden="true">
-          <path d="M45,510 V215 C45,105 110,32 195,32 C280,32 345,105 345,215 V510" stroke="#585b2f" stroke-opacity="0.32" stroke-width="1.5" />
-          <path d="M62,510 V218 C62,120 120,50 195,50 C270,50 328,120 328,218 V510" stroke="#585b2f" stroke-opacity="0.18" stroke-width="1" />
-          <path d="M26,510 H364" stroke="#585b2f" stroke-opacity="0.28" stroke-width="1.2" />
-        </svg>
+      <div class="gate rv">
+        <img src="./assets/stone-gate.jpg" alt="" loading="lazy" />
         <div class="in">
           <p class="n" id="footGroom">Zaid</p>
           <p class="a">&amp;</p>
@@ -299,8 +290,8 @@
           <p class="d" id="footDate">15 May 2027</p>
         </div>
       </div>
-      <p class="cl" id="footClosing"></p>
-      <p class="sm" id="footNote"></p>
+      <p class="cl rv" id="footClosing"></p>
+      <p class="sm rv" id="footNote"></p>
       <div class="foot-tools no-pdf">
         <button id="pdfDownloadBtn" type="button" aria-label="Save invitation" title="Save / Print Invitation">
           ↓ Save Invitation
