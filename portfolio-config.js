@@ -112,17 +112,17 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       code: "PREM-02",
-      title: "Palace Courtyard",
+      title: "Emerald Lily Pond",
       tier: "premium",
       price: "₹6,000",
       demoPath: "./premium/prem-02/index.html",
-      palette: ["#241418", "#E3B968", "#F9EFE4"],
-      previewLabel: "K & A",
-      previewSub: "Royal Motion Suite",
+      palette: ["#0F3A33", "#809B6F", "#E0D9BD"],
+      previewLabel: "B & I",
+      previewSub: "Botanical Lotus Suite",
       features: [
-        "Tap-to-open video curtain",
-        "Synced audio experience",
-        "Full ceremony itinerary"
+        "Frosted emerald cover & floating petals",
+        "Wooden boat countdown & diamond date",
+        "Family cards, moments & guestbook"
       ]
     },
     {

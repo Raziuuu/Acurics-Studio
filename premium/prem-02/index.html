@@ -3,43 +3,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PREM-02 | Palace Courtyard</title>
+  <title>Nikah Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Maitree:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body class="is-locked">
-  <section class="cover-screen" id="coverScreen">
-    <button type="button" class="open-btn" id="openInviteBtn">Open Invitation</button>
-  </section>
+  <a href="#pondMain" class="skip-link">Skip to invitation</a>
 
-  <section class="video-stage" id="videoStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" playsinline webkit-playsinline preload="auto" muted></video>
-    <div class="video-overlay" id="videoNameOverlay">
-      <p id="videoInitials"></p>
-      <h2><span id="videoBride"></span> &amp; <span id="videoGroom"></span></h2>
-      <p id="videoTagline"></p>
+  <div class="ambient-leaf-bg" aria-hidden="true"></div>
+
+  <!-- 1. Frosted Emerald Opening Cover -->
+  <div
+    class="cover-overlay"
+    id="coverOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="coverGroom"
+  >
+    <div class="cover-glass-card">
+      <div class="cover-portraits">
+        <div class="portrait-oval" id="groomPortraitWrap">
+          <svg viewBox="0 0 80 100" width="44" height="56" fill="none" aria-hidden="true">
+            <circle cx="40" cy="34" r="14" fill="#e9d69c" opacity="0.85" />
+            <path d="M16 92 C16 64 64 64 64 92" fill="#e0d9bd" opacity="0.8" />
+          </svg>
+        </div>
+        <div class="portrait-oval" id="bridePortraitWrap">
+          <svg viewBox="0 0 80 100" width="44" height="56" fill="none" aria-hidden="true">
+            <circle cx="40" cy="34" r="13" fill="#e9d69c" opacity="0.85" />
+            <path d="M18 92 C18 62 62 62 62 92" fill="#e0d9bd" opacity="0.8" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="cover-script-name" id="coverGroom">Bheem</p>
+      <div class="heart-medallion" aria-hidden="true">&#9829;</div>
+      <p class="cover-script-name" id="coverBride">Indumathi</p>
+
+      <div class="gold-flourish" aria-hidden="true"><span></span></div>
+      <p class="cover-event-label" id="coverEventLabel">Wedding Celebration</p>
+      <p class="cover-date" id="coverDate">Sunday, 24 Oct 2027</p>
+
+      <button type="button" class="cover-open-btn" id="openInviteBtn">
+        View Invitation &#9829;
+      </button>
     </div>
-    <button type="button" class="skip-btn" id="skipIntroBtn">Skip →</button>
-  </section>
+  </div>
 
-  <main class="main-invite" id="mainInvite">
-    <a href="../../index.html" class="back-pill">← Acuriqs Studio</a>
-    <section class="scaffold-card">
-      <span class="tier-tag">Premium · PREM-02 · Palace Courtyard</span>
-      <p class="initials" id="coupleInitials"></p>
-      <h1><span id="brideName"></span> &amp; <span id="groomName"></span></h1>
-      <p class="tagline" id="coupleTagline"></p>
-      <p class="parents" id="parentsText"></p>
-      <div class="meta-box">
-        <p><strong id="eventDate"></strong> · <span id="eventTime"></span></p>
-        <p id="venueInfo"></p>
+  <!-- Studio & Floating Controls -->
+  <a href="../../index.html" class="studio-back-pill">&larr; Studio</a>
+  <div class="floating-fab-group">
+    <button type="button" class="emerald-fab" id="replayBtn" title="Replay Cover" aria-label="Replay cover">
+      &#8634;
+    </button>
+    <button
+      type="button"
+      class="emerald-fab"
+      id="musicToggle"
+      hidden
+      aria-pressed="false"
+      title="Toggle Music"
+      aria-label="Toggle background music"
+    >
+      &#9835;
+    </button>
+  </div>
+
+  <!-- 2. Mobile-First Emerald Lily Pond Invitation -->
+  <div class="pond-shell" id="pondShell">
+    <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+    <main id="pondMain">
+      <!-- Hero Lily Pad Stage -->
+      <section class="lily-pad-stage hero-anim" aria-labelledby="heroGroom">
+        <div class="lily-pad-disc">
+          <!-- White Lotus Accent SVG -->
+          <svg class="lotus-corner lotus-corner--tr" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M50 10 C60 35 62 60 50 78 C38 60 40 35 50 10Z" fill="#f7f1df" />
+            <path d="M24 22 C44 40 48 62 46 78 C28 65 18 44 24 22Z" fill="#ebe1c5" />
+            <path d="M76 22 C56 40 52 62 54 78 C72 65 82 44 76 22Z" fill="#ebe1c5" />
+            <circle cx="50" cy="64" r="6" fill="#d9b24c" />
+          </svg>
+          <svg class="lotus-corner lotus-corner--bl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M50 10 C60 35 62 60 50 78 C38 60 40 35 50 10Z" fill="#f7f1df" />
+            <path d="M24 22 C44 40 48 62 46 78 C28 65 18 44 24 22Z" fill="#ebe1c5" />
+            <path d="M76 22 C56 40 52 62 54 78 C72 65 82 44 76 22Z" fill="#ebe1c5" />
+          </svg>
+
+          <p class="bismillah-text anim-text" id="bismillahText" dir="rtl" lang="ar" style="--stagger:0"></p>
+          <p class="hero-kicker anim-text" id="inviteLead" style="--stagger:1"></p>
+          <p class="hero-kicker anim-text" id="inviteSub" style="--stagger:2"></p>
+
+          <h1 class="hero-script-name gold-shimmer anim-text" id="heroGroom" style="--stagger:3">Bheem</h1>
+          <div class="heart-medallion anim-text" style="--stagger:4" aria-hidden="true">&#9829;</div>
+          <p class="hero-script-name gold-shimmer anim-text" id="heroBride" style="--stagger:5">Indumathi</p>
+
+          <div class="gold-flourish anim-text" style="--stagger:6" aria-hidden="true"><span></span></div>
+          <p class="hero-verse-copy anim-text" id="coupleTagline" style="--stagger:7"></p>
+        </div>
+      </section>
+
+      <!-- Save the Date Wooden Diamond -->
+      <section class="section-block reveal-section" aria-labelledby="saveDateHeading">
+        <h2 class="section-script-title gold-shimmer anim-text" id="saveDateHeading" style="--stagger:0">
+          Save the date
+        </h2>
+        <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
+
+        <div class="diamond-date-stage">
+          <div class="wooden-diamond">
+            <span class="diamond-day-number" id="dayNumber">24</span>
+          </div>
+        </div>
+
+        <p class="date-meta-line anim-text" id="monthYearLine" style="--stagger:2"></p>
+        <p class="date-meta-line anim-text" id="atTimeLine" style="--stagger:3"></p>
+        <div class="gold-flourish anim-text" style="--stagger:4" aria-hidden="true"><span></span></div>
+
+        <p class="quran-verse-ar anim-text" id="verseArabic" dir="rtl" lang="ar" style="--stagger:5"></p>
+        <p class="quran-verse-en anim-text" id="verseTranslation" style="--stagger:6"></p>
+      </section>
+
+      <!-- Wooden Boat Countdown -->
+      <section class="section-block reveal-section" aria-label="Wedding Countdown">
+        <div class="boat-pond-wrap">
+          <div class="water-ripple" aria-hidden="true"></div>
+          <div class="wooden-boat" role="timer" aria-label="Time until wedding">
+            <div class="boat-cell">
+              <span class="boat-val" id="cdDays">00</span>
+              <span class="boat-unit">Days</span>
+            </div>
+            <div class="boat-cell">
+              <span class="boat-val" id="cdHours">00</span>
+              <span class="boat-unit">Hours</span>
+            </div>
+            <div class="boat-cell">
+              <span class="boat-val" id="cdMinutes">00</span>
+              <span class="boat-unit">Min</span>
+            </div>
+            <div class="boat-cell">
+              <span class="boat-val" id="cdSeconds">00</span>
+              <span class="boat-unit">Sec</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Families -->
+      <section class="section-block reveal-section" aria-labelledby="familiesHeading">
+        <h2 class="section-script-title gold-shimmer anim-text" id="familiesHeading" style="--stagger:0">
+          Our Families
+        </h2>
+        <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
+
+        <div class="families-stack">
+          <article class="family-arch-card">
+            <p class="family-card-title">Groom's Family</p>
+            <p class="family-relation">son of</p>
+            <p class="family-parents" id="groomParents"></p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-sublabel">Residence</p>
+            <p class="family-subval" id="groomResidence"></p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-sublabel">Siblings</p>
+            <p class="family-subval" id="groomSiblings"></p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-sublabel">Grandparents</p>
+            <p class="family-subval" id="groomGrandparents"></p>
+          </article>
+
+          <article class="family-arch-card">
+            <p class="family-card-title">Bride's Family</p>
+            <p class="family-relation">daughter of</p>
+            <p class="family-parents" id="brideParents"></p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-sublabel">Residence</p>
+            <p class="family-subval" id="brideResidence"></p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-sublabel">Siblings</p>
+            <p class="family-subval" id="brideSiblings"></p>
+            <div class="family-divider" aria-hidden="true"></div>
+            <p class="family-sublabel">Grandparents</p>
+            <p class="family-subval" id="brideGrandparents"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- When & Where -->
+      <section class="section-block reveal-section" aria-labelledby="whenWhereHeading">
+        <p class="section-eyebrow anim-text" style="--stagger:0">The Celebration</p>
+        <h2 class="section-script-title gold-shimmer anim-text" id="whenWhereHeading" style="--stagger:1">
+          When &amp; Where
+        </h2>
+        <div class="gold-flourish anim-text" style="--stagger:2" aria-hidden="true"><span></span></div>
+
+        <div class="schedule-stack" id="scheduleStack"></div>
+      </section>
+
+      <!-- Dress Code -->
+      <section class="section-block reveal-section" aria-label="Dress Code">
+        <div class="emerald-glass-card">
+          <p class="event-heading-label anim-text" style="--stagger:0">Dress Code</p>
+          <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
+          <p class="section-eyebrow anim-text" id="dressEventLabel" style="--stagger:2">NIKAH</p>
+          <p class="event-venue-city anim-text" id="dressNote" style="--stagger:3"></p>
+          <div class="swatch-row anim-text" style="--stagger:4">
+            <div class="swatch-group" id="menSwatches"><span>Men</span></div>
+            <div class="swatch-group" id="womenSwatches"><span>Women</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Moments Gallery -->
+      <section class="section-block reveal-section" aria-labelledby="momentsHeading">
+        <h2 class="section-script-title gold-shimmer anim-text" id="momentsHeading" style="--stagger:0">
+          Our Moments
+        </h2>
+        <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
+
+        <div class="moments-arch-frame" id="momentsFrame">
+          <div class="moments-visual" id="momentsArt">
+            <svg viewBox="0 0 120 120" width="94" height="94" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" stroke="#e9d69c" stroke-opacity="0.45" stroke-dasharray="4 5" />
+              <circle cx="48" cy="44" r="10" fill="#e9d69c" opacity="0.85" />
+              <circle cx="72" cy="47" r="9.5" fill="#e0d9bd" opacity="0.85" />
+              <path d="M32 94 C34 66 62 66 64 94" fill="#e9d69c" opacity="0.75" />
+              <path d="M56 94 C58 68 86 68 88 94" fill="#e0d9bd" opacity="0.75" />
+            </svg>
+          </div>
+          <p class="moment-label" id="momentLabel"></p>
+          <p class="moment-caption" id="momentCaption"></p>
+        </div>
+
+        <div class="carousel-dots" id="momentsDots" role="tablist" aria-label="Moments slides"></div>
+      </section>
+
+      <!-- Our Story Polaroid -->
+      <section class="section-block reveal-section" aria-labelledby="storyHeading">
+        <h2 class="section-script-title gold-shimmer anim-text" id="storyHeading" style="--stagger:0">
+          Our Story
+        </h2>
+        <div class="gold-flourish anim-text" style="--stagger:1" aria-hidden="true"><span></span></div>
+
+        <div class="polaroid-wrap">
+          <div class="polaroid-frame">
+            <div class="polaroid-art" id="polaroidArt">
+              <svg viewBox="0 0 120 100" width="110" height="90" fill="none" aria-hidden="true">
+                <circle cx="46" cy="36" r="12" fill="#e9d69c" opacity="0.88" />
+                <circle cx="74" cy="39" r="11" fill="#e0d9bd" opacity="0.88" />
+                <path d="M26 88 C28 58 64 58 66 88" fill="#e9d69c" opacity="0.75" />
+                <path d="M54 88 C56 60 92 60 94 88" fill="#e0d9bd" opacity="0.75" />
+              </svg>
+            </div>
+          </div>
+          <div class="story-note-card" id="storyText"></div>
+        </div>
+      </section>
+
+      <!-- Wishes for the Couple -->
+      <section class="section-block reveal-section" aria-labelledby="wishesHeading">
+        <p class="section-eyebrow anim-text" style="--stagger:0">Blessings</p>
+        <h2 class="section-script-title gold-shimmer anim-text" id="wishesHeading" style="--stagger:1">
+          Wishes for the couple
+        </h2>
+        <div class="gold-flourish anim-text" style="--stagger:2" aria-hidden="true"><span></span></div>
+
+        <button type="button" class="sage-pill-btn" id="toggleWishFormBtn">
+          Send Greetings
+        </button>
+
+        <form class="wish-form" id="wishForm" hidden>
+          <input type="text" id="wishNameInput" class="wish-input" placeholder="Your name" required />
+          <textarea id="wishMsgInput" class="wish-input" rows="3" placeholder="Write your blessings..." required></textarea>
+          <button type="submit" class="sage-pill-btn">Submit Blessing</button>
+        </form>
+
+        <div class="wishes-empty-box" id="wishesEmptyBox">
+          Be the first to send your blessings to the couple.
+        </div>
+        <div class="wishes-list" id="wishesList"></div>
+      </section>
+
+      <!-- Marquee Ribbon -->
+      <div class="marquee-ribbon" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
       </div>
-      <div class="countdown" id="countdownText"></div>
-      <div class="schedule-wrap" id="scheduleList"></div>
-      <div class="actions">
-        <a id="mapLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">View Map</a>
-      </div>
-    </section>
-  </main>
+
+      <!-- Closing Section -->
+      <section class="section-block reveal-section" aria-label="Closing">
+        <p class="cover-script-name gold-shimmer anim-text" id="closingGroom" style="--stagger:0">Bheem</p>
+        <div class="heart-medallion anim-text" style="--stagger:1" aria-hidden="true">&#9829;</div>
+        <p class="cover-script-name gold-shimmer anim-text" id="closingBride" style="--stagger:2">Indumathi</p>
+        <div class="gold-flourish anim-text" style="--stagger:3" aria-hidden="true"><span></span></div>
+        <p class="closing-thankyou anim-text" style="--stagger:4">Thank You</p>
+        <p class="anim-text" style="--stagger:5">for being with us</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Crafted with love by <a href="../../index.html">Acuriqs Studio</a>
+    </footer>
+  </div>
+
+  <audio id="bgAudioEl" preload="auto" loop playsinline></audio>
   <script src="./config.js"></script>
   <script src="./script.js"></script>
 </body>
