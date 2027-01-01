@@ -10,13 +10,13 @@ window.PORTFOLIO_CONFIG = {
   tiers: {
     standard: {
       label: "Standard",
-      price: 3000,
-      displayPrice: "₹3,000"
+      price: 2999,
+      displayPrice: "₹2,999"
     },
     premium: {
       label: "Premium",
-      price: 6000,
-      displayPrice: "₹6,000"
+      price: 4999,
+      displayPrice: "₹4,999"
     }
   },
   templates: [
@@ -24,7 +24,7 @@ window.PORTFOLIO_CONFIG = {
       code: "STD-01",
       title: "Olive Fresco",
       tier: "standard",
-      price: "₹3,000",
+      price: "₹2,999",
       demoPath: "./standard/std-01/index.html",
       palette: ["#FBF7EF", "#585B2F", "#474B26"],
       previewLabel: "K & M",
@@ -39,7 +39,7 @@ window.PORTFOLIO_CONFIG = {
       code: "STD-02",
       title: "Botanical Sage",
       tier: "standard",
-      price: "₹3,000",
+      price: "₹2,999",
       demoPath: "./standard/std-02/index.html",
       palette: ["#F4F7F2", "#355E4B", "#B89F6D"],
       previewLabel: "M & K",
@@ -54,7 +54,7 @@ window.PORTFOLIO_CONFIG = {
       code: "STD-03",
       title: "Sunset Terracotta",
       tier: "standard",
-      price: "₹3,000",
+      price: "₹2,999",
       demoPath: "./standard/std-03/index.html",
       palette: ["#FFF6F0", "#B85337", "#D49B6A"],
       previewLabel: "S & V",
@@ -69,7 +69,7 @@ window.PORTFOLIO_CONFIG = {
       code: "STD-04",
       title: "Midnight Minimal",
       tier: "standard",
-      price: "₹3,000",
+      price: "₹2,999",
       demoPath: "./standard/std-04/index.html",
       palette: ["#151821", "#E5C384", "#F4EFE6"],
       previewLabel: "N & D",
@@ -84,7 +84,7 @@ window.PORTFOLIO_CONFIG = {
       code: "STD-05",
       title: "Heritage Vermilion",
       tier: "standard",
-      price: "₹3,000",
+      price: "₹2,999",
       demoPath: "./standard/std-05/index.html",
       palette: ["#FFF8EC", "#9E1B1B", "#D9A441"],
       previewLabel: "P & T",
@@ -99,7 +99,7 @@ window.PORTFOLIO_CONFIG = {
       code: "PREM-01",
       title: "Ruby Hour Cinema",
       tier: "premium",
-      price: "₹6,000",
+      price: "₹4,999",
       demoPath: "./premium/prem-01/index.html",
       palette: ["#1A0207", "#8F1426", "#D9B47C"],
       previewLabel: "A & S",
@@ -114,7 +114,7 @@ window.PORTFOLIO_CONFIG = {
       code: "PREM-02",
       title: "Emerald Lily Pond",
       tier: "premium",
-      price: "₹6,000",
+      price: "₹4,999",
       demoPath: "./premium/prem-02/index.html",
       palette: ["#0F3A33", "#809B6F", "#E0D9BD"],
       previewLabel: "B & I",
@@ -129,7 +129,7 @@ window.PORTFOLIO_CONFIG = {
       code: "PREM-03",
       title: "Starlit Waltz",
       tier: "premium",
-      price: "₹6,000",
+      price: "₹4,999",
       demoPath: "./premium/prem-03/index.html",
       palette: ["#0E1726", "#C8D6EA", "#E4C17A"],
       previewLabel: "E & R",
