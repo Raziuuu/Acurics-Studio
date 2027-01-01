@@ -1,0 +1,430 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS
+   - 3 Brand Colours (60-30-10): Dusk Sky, Deep Violet, Ember Orange
+   - 2 Fonts: Syne (Display), Plus Jakarta Sans (Body & Labels)
+   - 1 Eight-Point Spacing Scale: 8, 16, 24, 32, 48
+   - 3 Text Sizes: 124px Headlines, 30px Body, 26px Labels
+   ========================================================================== */
+:root {
+  /* 3 Brand Colours (60% Dusk Sky, 30% Deep Violet, 10% Ember Orange) */
+  --color-dusk: #1e2448;
+  --color-violet: #432366;
+  --color-orange: #ff6b2b;
+
+  /* Night-to-day atmospheric luminance interpolations (driven by GSAP ScrollTrigger) */
+  --surface-text: #ffffff;
+  --surface-card: rgba(67, 35, 102, 0.72);
+  --surface-border: rgba(255, 255, 255, 0.18);
+
+  /* 2 Fonts */
+  --font-head: "Syne", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  /* Eight-Point Grid Scale (only 8, 16, 24, 32, 48) */
+  --sp-8: 8px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+
+  /* 3 Typography Sizes (exact 124px / 30px / 26px on desktop, fluidly clamped on mobile) */
+  --fs-head: clamp(48px, 9vw, 124px);
+  --fs-body: clamp(20px, 2.2vw, 30px);
+  --fs-label: clamp(16px, 1.9vw, 26px);
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-dusk);
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-dusk);
+  color: var(--surface-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- CINEMATIC NIGHT-TO-DAY ATMOSPHERIC BACKDROP (60% Dusk Sky) ---------- */
+.sky-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #161b38 0%, var(--color-dusk) 55%, #2b235a 100%);
+}
+
+.sky-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.sky-twilight {
+  background: linear-gradient(
+    180deg,
+    var(--color-dusk) 0%,
+    var(--color-violet) 52%,
+    rgba(255, 107, 43, 0.38) 100%
+  );
+}
+
+.sky-day {
+  background: linear-gradient(
+    180deg,
+    #7f98d8 0%,
+    #b7c7f2 52%,
+    #eef1ff 100%
+  );
+}
+
+/* Orbital Moon-to-Sun arc scrubbed by ScrollTrigger */
+.celestial-track {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.celestial-orb {
+  position: absolute;
+  left: 12%;
+  top: 72%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffd5be 55%, var(--color-orange) 100%);
+  box-shadow: 0 0 64px 16px rgba(255, 107, 43, 0.36);
+  opacity: 0.35;
+}
+
+/* ---------- NAVIGATION (8-pt spacing + 26px labels) ---------- */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  padding: var(--sp-16) var(--sp-32);
+  background: rgba(30, 36, 72, 0.45);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.brand-label {
+  font-family: var(--font-head);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+}
+
+/* ---------- TYPOGRAPHY SCALE (Strict 124px / 30px / 26px) ---------- */
+.type-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.type-headline {
+  font-family: var(--font-head);
+  font-size: var(--fs-head);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.38;
+}
+
+/* ---------- LAYOUT SHELL ---------- */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--sp-48) var(--sp-24);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--sp-48) var(--sp-48);
+  }
+}
+
+/* ---------- HERO WITH 3D THREE.JS GLASS CARD ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--sp-48);
+}
+
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--sp-48) var(--sp-24);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-24);
+}
+
+@media (min-width: 768px) {
+  .hero-inner {
+    padding: var(--sp-48);
+  }
+}
+
+.hero-pill {
+  padding: var(--sp-8) var(--sp-24);
+  border-radius: var(--radius-pill);
+  background: var(--color-violet);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.hero-copy {
+  max-width: 780px;
+  opacity: 0.92;
+}
+
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  margin-top: var(--sp-8);
+}
+
+/* ---------- 30% DEEP VIOLET ARCHITECTURAL GLASS CARDS ---------- */
+.violet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-24);
+  margin-top: var(--sp-32);
+}
+
+@media (min-width: 900px) {
+  .violet-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.violet-card {
+  background: var(--color-violet);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  padding: var(--sp-32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  color: #ffffff;
+  box-shadow: 0 24px 48px rgba(15, 10, 35, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.swatch-bar {
+  display: grid;
+  grid-template-columns: 60fr 30fr 10fr;
+  height: var(--sp-24);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.swatch-dusk { background: var(--color-dusk); }
+.swatch-violet { background: var(--color-violet); }
+.swatch-orange { background: var(--color-orange); }
+
+/* ---------- DAY HORIZON SHOWCASE SECTION ---------- */
+.day-showcase {
+  min-height: 85svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-32);
+}
+
+.day-panel {
+  background: var(--color-violet);
+  color: #ffffff;
+  border-radius: var(--radius-card);
+  padding: var(--sp-48) var(--sp-32);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-24);
+  box-shadow: 0 32px 64px rgba(30, 36, 72, 0.22);
+}
+
+/* ---------- 10% EMBER ORANGE CTAS & MICRO-INTERACTIONS ---------- */
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-16);
+  padding: var(--sp-16) var(--sp-32);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-orange);
+  background: var(--color-orange);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    background-color 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.cta-btn.is-secondary {
+  background: var(--color-violet);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.cta-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.cta-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(255, 107, 43, 0.38);
+}
+
+.cta-btn.is-secondary:hover {
+  border-color: var(--color-orange);
+  box-shadow: 0 16px 32px rgba(67, 35, 102, 0.42);
+}
+
+.cta-btn:hover::before {
+  transform: translateX(110%);
+}
+
+.cta-btn:active,
+.cta-btn.is-pressed {
+  transform: translateY(0) scale(0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.cta-btn.is-success {
+  background: var(--color-dusk);
+  border-color: var(--color-orange);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 107, 43, 0.32);
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: rippleOut 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleOut {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.cta-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: var(--sp-8);
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--sp-48) var(--sp-24);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-btn,
+  .cta-btn::before {
+    transition: none;
+  }
+}
