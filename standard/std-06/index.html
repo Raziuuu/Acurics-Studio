@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="covered">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nikah Invitation | Amalfi Door</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="bg" aria-hidden="true"></div>
+  <div id="petals" aria-hidden="true"></div>
+
+  <div id="gate" role="button" tabindex="0">
+    <img class="gate-bg" src="./assets/amalfi-door.jpg" alt="Amalfi coastal powder-blue door with bougainvillea" />
+    <div class="gate-scrim"></div>
+    <div class="gate-head">
+      <div class="gate-bism" id="gateArabic">﷽</div>
+      <div class="gate-names" id="gateNames">Zainul &amp; Ayesha</div>
+    </div>
+    <div class="gate-cta">
+      <button class="gate-btn" type="button">OPEN THE DOOR</button>
+    </div>
+  </div>
+
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+  <button id="bgmBtn" type="button" aria-label="Toggle music" hidden>♪</button>
+
+  <nav class="nav">
+    <div class="nav-logo" id="navMono">Z &amp; A</div>
+    <div class="nav-links">
+      <a href="#countdown">Countdown</a>
+      <a href="#events">Events</a>
+      <a href="#wishes">Wishes</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="arch-card rv">
+      <div class="eyebrow">NIKAH INVITATION</div>
+      <h1 class="couple-title"><b id="heroGroom">Zainul</b><span>and</span><b id="heroBride">Ayesha</b></h1>
+      <p id="inviteTagline" style="margin-top: 10px; font-style: italic"></p>
+      <div class="hero-photo"><img id="heroImg" alt="Wedding pavilion" loading="lazy" /></div>
+    </section>
+
+    <section class="arch-card rv" id="countdown">
+      <div class="eyebrow">SAVE THE DATE</div>
+      <h2 class="h2" id="evDate">Sunday, 12 December 2027</h2>
+      <p id="evVenue" style="margin-top: 6px; color: var(--rose)"></p>
+      <div class="cd">
+        <div><b id="cdDays">00</b><span>Days</span></div>
+        <div><b id="cdHours">00</b><span>Hours</span></div>
+        <div><b id="cdMins">00</b><span>Mins</span></div>
+        <div><b id="cdSecs">00</b><span>Secs</span></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Directions</a>
+        <a class="btn outline" id="calBtn" href="#" target="_blank" rel="noopener">Add to Calendar</a>
+      </div>
+    </section>
+
+    <section class="arch-card rv" id="events">
+      <div class="eyebrow">ITINERARY &amp; ATTIRE</div>
+      <h2 class="h2">Celebrations</h2>
+      <div id="schedList" style="margin-top: 16px"></div>
+      <p id="dressLine" style="margin-top: 16px; font-style: italic; color: var(--blue-deep)"></p>
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line)">
+        <p id="famGroom"></p>
+        <p id="famBride" style="margin-top: 6px"></p>
+      </div>
+    </section>
+
+    <section class="arch-card rv" id="wishes">
+      <div class="eyebrow">BLESSINGS</div>
+      <h2 class="h2">Guest Wishes</h2>
+      <form class="wish-form" id="wishForm" novalidate>
+        <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" />
+        <textarea id="wisherMsg" placeholder="Send your warm blessings..." maxlength="500"></textarea>
+        <button class="btn" type="submit" style="width: 100%">Send Blessing</button>
+      </form>
+      <div class="wish-list" id="wishList"></div>
+    </section>
+
+    <footer>
+      Crafted by <a href="../../index.html">Acuriqs Studio</a>
+    </footer>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="covered">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3ece0" />
+  <title>Nikah Invitation | Warm Ochre Seal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&family=Roboto+Serif:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="petals" aria-hidden="true"></div>
+
+  <div id="landing">
+    <div class="land-kicker land-in" id="landEyebrow">Bismillahir Rahmanir Raheem</div>
+    <div class="seal-env land-in" style="animation-delay: 0.25s">
+      <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="envA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a86f36"/><stop offset=".55" stop-color="#8a5a2c"/><stop offset="1" stop-color="#6f451f"/></linearGradient>
+          <linearGradient id="envB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0904b"/><stop offset="1" stop-color="#96652f"/></linearGradient>
+        </defs>
+        <rect x="4" y="4" width="492" height="332" rx="14" fill="url(#envA)"/>
+        <path d="M4 18 L250 196 L496 18 L496 44 L250 222 L4 44 Z" fill="rgba(0,0,0,.16)"/>
+        <path d="M4 18 Q4 4 18 4 L482 4 Q496 4 496 18 L250 194 Z" fill="url(#envB)"/>
+      </svg>
+      <div class="seal-badge" id="sealBadge">D M</div>
+    </div>
+    <p class="land-invite land-in" id="landTagline" style="animation-delay: 0.45s"></p>
+    <div class="land-names land-in" style="animation-delay: 0.6s">
+      <span class="n" id="landGroom">DANIYAL</span>
+      <em>&amp;</em>
+      <span class="n" id="landBride">MAHIRA</span>
+    </div>
+    <div class="land-date land-in" id="landDate" style="animation-delay: 0.72s">14 · 08 · 2027</div>
+    <button class="enter-btn land-in" id="openBtn" type="button" style="animation-delay: 0.85s">Open Invitation</button>
+  </div>
+
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+  <button id="bgmBtn" type="button" aria-label="Toggle music" hidden>♪</button>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="mono rv">
+        <svg viewBox="0 0 120 82" xmlns="http://www.w3.org/2000/svg" aria-label="Monogram">
+          <ellipse cx="60" cy="41" rx="55" ry="37" fill="none" stroke="currentColor" stroke-width="1" opacity=".38"/>
+          <ellipse cx="60" cy="41" rx="49" ry="31" fill="none" stroke="currentColor" stroke-width=".7" opacity=".24"/>
+          <text id="monoSvgText" x="60" y="51" text-anchor="middle" font-family="Sedan, serif" font-size="28" fill="currentColor">D &amp; M</text>
+        </svg>
+      </div>
+
+      <p class="parent-line rv" id="groomLine"></p>
+      <h1 class="couple-title rv"><b id="mainGroom">Daniyal</b><span>&amp;</span><b id="mainBride">Mahira</b></h1>
+      <p class="parent-line rv" id="brideLine"></p>
+
+      <div class="portrait-wrap rv">
+        <div class="portrait">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <div class="oval"><img id="coupleImg" alt="Bride and groom" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section class="lace rv">
+        <div class="date-line">
+          <div class="d" id="dayVal">14</div>
+          <div class="sep"></div>
+          <div class="d" id="monthVal">08</div>
+          <div class="sep"></div>
+          <div class="d" id="yearVal">27</div>
+        </div>
+        <p class="date-sub" id="dateSubLine"></p>
+        <div class="cd" role="timer" aria-label="Wedding countdown">
+          <div><div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">DAYS</span></div></div>
+          <div><div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">HRS</span></div></div>
+          <div><div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">MINS</span></div></div>
+          <div><div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">SECS</span></div></div>
+        </div>
+        <div class="btn-row">
+          <a class="b-press" id="mapBtn" href="#" target="_blank" rel="noopener">Directions</a>
+          <a class="b-press" id="calBtn" href="#" target="_blank" rel="noopener">Add to Calendar</a>
+        </div>
+      </section>
+
+      <section class="sec-block rv">
+        <div class="sec-cap">CELEBRATION SCHEDULE</div>
+        <h2 class="sec-h">The Day</h2>
+        <div class="card-stack" id="schedCards"></div>
+      </section>
+
+      <section class="sec-block rv" id="wishes">
+        <div class="sec-cap">BLESSINGS</div>
+        <h2 class="sec-h">Duas &amp; Wishes</h2>
+        <form class="wish-box" id="wishForm" novalidate>
+          <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" />
+          <textarea id="wisherMsg" placeholder="Send your blessing..." maxlength="500"></textarea>
+          <button class="b-press" type="submit" style="width: 100%; background: var(--maroon); color: #fff">Send Blessing</button>
+        </form>
+        <div id="wishList"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="f-mono" id="footMono">D · M</div>
+        <p id="footClosing" style="margin-top: 8px; font-style: italic; opacity: 0.8"></p>
+        <div class="credit">Crafted by <a href="../../index.html">Acuriqs Studio</a></div>
+      </footer>
+    </div>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

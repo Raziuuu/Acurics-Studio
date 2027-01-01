@@ -1,31 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="covered">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STD-04 | Midnight Minimal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c3526" />
+  <title>Wedding Invitation | Emerald Palace Gold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <main class="scaffold-shell fade-reveal">
-    <a href="../../index.html" class="back-pill">← Acuriqs Studio</a>
-    <section class="scaffold-card">
-      <span class="tier-tag">Standard · STD-04 · Midnight Minimal</span>
-      <p class="initials" id="coupleInitials"></p>
-      <h1><span id="brideName"></span> &amp; <span id="groomName"></span></h1>
-      <p class="tagline" id="coupleTagline"></p>
-      <p class="parents" id="parentsText"></p>
-      <div class="meta-box">
-        <p><strong id="eventDate"></strong> · <span id="eventTime"></span></p>
-        <p id="venueInfo"></p>
-      </div>
-      <div class="countdown" id="countdownText"></div>
-      <div class="schedule-wrap" id="scheduleList"></div>
-      <div class="actions">
-        <a id="mapLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">View Map</a>
+  <div id="landing-page">
+    <div class="landing-bg"></div>
+    <div class="landing-corner tl"></div>
+    <div class="landing-corner tr"></div>
+    <div class="landing-corner bl"></div>
+    <div class="landing-corner br"></div>
+
+    <div class="landing-content">
+      <div class="landing-bismillah" id="landArabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="landing-label" id="landEyebrow">WITH THE BLESSINGS OF ALMIGHTY ALLAH</div>
+      <div class="landing-names" id="landGroom">Sufiyan</div>
+      <span class="landing-amp">&amp;</span>
+      <div class="landing-names" id="landBride">Nyla</div>
+      <div class="landing-date" id="landDate">18 · JULY · 2027</div>
+      <div class="landing-venue" id="landVenue">Emerald Heritage Grounds, Kochi</div>
+      <button class="landing-open-btn" id="openInviteBtn" type="button">
+        OPEN INVITATION <span>↓</span>
+      </button>
+    </div>
+  </div>
+
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+  <button id="bgmBtn" class="bgm-btn" type="button" aria-label="Toggle music" hidden>♪</button>
+
+  <main id="main-invitation">
+    <section class="hero">
+      <img class="hero-img" id="heroImg" alt="Wedding celebration venue" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-blessing" id="heroEyebrow">NIKAH INVITATION</div>
+        <div class="hero-name" id="heroGroom">Sufiyan</div>
+        <div class="hero-and">&amp;</div>
+        <div class="hero-name" id="heroBride">Nyla</div>
+        <div class="hero-date" id="heroDate">18 · JULY · 2027</div>
       </div>
     </section>
+
+    <section class="sec reveal">
+      <div class="section-label">OUR INVITATION</div>
+      <h2 class="sec-title">Join Our Celebration</h2>
+      <div class="divider-stars"><span></span>✦<span></span></div>
+      <p class="invite-copy" id="inviteTagline"></p>
+    </section>
+
+    <section class="sec sec-dark reveal" id="countdown">
+      <div class="section-label">COUNTING THE DAYS</div>
+      <h2 class="sec-title" id="cdHeading">Until We Gather</h2>
+      <div class="countdown" role="timer" aria-label="Countdown to wedding">
+        <div class="cd-item"><b id="cdDays">00</b><span>Days</span></div>
+        <div class="cd-item"><b id="cdHours">00</b><span>Hours</span></div>
+        <div class="cd-item"><b id="cdMins">00</b><span>Mins</span></div>
+        <div class="cd-item"><b id="cdSecs">00</b><span>Secs</span></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="section-label">ITINERARY</div>
+      <h2 class="sec-title">Wedding Events</h2>
+      <div class="cards-grid" id="scheduleGrid"></div>
+      <div class="btn-row">
+        <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Open Location</a>
+        <a class="btn outline" id="calBtn" href="#" target="_blank" rel="noopener">Add to Calendar</a>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="section-label">WITH BLESSINGS</div>
+      <h2 class="sec-title">Our Families</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Groom's Family</h3>
+          <p id="groomFamily"></p>
+        </div>
+        <div class="card">
+          <h3>Bride's Family</h3>
+          <p id="brideFamily"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="wishes">
+      <div class="section-label">BLESSINGS</div>
+      <h2 class="sec-title">Send Your Wishes</h2>
+      <form class="wish-box" id="wishForm" novalidate>
+        <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" />
+        <textarea id="wisherMsg" placeholder="Write a blessing or wish..." maxlength="500"></textarea>
+        <button class="btn" type="submit" style="width: 100%">Send Blessing</button>
+      </form>
+      <div class="wish-list" id="wishList"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="mono" id="footMono">S &amp; N</div>
+      <p id="footDate" style="margin-top: 6px; font-style: italic; opacity: 0.8">Sunday, 18 July 2027</p>
+      <div class="credit">Crafted by <a href="../../index.html">Acuriqs Studio</a></div>
+    </footer>
   </main>
+
+  <div id="toast" role="status"></div>
+
   <script src="./config.js"></script>
   <script src="./script.js"></script>
 </body>

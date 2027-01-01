@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" class="covered">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#241a20" />
+  <title>Nikah Invitation | Mauve Velvet Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Didact+Gothic&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div id="opening">
+    <div class="open-line"><div class="open-text t0" id="openArabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>
+    <div class="open-line"><div class="open-text t1">— A Nikah Invitation —</div></div>
+    <div class="open-line"><div class="open-text t2" id="openMono">H &amp; A</div></div>
+    <div class="open-divider"></div>
+    <div class="open-line"><div class="open-text t3" id="openDate">5 · September · 2027</div></div>
+    <button class="open-btn" id="enterBtn" type="button">Enter ↗</button>
+  </div>
+
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+  <button id="bgmBtn" type="button" aria-label="Toggle music" hidden>♪</button>
+
+  <nav>
+    <div class="nav-logo" id="navMono">H &amp; A</div>
+    <div class="nav-links">
+      <a href="#details">Details</a>
+      <a href="#dresscode">Attire</a>
+      <a href="#family">Family</a>
+      <a href="#wishes">Wishes</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="hl-eyebrow" id="heroEyebrow">Nikah Invitation · 2027</div>
+      <div class="hl-bismillah" id="heroVerse"></div>
+      <div class="hl-name-g" id="heroGroom">Hammad</div>
+      <span class="hl-amp">weds</span>
+      <div class="hl-name-b" id="heroBride">Alizah</div>
+      <div class="hl-tagline" id="heroTagline"></div>
+      <div class="hl-date-strip" id="dateStrip"></div>
+    </div>
+    <div class="hero-right" id="heroSlider"></div>
+  </section>
+
+  <section class="sec rv" id="details">
+    <div class="sec-eyebrow">CELEBRATION</div>
+    <h2 class="sec-title">Itinerary &amp; Countdown</h2>
+    <div class="cd" role="timer">
+      <div><b id="cdDays">00</b><span>Days</span></div>
+      <div><b id="cdHours">00</b><span>Hours</span></div>
+      <div><b id="cdMins">00</b><span>Mins</span></div>
+      <div><b id="cdSecs">00</b><span>Secs</span></div>
+    </div>
+    <div class="grid-cards" id="schedGrid"></div>
+    <div class="btn-row">
+      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Get Directions</a>
+      <a class="btn outline" id="calBtn" href="#" target="_blank" rel="noopener">Add to Calendar</a>
+    </div>
+  </section>
+
+  <section class="sec sec-bg rv" id="dresscode">
+    <div class="inner">
+      <div class="sec-eyebrow">ATTIRE PALETTE</div>
+      <h2 class="sec-title" id="attireTitle"></h2>
+      <p id="attireNote" style="max-width: 520px; margin: 12px auto 0; font-size: 18px"></p>
+      <div class="swatch-row">
+        <span class="swatch" style="background: #8a3c5c"></span>
+        <span class="swatch" style="background: #d98aa6"></span>
+        <span class="swatch" style="background: #f2c8d6"></span>
+        <span class="swatch" style="background: #fbeef2"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rv" id="family">
+    <div class="sec-eyebrow">WITH BLESSINGS OF</div>
+    <h2 class="sec-title">Our Families</h2>
+    <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+      <div class="ecard"><h3>Groom's Parents</h3><p id="famGroom"></p></div>
+      <div class="ecard"><h3>Bride's Parents</h3><p id="famBride"></p></div>
+    </div>
+  </section>
+
+  <section class="sec sec-bg rv" id="wishes">
+    <div class="inner">
+      <div class="sec-eyebrow">GUESTBOOK</div>
+      <h2 class="sec-title">Duas &amp; Wishes</h2>
+      <form class="wish-form" id="wishForm" novalidate>
+        <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" />
+        <textarea id="wisherMsg" placeholder="Share a wish for the couple..." maxlength="500"></textarea>
+        <button class="btn" type="submit" style="width: 100%">Post Wish</button>
+      </form>
+      <div class="wish-list" id="wishList"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="font-family: 'Playfair Display', serif; font-size: 28px" id="footNames">Hammad &amp; Alizah</div>
+    <div style="margin-top: 6px; font-style: italic" id="footPlace"></div>
+    <div class="credit">Crafted by <a href="../../index.html">Acuriqs Studio</a></div>
+  </footer>
+
+  <div id="toast" role="status"></div>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* Blush Pink & Rose Gold Silk Theme — Pearl Blush (#fdf8f9), Deep Rose (#9d5468), Rose Gold Metallic Sheen */
+:root {
+  --bg: #fdf8f9;
+  --bg2: #f8eef0;
+  --rose: #d9a0b0;
+  --rose-d: #9d5468;
+  --gold: #c2907c;
+  --gold2: #ecd0c2;
+  --ink: #3f343a;
+  --ink2: #7c6a70;
+  --rule: rgba(194, 144, 124, 0.25);
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { width: 100%; overflow-x: hidden; background: var(--bg2); scroll-behavior: smooth; }
+body {
+  width: 100%; overflow-x: hidden; background: transparent; color: var(--ink);
+  font-family: "Cormorant Garamond", serif; font-size: 19px; line-height: 1.6; font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+html.covered, html.covered body { overflow: hidden; height: 100%; }
+
+#bg {
+  position: fixed; inset: 0; z-index: -1; background-color: var(--bg2);
+  background-image: linear-gradient(rgba(253, 248, 249, 0.72), rgba(248, 238, 240, 0.85)), url("./assets/rose-bg.jpg");
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+
+.shimmer {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 36%, #f8e5dc 46%, #fff8f4 51%, #f8e5dc 56%, var(--gold) 66%, var(--gold) 100%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 7s linear infinite;
+}
+@keyframes sheen { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+
+.srule { position: relative; height: 1px; width: 120px; margin: 16px auto; overflow: hidden; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.srule::after { content: ""; position: absolute; top: 0; left: 0; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, #fff8f4, transparent); animation: slide 5.5s ease-in-out infinite; }
+@keyframes slide { 0% { transform: translate3d(-50px, 0, 0); } 50% { transform: translate3d(120px, 0, 0); } 100% { transform: translate3d(-50px, 0, 0); } }
+
+/* Falling Rose Petals */
+.petal-field { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.petal-fall { position: absolute; top: 0; animation: petalFall var(--dur, 18s) linear infinite var(--delay, 0s); }
+.petal {
+  width: var(--w, 14px); height: calc(var(--w, 14px) * 1.18);
+  border-radius: 100% 0 60% 50% / 60% 0 100% 50%; opacity: 0.72;
+  background: radial-gradient(120% 120% at 32% 20%, #fff2f5, #fbc9d6 55%, #e88ca6 100%);
+  animation: petalFlutter var(--sway, 5s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes petalFall { 0% { transform: translate3d(0, -12vh, 0); } 100% { transform: translate3d(0, 112vh, 0); } }
+@keyframes petalFlutter { 0% { transform: translateX(-13px) rotate3d(1, 1, 0.2, 0deg); } 50% { transform: translateX(13px) rotate3d(1, 1, 0.2, 180deg); } 100% { transform: translateX(-13px) rotate3d(1, 1, 0.2, 360deg); } }
+
+/* Landing Card */
+.landing {
+  position: fixed; inset: 0; z-index: 500; background: var(--bg);
+  display: flex; align-items: center; justify-content: center; padding: 22px; text-align: center;
+  transition: opacity 0.85s ease, visibility 0s 0.85s;
+}
+.landing.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.land-card {
+  width: 100%; max-width: 400px; padding: 48px 26px; background: var(--card);
+  border: 1px solid var(--rule); border-radius: 22px; box-shadow: 0 22px 60px rgba(157, 84, 104, 0.14);
+}
+.land-mono { font-family: "Cinzel", serif; font-size: 16px; letter-spacing: 0.36em; }
+.land-names { margin-top: 16px; font-family: "Italiana", serif; font-size: clamp(44px, 12vw, 60px); line-height: 1.04; color: var(--rose-d); }
+.land-date { margin-top: 14px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.26em; color: var(--gold); }
+.land-btn {
+  margin-top: 26px; padding: 14px 30px; border-radius: 999px; border: 1px solid var(--rose-d);
+  background: var(--rose-d); color: #fff; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.24em; cursor: pointer;
+}
+
+.main { max-width: 480px; margin: 0 auto; padding: 34px 20px 64px; }
+.sheet {
+  margin-top: 24px; padding: 36px 24px; background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--rule); border-radius: 18px; text-align: center;
+  box-shadow: 0 12px 32px rgba(157, 84, 104, 0.08);
+}
+.eyebrow { font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; }
+.title-it { margin-top: 8px; font-family: "Italiana", serif; font-size: 38px; color: var(--rose-d); }
+.couple-it { margin-top: 12px; font-family: "Italiana", serif; font-size: clamp(42px, 12vw, 56px); line-height: 1.08; color: var(--rose-d); }
+.couple-it span { display: block; font-family: "Caveat", cursive; font-size: 28px; color: var(--gold); }
+
+.cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.cd div { background: var(--bg); border: 1px solid var(--rule); padding: 12px 6px; border-radius: 10px; }
+.cd b { display: block; font-family: "Italiana", serif; font-size: 28px; color: var(--rose-d); }
+.cd span { font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.16em; opacity: 0.72; }
+
+.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.btn { padding: 12px 24px; border-radius: 999px; border: 1px solid var(--rose-d); background: var(--rose-d); color: #fff; font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.2em; text-decoration: none; cursor: pointer; }
+.btn.outline { background: transparent; color: var(--rose-d); }
+
+.wish-form { margin-top: 18px; text-align: left; }
+.wish-form input, .wish-form textarea { width: 100%; padding: 11px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; font-family: inherit; margin-bottom: 10px; }
+.wish-form textarea { min-height: 76px; resize: vertical; }
+.wish-list { display: grid; gap: 10px; margin-top: 16px; text-align: left; }
+.wish-card { background: var(--bg); border: 1px solid var(--rule); padding: 12px 14px; border-radius: 10px; }
+
+footer { margin-top: 32px; text-align: center; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.22em; color: var(--rose-d); }
+footer a { color: var(--gold); text-decoration: none; }
+
+#bgmBtn { position: fixed; right: 16px; bottom: 16px; z-index: 90; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold); background: var(--card); color: var(--rose-d); display: grid; place-items: center; cursor: pointer; }
+#bgmBtn[hidden] { display: none; }
+#toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px); background: var(--rose-d); color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 14px; opacity: 0; transition: all 0.3s; z-index: 9999; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal.vis { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .shimmer, .srule::after, .petal-fall, .petal { animation: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }

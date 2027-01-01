@@ -1,31 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="covered">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STD-05 | Heritage Vermilion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wedding Reception | Dusty Rose Tulip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Monsieur+La+Doulaise&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <main class="scaffold-shell fade-reveal">
-    <a href="../../index.html" class="back-pill">← Acuriqs Studio</a>
-    <section class="scaffold-card">
-      <span class="tier-tag">Standard · STD-05 · Heritage Vermilion</span>
-      <p class="initials" id="coupleInitials"></p>
-      <h1><span id="brideName"></span> &amp; <span id="groomName"></span></h1>
-      <p class="tagline" id="coupleTagline"></p>
-      <p class="parents" id="parentsText"></p>
-      <div class="meta-box">
-        <p><strong id="eventDate"></strong> · <span id="eventTime"></span></p>
-        <p id="venueInfo"></p>
+  <div id="cover" role="button" tabindex="0">
+    <div style="font-family: 'Amiri', serif; font-size: 22px; color: #fff">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="cvn" id="coverNames">Faris &amp; Safa</div>
+    <button class="tap" id="openBtn" type="button">TAP TO OPEN</button>
+  </div>
+
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+  <button id="bgmBtn" type="button" aria-label="Toggle music" hidden>♪</button>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="bless" id="heroArabic" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+      <div class="tr" id="heroTrans"></div>
+      <div class="ref" id="heroRef"></div>
+      <div class="cap" id="heroTagline"></div>
+      <div class="names"><span id="heroGroom">Faris</span><em>and</em><span id="heroBride">Safa</span></div>
+      <div class="dia"><i></i><b></b><i></i></div>
+      <div class="hdate" id="heroDate">14 November 2027</div>
+      <div class="dia"><i></i><b></b><i></i></div>
+      <div class="cap" id="heroTime">5:00 – 9:00 PM</div>
+      <div class="cap" id="heroPlace" style="margin-top: 6px"></div>
+      <img class="arch" src="./assets/arch-floral.jpg" alt="Carved dusty tulip arch" loading="lazy" />
+    </section>
+
+    <section class="sec pad rv" id="countdown">
+      <div class="gcap" id="cdHeading">Counting down</div>
+      <div class="count">
+        <div><b id="cdDays">00</b><span>Days</span></div>
+        <div><b id="cdHours">00</b><span>Hours</span></div>
+        <div><b id="cdMins">00</b><span>Mins</span></div>
+        <div><b id="cdSecs">00</b><span>Secs</span></div>
       </div>
-      <div class="countdown" id="countdownText"></div>
-      <div class="schedule-wrap" id="scheduleList"></div>
-      <div class="actions">
-        <a id="mapLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">View Map</a>
+      <div class="btn-row">
+        <a class="pill" id="mapBtn" href="#" target="_blank" rel="noopener">Directions</a>
+        <a class="pill" id="calBtn" href="#" target="_blank" rel="noopener" style="background: transparent; color: var(--gold); border: 1px solid var(--gold)">Add to Calendar</a>
       </div>
     </section>
-  </main>
+
+    <section class="sec pad rv">
+      <div class="gcap">Schedule &amp; Families</div>
+      <h2>The Celebration</h2>
+      <div class="cards" id="schedGrid"></div>
+      <div class="cards" style="margin-top: 14px">
+        <div class="card-box"><b>Groom's Parents</b><span id="famGroom"></span></div>
+        <div class="card-box"><b>Bride's Parents</b><span id="famBride"></span></div>
+      </div>
+    </section>
+
+    <section class="sec pad rv" id="wishes">
+      <div class="gcap">Duas &amp; Wishes</div>
+      <h2>Leave a Blessing</h2>
+      <form class="wish-box" id="wishForm" novalidate>
+        <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" />
+        <textarea id="wisherMsg" placeholder="Send your warm wishes..." maxlength="500"></textarea>
+        <button class="pill" type="submit" style="width: 100%">Send Blessing</button>
+      </form>
+      <div class="wish-list" id="wishList"></div>
+    </section>
+
+    <footer>
+      <div id="footInitials" style="font-size: 16px; letter-spacing: 0.25em; color: var(--gold)">F · S</div>
+      <p style="margin-top: 8px">Crafted by <a href="../../index.html">Acuriqs Studio</a></p>
+    </footer>
+  </div>
+
+  <div id="toast" role="status"></div>
   <script src="./config.js"></script>
   <script src="./script.js"></script>
 </body>

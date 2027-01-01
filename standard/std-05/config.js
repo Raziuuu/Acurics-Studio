@@ -1,30 +1,30 @@
 window.INVITATION_CONFIG = {
   couple: {
-    bride: "Priya",
-    groom: "Tanmay",
-    initials: "P & T",
-    tagline: "Sacred rituals, timeless blessings",
-    parentsText:
-      "With the blessings of our elders, we joyfully invite you to attend our auspicious wedding ceremony."
+    bride: "Safa",
+    groom: "Faris",
+    initials: "F & S",
+    arabicLine: "وَخَلَقْنَاكُمْ أَزْوَاجًا",
+    arabicTrans: "And We created you in pairs.",
+    verseRef: "(Surah An-Naba 78:8)",
+    tagline: "Together with their families request the honour of your presence at their wedding reception",
+    groomParents: "Mr. Anwar & Mrs. Shameema",
+    brideParents: "Mr. Nadeem & Mrs. Salma"
   },
   event: {
-    date: "2027-07-11T10:30:00+05:30",
-    displayDate: "Sunday, 11 July 2027",
-    time: "10:30 AM Muhurtham",
-    venueName: "Rambagh Heritage Mandap",
-    city: "Jaipur, Rajasthan",
-    mapLink: "https://maps.google.com/?q=Rambagh+Palace+Jaipur"
+    date: "2027-11-14T17:00:00+05:30",
+    displayDate: "14 November 2027",
+    fullDate: "Saturday, 14 November 2027",
+    time: "5:00 – 9:00 PM",
+    venueName: "Aloft Grand Conservatory",
+    city: "Palm Promenade, Mumbai",
+    mapLink: "https://maps.google.com/?q=Mumbai+Bandstand"
   },
   schedule: [
-    { title: "Ganesh Puja & Tilak", time: "8:30 AM", place: "Mandap Courtyard" },
-    { title: "Shubh Muhurtham", time: "10:30 AM", place: "Royal Mandap" },
-    { title: "Traditional Sadhya Feast", time: "1:00 PM", place: "Darbar Dining Hall" }
+    { title: "Welcome Tea", time: "5:00 PM", place: "Tulip Courtyard" },
+    { title: "Reception Banquet", time: "7:00 PM", place: "Aloft Grand Conservatory" }
   ],
   media: {
-    introVideo: "",
-    bgMusic: ""
+    bgMusic: "./assets/bg-music.mp3"
   },
-  contact: {
-    rsvpPhone: "918904050147"
-  }
+  contact: { rsvpPhone: "918904050147" }
 };
