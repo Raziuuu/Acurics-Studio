@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#05070e" />
-  <title>Black Moon Nikah &amp; Walima Invitation</title>
+  <meta name="theme-color" content="#050a14" />
+  <title>Black Moon Kerala Muslim Nikah &amp; Walima</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,171 +14,224 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- Fixed Midnight Black Moon & Kerala Palm Backwater Silhouette -->
-  <div class="sky-backdrop" aria-hidden="true">
-    <div class="stars-layer" id="starsLayer"></div>
+  <!-- Full-Viewport Moonlit Kerala Backwater Surround -->
+  <div class="scene-bg" aria-hidden="true">
+    <canvas id="fireflies"></canvas>
+    <div class="full-moon"></div>
 
-    <div class="crescent-wrap">
-      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="moonGold" x1="20" y1="15" x2="95" y2="105" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#F3E5AB" />
-            <stop offset="65%" stop-color="#D4AF37" />
-            <stop offset="100%" stop-color="#9A781C" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M72 16C45.5 16 24 37.5 24 64C24 90.5 45.5 112 72 112C82.6 112 92.4 108.5 100.3 102.7C78.9 101.4 62 83.7 62 62C62 40.3 78.9 22.6 100.3 21.3C92.4 15.5 82.6 16 72 16Z"
-          fill="url(#moonGold)"
-        />
-      </svg>
-    </div>
-
-    <svg
-      class="kerala-skyline"
-      viewBox="0 0 480 180"
-      preserveAspectRatio="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <!-- Distant Backwater Horizon -->
-      <path d="M0,128 Q120,120 240,126 T480,122 L480,180 L0,180 Z" fill="#03050a" />
-      <!-- Left Coconut Palm Fronds -->
-      <path d="M46,132 Q54,90 66,58" stroke="#03050a" stroke-width="5" fill="none" />
-      <path d="M66,58 Q30,44 10,64 Q40,56 66,58 M66,58 Q56,24 88,18 Q74,38 66,58 M66,58 Q104,44 114,72 Q86,58 66,58 M66,58 Q40,68 34,94 Q54,74 66,58" fill="#03050a" />
-      <!-- Right Coconut Palm Fronds -->
-      <path d="M428,134 Q420,96 406,64" stroke="#03050a" stroke-width="4.5" fill="none" />
-      <path d="M406,64 Q368,48 352,68 Q380,62 406,64 M406,64 Q394,30 426,24 Q414,44 406,64 M406,64 Q444,50 458,76 Q430,62 406,64" fill="#03050a" />
+    <!-- Left & Right Brass Hanging Lanterns -->
+    <svg class="lantern left" viewBox="0 0 80 180" fill="none">
+      <line x1="40" y1="0" x2="40" y2="54" stroke="#D4AF37" stroke-width="1.5" />
+      <path d="M24,70 L40,54 L56,70 L52,118 L40,132 L28,118 Z" fill="#182235" stroke="#D4AF37" stroke-width="2" />
+      <ellipse cx="40" cy="92" rx="10" ry="18" fill="#FFB84D" opacity="0.9" />
+      <ellipse cx="40" cy="92" rx="18" ry="26" fill="#FF9E2C" opacity="0.24" />
     </svg>
-    <div class="water-shimmer"></div>
-  </div>
 
-  <!-- Background Audio Toggle -->
+    <svg class="lantern right" viewBox="0 0 80 180" fill="none">
+      <line x1="40" y1="0" x2="40" y2="54" stroke="#D4AF37" stroke-width="1.5" />
+      <path d="M24,70 L40,54 L56,70 L52,118 L40,132 L28,118 Z" fill="#182235" stroke="#D4AF37" stroke-width="2" />
+      <ellipse cx="40" cy="92" rx="10" ry="18" fill="#FFB84D" opacity="0.9" />
+      <ellipse cx="40" cy="92" rx="18" ry="26" fill="#FF9E2C" opacity="0.24" />
+    </svg>
+
+    <!-- Kerala Silhouetted Coconut Palms & Lotus Reflections -->
+    <svg class="palms-horizon" viewBox="0 0 1440 300" preserveAspectRatio="none">
+      <path d="M0,210 Q360,185 720,210 T1440,200 L1440,300 L0,300 Z" fill="#030710" />
+      <!-- Left coconut palm -->
+      <path d="M120,220 Q150,130 185,56" stroke="#030710" stroke-width="10" fill="none" />
+      <path d="M185,56 Q105,30 62,76 Q130,62 185,56 M185,56 Q165,-4 236,10 Q204,34 185,56 M185,56 Q275,38 292,98 Q232,70 185,56 M185,56 Q128,96 116,144 Q158,94 185,56" fill="#030710" />
+      <!-- Right coconut palm -->
+      <path d="M1290,225 Q1255,130 1215,52" stroke="#030710" stroke-width="10" fill="none" />
+      <path d="M1215,52 Q1135,28 1104,76 Q1165,62 1215,52 M1215,52 Q1195,-4 1268,12 Q1236,34 1215,52 M1215,52 Q1304,38 1326,98 Q1265,68 1215,52" fill="#030710" />
+      <!-- Left & Right Stone Ghat Steps -->
+      <path d="M0,235 H180 V255 H230 V275 H280 V300 H0 Z" fill="#0b121e" stroke="rgba(212,175,55,0.22)" />
+      <path d="M1440,235 H1260 V255 H1210 V275 H1160 V300 H1440 Z" fill="#0b121e" stroke="rgba(212,175,55,0.22)" />
+      <!-- Floating Tea Candles & White Lotus -->
+      <ellipse cx="290" cy="272" rx="18" ry="6" fill="#0f2b22" />
+      <circle cx="290" cy="268" r="4" fill="#FFD175" />
+      <ellipse cx="1140" cy="268" rx="20" ry="7" fill="#0f2b22" />
+      <circle cx="1140" cy="263" r="4.5" fill="#FFD175" />
+    </svg>
+    <div class="water-glow"></div>
+  </div>
+  <div class="scene-border" aria-hidden="true"></div>
+
   <audio id="bgmAudio" loop preload="auto" playsinline></audio>
-  <button id="bgmBtn" class="audio-btn" type="button" aria-label="Toggle music">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <button id="bgmFab" class="audio-fab" type="button" aria-label="Toggle music">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
       <circle cx="12" cy="12" r="9" />
       <circle cx="12" cy="12" r="2.2" fill="currentColor" />
       <path d="M12 3a9 9 0 0 1 9 9" />
     </svg>
   </button>
 
-  <main>
-    <!-- 1. Hero / Cover Screen -->
-    <section class="page-sec" id="hero">
-      <div class="glass-card reveal is-visible">
-        <div class="stagger">
-          <div class="bismillah" id="heroArabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-          <div class="eyebrow" id="heroEyebrow">The Wedding of</div>
-          <h1 class="couple-script">
+  <main class="inv-shell">
+    <div class="main-frame">
+      <!-- 1. Hero Filigree Arch + Crescent Moon + Couple Illustration -->
+      <header class="hero-card">
+        <div class="bismillah" id="heroArabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+        <div class="arch-hero">
+          <svg class="filigree-arch" viewBox="0 0 420 200" fill="none" aria-hidden="true">
+            <path d="M12,195 V95 C12,35 125,12 210,12 C295,12 408,35 408,95 V195" stroke="#D4AF37" stroke-opacity="0.72" stroke-width="1.6" />
+            <path d="M24,195 V98 C24,48 130,26 210,26 C290,26 396,48 396,98 V195" stroke="#F3E5AB" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="5 3" />
+            <path d="M40,86 Q125,38 210,64 Q295,38 380,86" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.2" />
+            <circle cx="125" cy="48" r="2" fill="#F3E5AB" />
+            <circle cx="295" cy="48" r="2" fill="#F3E5AB" />
+            <circle cx="210" cy="18" r="3" fill="#D4AF37" />
+          </svg>
+
+          <svg class="crescent-hero" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M62 12C39 12 20 31 20 54C20 77 39 96 62 96C72 96 81 92 88 86C69 85 54 69 54 50C54 31 69 15 88 14C81 12 72 12 62 12Z" fill="#F3E5AB" />
+          </svg>
+
+          <p class="wedding-of" id="heroEyebrow">The Wedding of</p>
+          <h1 class="couple-names">
             <span id="heroGroom">Mohammed Shamil</span>
             <span class="amp">&amp;</span>
             <span id="heroBride">Rifa Mariyam</span>
           </h1>
-          <div class="gold-rule"></div>
-          <div>
-            <p class="hero-meta" id="heroDate">Sunday, 23 May 2027</p>
-            <p class="hero-city" id="heroCity">Kozhikode, Kerala</p>
-          </div>
-          <div class="countdown-grid" role="timer" aria-label="Countdown to Nikah">
-            <div class="cd-pill"><b id="cdDays">00</b><span>Days</span></div>
-            <div class="cd-pill"><b id="cdHours">00</b><span>Hours</span></div>
-            <div class="cd-pill"><b id="cdMins">00</b><span>Mins</span></div>
-            <div class="cd-pill"><b id="cdSecs">00</b><span>Secs</span></div>
-          </div>
-          <a href="#groom-family" class="scroll-cue">
-            <span>Scroll Down</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg>
-          </a>
+          <p class="save-date-line" id="heroDateLine">Save the Date • 18.05.2027</p>
+          <p class="sub-place" id="heroPlaceLine">Nikkah &amp; Walima • Kozhikode, Kerala</p>
         </div>
-      </div>
-    </section>
 
-    <!-- 2. Groom's Family -->
-    <section class="page-sec" id="groom-family">
-      <div class="glass-card reveal">
+        <!-- Couple Illustration Inside Candlelit Lotus Arch -->
+        <div class="couple-scene">
+          <svg class="couple-art" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrated Muslim couple holding hands under stone archways">
+            <defs>
+              <linearGradient id="sherwani" x1="180" y1="60" x2="250" y2="210" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FAF3DF" />
+                <stop offset="100%" stop-color="#C8AE76" />
+              </linearGradient>
+              <linearGradient id="bridalGown" x1="100" y1="70" x2="170" y2="210" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F6E6BC" />
+                <stop offset="100%" stop-color="#B8924C" />
+              </linearGradient>
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFD479" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#FFD479" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- Stone Pillars + Warm Hanging Lanterns -->
+            <rect x="44" y="18" width="22" height="196" rx="3" fill="#182436" stroke="rgba(212,175,55,0.28)" />
+            <rect x="294" y="18" width="22" height="196" rx="3" fill="#182436" stroke="rgba(212,175,55,0.28)" />
+            <circle cx="96" cy="68" r="24" fill="url(#lanternGlow)" />
+            <rect x="90" y="58" width="12" height="18" rx="2" fill="#FFB84D" stroke="#D4AF37" />
+            <circle cx="264" cy="68" r="24" fill="url(#lanternGlow)" />
+            <rect x="258" y="58" width="12" height="18" rx="2" fill="#FFB84D" stroke="#D4AF37" />
+
+            <!-- Groom (Right of Couple) -->
+            <path d="M188,214 L194,104 C196,90 218,88 228,104 L236,214 Z" fill="url(#sherwani)" />
+            <ellipse cx="212" cy="66" rx="14" ry="17" fill="#D9A889" />
+            <path d="M198,60 C200,44 226,44 226,64 C222,56 206,56 198,60 Z" fill="#1A1614" />
+            <path d="M200,74 Q212,85 224,74" stroke="#1A1614" stroke-width="3.5" stroke-linecap="round" />
+
+            <!-- Hijabi Bride (Left of Couple) -->
+            <path d="M126,214 L132,108 C136,92 162,92 168,112 L176,214 Z" fill="url(#bridalGown)" />
+            <path d="M132,124 Q152,140 168,124" stroke="#F3E5AB" stroke-width="1.2" stroke-opacity="0.6" />
+            <ellipse cx="152" cy="70" rx="12" ry="15" fill="#E3B598" />
+            <path d="M134,76 C132,50 172,50 170,78 C170,104 166,120 158,126 C140,122 134,102 134,76 Z" fill="url(#bridalGown)" stroke="#F3E5AB" stroke-width="0.9" />
+            <ellipse cx="152" cy="70" rx="10" ry="13" fill="#E3B598" />
+            <!-- Clasped Hands -->
+            <circle cx="184" cy="142" r="7" fill="#D9A889" />
+
+            <!-- White Water Lily Clusters Left & Right -->
+            <g transform="translate(28,155)">
+              <circle cx="24" cy="24" r="14" fill="#F5F2EB" opacity="0.92" />
+              <circle cx="24" cy="24" r="5" fill="#D4AF37" />
+              <circle cx="48" cy="36" r="10" fill="#F5F2EB" opacity="0.88" />
+              <circle cx="48" cy="36" r="3.5" fill="#D4AF37" />
+            </g>
+            <g transform="translate(274,155)">
+              <circle cx="32" cy="24" r="14" fill="#F5F2EB" opacity="0.92" />
+              <circle cx="32" cy="24" r="5" fill="#D4AF37" />
+              <circle cx="10" cy="36" r="10" fill="#F5F2EB" opacity="0.88" />
+              <circle cx="10" cy="36" r="3.5" fill="#D4AF37" />
+            </g>
+          </svg>
+
+          <div class="music-pill-wrap">
+            <button class="music-pill" id="musicBtn" type="button">
+              <span id="musicBtnIcon">♫</span>
+              <span id="musicBtnText">Play Background Music</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. Three Side-by-Side Event Tiles (Mylanchi Raavu | Nikah | Walima) -->
+      <section class="events-trio rv" id="eventsTrio" aria-label="Wedding events summary"></section>
+
+      <!-- 3. Gold Countdown Display -->
+      <section class="cd-inline rv" id="countdown" aria-label="Countdown timer">
+        <div class="cd-digits" role="timer">
+          <span id="cdDays">00</span><i>:</i>
+          <span id="cdHours">00</span><i>:</i>
+          <span id="cdMins">00</span><i>:</i>
+          <span id="cdSecs">00</span>
+        </div>
+        <div class="cd-labels">
+          <span>Days</span>
+          <span>Hours</span>
+          <span>Mins</span>
+          <span>Secs</span>
+        </div>
+      </section>
+
+      <!-- 4. Ornate Wishes & Duas Card -->
+      <section class="ornate-box rv" id="wishes">
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
-        <div class="stagger">
-          <div class="eyebrow">WITH THE BLESSINGS OF</div>
-          <h2 class="sec-heading" id="groomHeading">Groom's Family</h2>
-          <div class="gold-rule"></div>
-          <p class="fam-role" id="groomRole">Beloved son of</p>
+        <h2 class="box-heading">Send Your Wishes &amp; Duas for the Couple</h2>
+        <form class="wish-form" id="wishForm" novalidate>
+          <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" autocomplete="name" />
+          <textarea id="wisherMsg" placeholder="Write your blessing or message..." maxlength="500"></textarea>
+          <button class="gold-pill-btn" type="submit">Send Blessing</button>
+        </form>
+        <div class="wish-wall" id="wishWall"></div>
+      </section>
+
+      <!-- 5. Scroll-Below Sections: Groom's Family, Bride's Family, Our Story, Event Maps & Footer -->
+      <div class="extra-stack">
+        <section class="ornate-box rv" id="groom-family">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <div class="sub-eyebrow">WITH THE BLESSINGS OF</div>
+          <h2 class="box-heading" id="groomHeading" style="margin-top: 4px">Groom's Family</h2>
           <p class="fam-parents" id="groomParents"></p>
-          <p class="fam-grand" id="groomGrand"></p>
+          <p class="fam-sub" id="groomGrand"></p>
           <span class="fam-house" id="groomHouse"></span>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 3. Bride's Family -->
-    <section class="page-sec" id="bride-family">
-      <div class="glass-card reveal">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="stagger">
-          <div class="eyebrow">WITH THE BLESSINGS OF</div>
-          <h2 class="sec-heading" id="brideHeading">Bride's Family</h2>
-          <div class="gold-rule"></div>
-          <p class="fam-role" id="brideRole">Beloved daughter of</p>
+        <section class="ornate-box rv" id="bride-family">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <div class="sub-eyebrow">WITH THE BLESSINGS OF</div>
+          <h2 class="box-heading" id="brideHeading" style="margin-top: 4px">Bride's Family</h2>
           <p class="fam-parents" id="brideParents"></p>
-          <p class="fam-grand" id="brideGrand"></p>
+          <p class="fam-sub" id="brideGrand"></p>
           <span class="fam-house" id="brideHouse"></span>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 4. Our Story Timeline -->
-    <section class="page-sec" id="story">
-      <div class="glass-card reveal">
-        <div class="stagger">
-          <div class="eyebrow">A WRITTEN DESTINY</div>
-          <h2 class="sec-heading">Our Story</h2>
-          <div class="gold-rule"></div>
+        <section class="ornate-box rv" id="story">
+          <div class="sub-eyebrow">A WRITTEN DESTINY</div>
+          <h2 class="box-heading" style="margin-top: 4px">Our Story</h2>
           <div class="timeline" id="storyTimeline"></div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- 5. Wedding Locations & Events with Embedded Google Maps -->
-    <section class="page-sec" id="events">
-      <div class="reveal" style="text-align: center; margin-bottom: 8px">
-        <div class="eyebrow">CELEBRATION SCHEDULE</div>
-        <h2 class="sec-heading">When &amp; Where</h2>
+        <section class="ornate-box rv" id="when-where">
+          <div class="sub-eyebrow">CELEBRATION LOCATIONS</div>
+          <h2 class="box-heading" style="margin-top: 4px">When &amp; Where</h2>
+          <div id="mapsStack"></div>
+        </section>
       </div>
-      <div class="events-stack" id="eventsStack"></div>
-    </section>
 
-    <!-- 6. Wishes & Duas Guestbook -->
-    <section class="page-sec" id="wishes">
-      <div class="glass-card reveal">
-        <div class="stagger">
-          <div class="eyebrow">YOUR PRAYERS MEAN THE WORLD</div>
-          <h2 class="sec-heading">Wishes &amp; Duas for the Couple</h2>
-          <form class="wish-form" id="wishForm" novalidate>
-            <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" autocomplete="name" />
-            <textarea id="wisherMsg" placeholder="Write your blessing or dua..." maxlength="500"></textarea>
-            <button class="gold-btn" type="submit" style="width: 100%; margin-top: 4px">Send Blessing</button>
-          </form>
-          <div class="wish-wall-header" id="wishCount">Blessings Wall</div>
-          <div class="wish-wall" id="wishWall"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Closing Footer -->
-    <section class="closing-sec" id="footer">
-      <div class="glass-card reveal">
-        <div class="stagger">
-          <div class="couple-script" style="font-size: 40px" id="footerNames">Mohammed Shamil &amp; Rifa Mariyam</div>
-          <p style="margin-top: 10px; font-family: var(--font-serif); font-size: 20px; color: var(--ivory)">
-            Thank You for your Duas &amp; Presence
-          </p>
-          <div class="footer-credit">
-            Made by <a href="../../index.html">Acuriqs Studio</a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <footer class="closing-foot rv">
+        <div class="couple-names" style="font-size: 30px" id="footerCouple">Mohammed Shamil &amp; Rifa Mariyam</div>
+        <p style="margin-top: 6px">Thank You for your Duas &amp; Presence</p>
+        <p style="margin-top: 8px">Made by <a href="../../index.html">Acuriqs Studio</a></p>
+      </footer>
+    </div>
   </main>
 
   <div id="toast" role="status"></div>

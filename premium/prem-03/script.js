@@ -11,7 +11,7 @@
 
   var groom = couple.groom || "Mohammed Shamil";
   var bride = couple.bride || "Rifa Mariyam";
-  var weddingAt = new Date(ev.date || "2027-05-23T11:30:00+05:30");
+  var weddingAt = new Date(ev.date || "2027-05-18T13:00:00+05:30");
 
   var $ = function (s) {
     return document.querySelector(s);
@@ -27,95 +27,133 @@
     }, 2800);
   }
 
-  /* ---------- 1. TWINKLING STARFIELD ---------- */
-  (function buildStars() {
-    var layer = $("#starsLayer");
-    if (!layer) return;
+  /* ---------- 1. FIREFLIES CANVAS IN NIGHT BACKDROP ---------- */
+  (function initFireflies() {
+    var c = $("#fireflies");
+    var ctx = c ? c.getContext("2d") : null;
+    if (!ctx) return;
+    var dots = [];
+    var resize = function () {
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
     for (var i = 0; i < 48; i++) {
-      var s = document.createElement("span");
-      s.className = "star";
-      var sz = 1.5 + (i % 3);
-      s.style.width = sz + "px";
-      s.style.height = sz + "px";
-      s.style.left = ((i * 19 + 7) % 98) + "%";
-      s.style.top = ((i * 13 + 5) % 68) + "%";
-      s.style.setProperty("--dur", (3 + (i % 4)) + "s");
-      s.style.setProperty("--del", "-" + (i * 0.45) + "s");
-      layer.appendChild(s);
+      dots.push({
+        x: Math.random() * c.width,
+        y: Math.random() * c.height,
+        r: 0.8 + Math.random() * 1.8,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.1 - Math.random() * 0.28,
+        ph: Math.random() * Math.PI * 2
+      });
     }
+    (function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      dots.forEach(function (d) {
+        d.x += d.vx;
+        d.y += d.vy;
+        d.ph += 0.04;
+        if (d.y < -8) d.y = c.height + 8;
+        if (d.x < -8) d.x = c.width + 8;
+        if (d.x > c.width + 8) d.x = -8;
+        var alpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(d.ph));
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(243, 229, 171, " + alpha.toFixed(3) + ")";
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    })();
   })();
 
-  /* ---------- 2. INJECT CONFIG DETAILS ---------- */
+  /* ---------- 2. POPULATE DYNAMIC CONTENT ---------- */
   document.title = groom + " & " + bride + " — Black Moon Nikah & Walima";
   $("#heroArabic").textContent = couple.arabicBismillah || "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
   $("#heroEyebrow").textContent = couple.eyebrow || "The Wedding of";
   $("#heroGroom").textContent = groom;
   $("#heroBride").textContent = bride;
-  $("#heroDate").textContent = ev.displayDate || "";
-  $("#heroCity").textContent = ev.city || "";
+  $("#heroDateLine").textContent = ev.displayDate || "";
+  $("#heroPlaceLine").textContent = couple.tagline || ("Nikkah & Walima • " + (ev.city || ""));
 
   var gf = couple.groomFamily || {};
   $("#groomHeading").textContent = gf.heading || "Groom's Family";
-  $("#groomRole").textContent = gf.sonLine || "Beloved son of";
   $("#groomParents").textContent = gf.parents || "";
   $("#groomGrand").textContent = gf.grandparents || "";
   $("#groomHouse").textContent = gf.houseName || "";
 
   var bf = couple.brideFamily || {};
   $("#brideHeading").textContent = bf.heading || "Bride's Family";
-  $("#brideRole").textContent = bf.daughterLine || "Beloved daughter of";
   $("#brideParents").textContent = bf.parents || "";
   $("#brideGrand").textContent = bf.grandparents || "";
   $("#brideHouse").textContent = bf.houseName || "";
+
+  /* 3 Side-by-Side Event Cards */
+  var trio = $("#eventsTrio");
+  trio.textContent = "";
+  events.forEach(function (evItem) {
+    var card = document.createElement("div");
+    card.className = "trio-card";
+    card.innerHTML =
+      '<div class="trio-name"></div>' +
+      '<div class="trio-meta"></div>' +
+      '<button class="trio-btn" type="button">Location Map</button>';
+    card.querySelector(".trio-name").textContent = evItem.name || "";
+    card.querySelector(".trio-meta").innerHTML =
+      (evItem.shortDate || "") + "<br>" + (evItem.shortTime || "");
+    card.querySelector(".trio-btn").addEventListener("click", function () {
+      var target = document.getElementById(evItem.id || "when-where");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    trio.appendChild(card);
+  });
 
   /* Story Timeline */
   var tl = $("#storyTimeline");
   tl.textContent = "";
   story.forEach(function (item) {
     var ms = document.createElement("div");
-    ms.className = "milestone";
-    ms.innerHTML = '<div class="ms-date"></div><div class="ms-title"></div><p class="ms-cap"></p>';
-    ms.querySelector(".ms-date").textContent = item.date || "";
-    ms.querySelector(".ms-title").textContent = item.title || "";
+    ms.className = "ms";
+    ms.innerHTML = '<div class="ms-dt"></div><div class="ms-ttl"></div><p class="ms-cap"></p>';
+    ms.querySelector(".ms-dt").textContent = item.date || "";
+    ms.querySelector(".ms-ttl").textContent = item.title || "";
     ms.querySelector(".ms-cap").textContent = item.caption || "";
     tl.appendChild(ms);
   });
 
-  /* Stacked Event Cards with Embedded Google Maps */
-  var stack = $("#eventsStack");
-  stack.textContent = "";
+  /* Embedded Google Maps & Directions Section */
+  var mapsStack = $("#mapsStack");
+  mapsStack.textContent = "";
   events.forEach(function (evItem) {
-    var card = document.createElement("article");
-    card.className = "event-card reveal";
-    card.innerHTML =
-      '<div class="stagger">' +
-      '<h3 class="ev-name"></h3>' +
-      '<div class="ev-dt"></div>' +
-      '<p class="ev-venue"></p>' +
-      '<p class="ev-addr"></p>' +
-      '<div class="map-frame-wrap"><iframe class="map-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
-      '<a class="gold-btn" target="_blank" rel="noopener noreferrer">Get Directions</a>' +
-      "</div>";
+    var block = document.createElement("div");
+    block.className = "map-card";
+    if (evItem.id) block.id = evItem.id;
+    block.innerHTML =
+      '<h3 class="trio-name" style="font-size:20px"></h3>' +
+      '<p class="fam-sub"></p>' +
+      '<p style="font-size:15px;color:#fff;margin-top:4px"></p>' +
+      '<p class="fam-sub" style="margin-top:2px"></p>' +
+      '<div class="map-iframe-wrap"><iframe class="map-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
+      '<a class="gold-pill-btn" target="_blank" rel="noopener noreferrer">Get Directions</a>';
 
-    card.querySelector(".ev-name").textContent = evItem.name || "";
-    card.querySelector(".ev-dt").textContent =
+    block.querySelector("h3").textContent = evItem.name || "";
+    block.querySelectorAll(".fam-sub")[0].textContent =
       (evItem.date || "") + (evItem.time ? " · " + evItem.time : "");
-    card.querySelector(".ev-venue").textContent = evItem.venueName || "";
-    card.querySelector(".ev-addr").textContent = evItem.address || "";
+    block.querySelectorAll("p")[1].textContent = evItem.venueName || "";
+    block.querySelectorAll(".fam-sub")[1].textContent = evItem.address || "";
 
-    var iframe = card.querySelector(".map-iframe");
-    iframe.title = (evItem.name || "Event") + " Location Map";
+    var iframe = block.querySelector(".map-iframe");
+    iframe.title = (evItem.name || "Venue") + " Google Map";
     iframe.src =
       evItem.mapEmbedUrl ||
-      "https://maps.google.com/maps?q=" + encodeURIComponent(evItem.coords || evItem.venueName || "Kozhikode") + "&z=14&output=embed";
+      "https://maps.google.com/maps?q=" + encodeURIComponent(evItem.coords || "Kozhikode") + "&z=14&output=embed";
 
-    var dirLink = card.querySelector(".gold-btn");
-    dirLink.href = evItem.mapLink || "#";
-
-    stack.appendChild(card);
+    block.querySelector("a").href = evItem.mapLink || "#";
+    mapsStack.appendChild(block);
   });
 
-  $("#footerNames").textContent = groom + " & " + bride;
+  $("#footerCouple").textContent = groom + " & " + bride;
 
   /* ---------- 3. LIVE COUNTDOWN ---------- */
   function updateCountdown() {
@@ -128,33 +166,11 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  /* ---------- 4. SCROLL REVEAL OBSERVER ---------- */
-  var reveals = [].slice.call(document.querySelectorAll(".reveal"));
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14 }
-    );
-    reveals.forEach(function (el) {
-      io.observe(el);
-    });
-  } else {
-    reveals.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
-  }
-
-  /* ---------- 5. BACKGROUND AUDIO TOGGLE ---------- */
+  /* ---------- 4. AUDIO TOGGLE (HERO PILL + FLOATING FAB) ---------- */
   var bgm = $("#bgmAudio");
-  var bgmBtn = $("#bgmBtn");
-  var bgmUserPaused = false;
+  var musicBtn = $("#musicBtn");
+  var musicBtnText = $("#musicBtnText");
+  var bgmFab = $("#bgmFab");
 
   if (media.bgMusic) {
     bgm.src = media.bgMusic;
@@ -162,57 +178,65 @@
 
   function syncAudioUI() {
     var playing = !bgm.paused;
-    bgmBtn.classList.toggle("is-playing", playing);
-    bgmBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+    bgmFab.classList.toggle("is-playing", playing);
+    musicBtnText.textContent = playing ? "Pause Background Music" : "Play Background Music";
   }
 
-  bgmBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
+  function toggleAudio() {
     if (!media.bgMusic) return;
     if (bgm.paused) {
-      bgmUserPaused = false;
       bgm.play().catch(function () {});
     } else {
-      bgmUserPaused = true;
       bgm.pause();
     }
-  });
+  }
 
+  musicBtn.addEventListener("click", toggleAudio);
+  bgmFab.addEventListener("click", toggleAudio);
   bgm.addEventListener("play", syncAudioUI);
   bgm.addEventListener("pause", syncAudioUI);
 
-  /* Start soundtrack smoothly on first user interaction */
-  document.addEventListener(
-    "pointerdown",
-    function () {
-      if (media.bgMusic && !bgmUserPaused && bgm.paused) {
-        bgm.play().catch(function () {});
-      }
-    },
-    { once: true, passive: true }
-  );
+  /* ---------- 5. SCROLL REVEALS ---------- */
+  var rvs = [].slice.call(document.querySelectorAll(".rv"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("vis");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    rvs.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    rvs.forEach(function (el) {
+      el.classList.add("vis");
+    });
+  }
 
-  /* ---------- 6. WISHES & DUAS GUESTBOOK (SUPABASE-READY ADAPTER) ---------- */
-  var LS_WISHES = "acuriqs_prem03_blackmoon_wishes_v1";
+  /* ---------- 6. WISHES & DUAS GUESTBOOK (SUPABASE-READY) ---------- */
+  var LS_KEY = "acuriqs_prem03_blackmoon_wishes_v2";
   var DEFAULT_WISHES = [
     {
       id: "w-1",
-      name: "Fasil & Shahina",
-      msg: "Barakallahu lakuma wa baraka alaikuma — wishing you a lifetime of peace under the crescent moon.",
-      time: "18 May 2027"
+      name: "Uncle Faisal & Family",
+      msg: "Barakallahu Lakuma! Wishing you both a blessed life."
     },
     {
       id: "w-2",
-      name: "Haji Ashraf & Family",
-      msg: "Heartfelt duas for Mohammed Shamil and Rifa Mariyam. May Allah fill your home with barakah.",
-      time: "20 May 2027"
+      name: "Amina & Shabeer",
+      msg: "May Allah bless your nikah with eternal affection, harmony, and barakah."
     }
   ];
 
-  /* Plug Supabase client calls cleanly into these two async functions when ready */
   async function loadGuestbookWishes() {
     try {
-      var raw = localStorage.getItem(LS_WISHES);
+      var raw = localStorage.getItem(LS_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length) return parsed;
@@ -225,48 +249,40 @@
     var list = await loadGuestbookWishes();
     list.unshift(entry);
     try {
-      localStorage.setItem(LS_WISHES, JSON.stringify(list));
+      localStorage.setItem(LS_KEY, JSON.stringify(list));
     } catch (e) {}
     return list;
   }
 
   async function renderGuestbook() {
     var list = await loadGuestbookWishes();
-    $("#wishCount").textContent = list.length + (list.length === 1 ? " Blessing Received" : " Blessings Received");
     var wall = $("#wishWall");
     wall.textContent = "";
-
     list.forEach(function (w) {
-      var card = document.createElement("article");
-      card.className = "wish-card";
-      card.innerHTML = '<div class="wish-name"></div><p class="wish-msg"></p><div class="wish-time"></div>';
-      card.querySelector(".wish-name").textContent = w.name || "";
-      card.querySelector(".wish-msg").textContent = "“" + (w.msg || "") + "”";
-      card.querySelector(".wish-time").textContent = w.time || "";
-      wall.appendChild(card);
+      var item = document.createElement("div");
+      item.className = "wish-entry";
+      item.innerHTML = "<p></p><small></small>";
+      item.querySelector("p").textContent = "“" + (w.msg || "") + "”";
+      item.querySelector("small").textContent = "— " + (w.name || "");
+      wall.appendChild(item);
     });
   }
 
   $("#wishForm").addEventListener("submit", async function (e) {
     e.preventDefault();
-    var nameInput = $("#wisherName");
-    var msgInput = $("#wisherMsg");
-    var name = nameInput.value.trim();
-    var msg = msgInput.value.trim();
+    var nEl = $("#wisherName");
+    var mEl = $("#wisherMsg");
+    var name = nEl.value.trim();
+    var msg = mEl.value.trim();
     if (!name || !msg) {
-      showToast("Please enter your name and a blessing.");
+      showToast("Please enter your name and blessing.");
       return;
     }
-    await saveGuestbookWish({
-      id: "w-" + Date.now(),
-      name: name,
-      msg: msg,
-      time: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
-    });
-    nameInput.value = "";
-    msgInput.value = "";
+    await saveGuestbookWish({ id: "w-" + Date.now(), name: name, msg: msg });
+    nEl.value = "";
+    mEl.value = "";
     await renderGuestbook();
-    showToast("Your blessing has been posted");
+    showToast("Blessing posted!");
   });
 
   renderGuestbook();
