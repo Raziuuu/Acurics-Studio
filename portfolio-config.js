@@ -37,17 +37,17 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       code: "STD-02",
-      title: "Botanical Sage",
+      title: "Palace Wine Heritage",
       tier: "standard",
       price: "₹2,999",
       demoPath: "./standard/std-02/index.html",
-      palette: ["#F4F7F2", "#355E4B", "#B89F6D"],
-      previewLabel: "M & K",
-      previewSub: "Garden Minimalist",
+      palette: ["#F4EEE4", "#581F22", "#A8823F"],
+      previewLabel: "R & Z",
+      previewSub: "Royal Palace & Wine Foil",
       features: [
-        "Smooth botanical fade-in",
-        "Live countdown timer",
-        "Event schedule & venue map"
+        "Pop-up envelope reveal & floating rose petals",
+        "Mughal arch families & palace watercolors",
+        "Live map, wine countdown & wishes wall"
       ]
     },
     {

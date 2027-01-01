@@ -2,30 +2,272 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STD-02 | Botanical Sage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#581f22" />
+  <title>Nikah Invitation | Palace Wine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&family=Roboto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Pinyon+Script&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preload" as="image" href="./assets/hero-envelope.jpg" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <main class="scaffold-shell fade-reveal">
-    <a href="../../index.html" class="back-pill">← Acuriqs Studio</a>
-    <section class="scaffold-card">
-      <span class="tier-tag">Standard · STD-02 · Botanical Sage</span>
-      <p class="initials" id="coupleInitials"></p>
-      <h1><span id="brideName"></span> &amp; <span id="groomName"></span></h1>
-      <p class="tagline" id="coupleTagline"></p>
-      <p class="parents" id="parentsText"></p>
-      <div class="meta-box">
-        <p><strong id="eventDate"></strong> · <span id="eventTime"></span></p>
-        <p id="venueInfo"></p>
+  <button id="bgmBtn" type="button" aria-label="Play music">
+    <svg
+      id="bgmPlay"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#e5cd98"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      style="display: none"
+    >
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <svg
+      id="bgmMute"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#c9a86a"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+      <line x1="3" y1="3" x2="21" y2="21" />
+    </svg>
+  </button>
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+
+  <div id="petals" aria-hidden="true"></div>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="main">
+    <div class="wrap">
+      <!-- 1. Hero Palace Envelope -->
+      <div class="bleed hero-env">
+        <img
+          src="./assets/hero-envelope.jpg"
+          alt="Wine maroon luxury invitation envelope sealed with antique gold wax crest"
+          fetchpriority="high"
+        />
+        <div class="hero-banner">
+          <span>We are getting married</span>
+        </div>
       </div>
-      <div class="countdown" id="countdownText"></div>
-      <div class="schedule-wrap" id="scheduleList"></div>
-      <div class="actions">
-        <a id="mapLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">View Map</a>
+
+      <!-- 2. Finale-Style Pop-Up Envelope Reveal -->
+      <section class="env-sec reveal-sec" id="envSec" aria-label="Save the date">
+        <div class="env-stage">
+          <!-- Back of envelope -->
+          <div class="env-layer env-back">
+            <svg viewBox="0 0 500 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20,220 L250,40 L480,220 L480,600 L20,600 Z" fill="#461618" stroke="#c9a86a" stroke-opacity="0.4" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <!-- Scalloped Doily Card rising out -->
+          <div class="env-layer env-card">
+            <svg viewBox="0 0 380 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="10" y="10" width="360" height="460" rx="6" fill="#fffaf0" />
+              <rect x="18" y="18" width="344" height="444" fill="#fdf8ee" stroke="#efe3cf" stroke-width="1.5" stroke-dasharray="6 6" />
+              <rect x="28" y="28" width="324" height="424" fill="none" stroke="#a8823f" stroke-width="1" opacity="0.55" />
+              <rect x="34" y="34" width="312" height="412" fill="none" stroke="#a8823f" stroke-width="0.6" opacity="0.3" />
+              <text id="envCardGroom" x="190" y="218" text-anchor="middle" font-family="Sedan, serif" font-size="34" letter-spacing="6" fill="#3b1a1c">REHAN</text>
+              <text x="190" y="252" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="26" fill="#a8823f">and</text>
+              <text id="envCardBride" x="190" y="294" text-anchor="middle" font-family="Sedan, serif" font-size="32" letter-spacing="6" fill="#3b1a1c">ZARA</text>
+            </svg>
+          </div>
+
+          <!-- Tilted Moment Polaroid -->
+          <div class="env-layer env-photo-l">
+            <div class="frame">
+              <img class="env-shot" id="envPhotoLeft" alt="Wedding preparation highlight" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Arched Couple Portrait -->
+          <div class="env-layer env-photo-c">
+            <div class="frame">
+              <img class="env-shot" id="envPhotoCenter" alt="Bride and groom portrait" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Scalloped Save the Date Badge -->
+          <div class="env-layer env-badge">
+            <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="110" cy="110" r="98" fill="#f4ecdc" stroke="#a8823f" stroke-width="1.2" stroke-dasharray="10 5" />
+              <circle cx="110" cy="110" r="88" fill="none" stroke="#a8823f" stroke-width="0.8" opacity="0.55" />
+              <text x="110" y="78" text-anchor="middle" font-family="Sedan, serif" font-size="11" letter-spacing="4" fill="#581f22">SAVE THE DATE</text>
+              <text id="envBadgeInitials" x="110" y="130" text-anchor="middle" font-family="Sedan, serif" font-size="40" fill="#3b1a1c">R &amp; Z</text>
+              <text id="envBadgeDate" x="110" y="162" text-anchor="middle" font-family="Roboto Serif, serif" font-size="14" letter-spacing="3" fill="#3b1a1c" opacity="0.8">20.06.27</text>
+            </svg>
+          </div>
+
+          <!-- Wine Front V-Pocket -->
+          <div class="env-layer env-front">
+            <svg viewBox="0 0 500 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20,255 L250,435 L480,255 L480,600 L20,600 Z" fill="#581f22" />
+              <path d="M20,255 L250,435 L480,255" fill="none" stroke="#d6bb80" stroke-width="2" stroke-opacity="0.7" />
+              <path d="M20,600 L250,435 L480,600" fill="#4e1a1d" opacity="0.65" />
+            </svg>
+            <div class="env-crest">
+              <span id="envFrontInitials">R &amp; Z</span>
+              <small id="envFrontDate">20.06.27</small>
+            </div>
+          </div>
+        </div>
+
+        <p class="env-caption">
+          <span id="envEyebrow">Nikkaah</span>
+          <b id="envDisplayDate">Sunday, 20th June 2027</b>
+          <b id="envTime">10:30 AM</b>
+        </p>
+      </section>
+
+      <!-- 3. Quranic Verse Over Palace Garden Arches -->
+      <div class="bleed rv">
+        <img src="./assets/verse-scene.jpg" alt="Ornate Mughal courtyard arches with hanging golden lanterns" loading="lazy" />
+        <div class="ov verse-ov">
+          <p class="ar" id="verseAr">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+          <p class="en" id="verseEn">“And He placed between you affection and mercy.” — Qur’an 30:21</p>
+        </div>
       </div>
-    </section>
-  </main>
+
+      <!-- 4. Families Inside Ornate Mughal Arch + Illustrated Couple -->
+      <div class="bleed rv">
+        <img src="./assets/arch-couple.jpg" alt="Illustrated couple beside ornate burgundy Mughal archway" loading="lazy" />
+        <div class="ov arch-ov">
+          <div class="bs" id="archBismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="en" id="archSub">“In the name of Allah, the Most Gracious, the Most Merciful”</div>
+          <div class="nm" id="archGroom">REHAN</div>
+          <div class="rl" id="archGroomParents"></div>
+          <div class="hs" id="archGroomHouse"></div>
+          <div class="an">and</div>
+          <div class="nm" id="archBride">ZARA</div>
+          <div class="rl" id="archBrideParents"></div>
+          <div class="hs" id="archBrideHouse"></div>
+          <div class="wh">
+            Nikkaah on
+            <b id="archDateTime">20th June 2027<br />10:30 AM</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Wine Venue & Map Box -->
+      <div class="wbox rv">
+        <div class="wbox-in">
+          <div class="wb-k">THE VENUE</div>
+          <div class="venue-row">
+            <svg viewBox="0 0 24 32" class="vpin" aria-hidden="true">
+              <path d="M12 1C6 1 1.5 5.6 1.5 11.4 1.5 19 12 31 12 31s10.5-12 10.5-19.6C22.5 5.6 18 1 12 1z" fill="#d4a94a" stroke="#8c6a22" stroke-width=".8" />
+              <circle cx="12" cy="11.5" r="4" fill="#581f22" />
+            </svg>
+            <div>
+              <div class="vn" id="venueName">THE PALACE GARDENS PAVILION</div>
+              <div class="va" id="venueCity">Hazratganj · Lucknow</div>
+            </div>
+          </div>
+          <iframe
+            class="vmap no-pdf"
+            id="venueMapEmbed"
+            title="Venue Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="btn-stack">
+            <a class="b-press" id="venueMapBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Location
+            </a>
+            <a class="b-press" id="gcalBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 11h18" />
+              </svg>
+              Add to calendar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Wine Oval Portrait & Countdown Box -->
+      <div class="wbox rv">
+        <div class="wbox-in">
+          <div class="portrait-wrap">
+            <div class="portrait">
+              <span class="ring r1"></span>
+              <span class="ring r2"></span>
+              <div class="oval">
+                <img id="portraitImg" alt="Couple portrait" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <div id="cdWrap">
+            <div id="cdHeading">Big day in</div>
+            <div class="cd">
+              <div class="cd-cell"><div class="cd-box"><span class="cd-num" id="cdDays">00</span></div><span class="cd-lbl">DAYS</span></div>
+              <div class="cd-cell"><div class="cd-box"><span class="cd-num" id="cdHours">00</span></div><span class="cd-lbl">HOURS</span></div>
+              <div class="cd-cell"><div class="cd-box"><span class="cd-num" id="cdMins">00</span></div><span class="cd-lbl">MINUTES</span></div>
+              <div class="cd-cell"><div class="cd-box"><span class="cd-num" id="cdSecs">00</span></div><span class="cd-lbl">SECONDS</span></div>
+            </div>
+          </div>
+          <div class="cd-sub" id="cdSubLine">Sunday · 20.06.27 · 10:30 AM</div>
+        </div>
+      </div>
+
+      <!-- 7. See You There -->
+      <div class="seebox rv">
+        <div class="see-t">See you there</div>
+        <div class="see-ar">إِنْ شَاءَ ٱللَّٰهُ</div>
+        <div class="see-en">IN SHA ALLAH</div>
+      </div>
+
+      <!-- 8. Du'a & Blessings Wall -->
+      <section id="wishes" class="rv">
+        <div class="bless-h">Du'a &amp; blessings</div>
+        <form class="wish-form" id="wishForm" novalidate>
+          <input type="text" id="wisherName" placeholder="Your Name" maxlength="60" />
+          <textarea id="wisherMsg" placeholder="Write your wishes and du'a..." maxlength="600"></textarea>
+          <button class="wish-send" id="wishSend" type="submit">SEND WISHES ✦</button>
+        </form>
+        <div class="wish-count" id="wishCount"></div>
+        <div id="wgrid"></div>
+        <div id="loadmore-wrap" hidden style="text-align: center; margin-top: 1.2rem">
+          <button class="no-pdf wadmin" id="loadMoreBtn" type="button">LOAD MORE</button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="f-mono" id="footMono">R · Z</div>
+        <div class="f-tag" id="footTag">With love and duas from our families</div>
+        <button id="pdfDownloadBtn" class="no-pdf" type="button" aria-label="Save invitation">
+          ↓ Save / Print Invitation
+        </button>
+        <div class="brand no-pdf">Crafted by <a href="../../index.html">Acuriqs Studio</a></div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast no-pdf" id="toast"></div>
+
   <script src="./config.js"></script>
   <script src="./script.js"></script>
 </body>
