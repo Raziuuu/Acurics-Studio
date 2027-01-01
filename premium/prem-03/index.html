@@ -2,44 +2,187 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PREM-03 | Starlit Waltz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070e" />
+  <title>Black Moon Nikah &amp; Walima Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="is-locked">
-  <section class="cover-screen" id="coverScreen">
-    <button type="button" class="open-btn" id="openInviteBtn">Open Invitation</button>
-  </section>
+<body>
+  <!-- Fixed Midnight Black Moon & Kerala Palm Backwater Silhouette -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="stars-layer" id="starsLayer"></div>
 
-  <section class="video-stage" id="videoStage" aria-hidden="true">
-    <video id="introVideo" class="intro-video" playsinline webkit-playsinline preload="auto" muted></video>
-    <div class="video-overlay" id="videoNameOverlay">
-      <p id="videoInitials"></p>
-      <h2><span id="videoBride"></span> &amp; <span id="videoGroom"></span></h2>
-      <p id="videoTagline"></p>
+    <div class="crescent-wrap">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="moonGold" x1="20" y1="15" x2="95" y2="105" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F3E5AB" />
+            <stop offset="65%" stop-color="#D4AF37" />
+            <stop offset="100%" stop-color="#9A781C" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M72 16C45.5 16 24 37.5 24 64C24 90.5 45.5 112 72 112C82.6 112 92.4 108.5 100.3 102.7C78.9 101.4 62 83.7 62 62C62 40.3 78.9 22.6 100.3 21.3C92.4 15.5 82.6 16 72 16Z"
+          fill="url(#moonGold)"
+        />
+      </svg>
     </div>
-    <button type="button" class="skip-btn" id="skipIntroBtn">Skip →</button>
-  </section>
 
-  <main class="main-invite" id="mainInvite">
-    <a href="../../index.html" class="back-pill">← Acuriqs Studio</a>
-    <section class="scaffold-card">
-      <span class="tier-tag">Premium · PREM-03 · Starlit Waltz</span>
-      <p class="initials" id="coupleInitials"></p>
-      <h1><span id="brideName"></span> &amp; <span id="groomName"></span></h1>
-      <p class="tagline" id="coupleTagline"></p>
-      <p class="parents" id="parentsText"></p>
-      <div class="meta-box">
-        <p><strong id="eventDate"></strong> · <span id="eventTime"></span></p>
-        <p id="venueInfo"></p>
+    <svg
+      class="kerala-skyline"
+      viewBox="0 0 480 180"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Distant Backwater Horizon -->
+      <path d="M0,128 Q120,120 240,126 T480,122 L480,180 L0,180 Z" fill="#03050a" />
+      <!-- Left Coconut Palm Fronds -->
+      <path d="M46,132 Q54,90 66,58" stroke="#03050a" stroke-width="5" fill="none" />
+      <path d="M66,58 Q30,44 10,64 Q40,56 66,58 M66,58 Q56,24 88,18 Q74,38 66,58 M66,58 Q104,44 114,72 Q86,58 66,58 M66,58 Q40,68 34,94 Q54,74 66,58" fill="#03050a" />
+      <!-- Right Coconut Palm Fronds -->
+      <path d="M428,134 Q420,96 406,64" stroke="#03050a" stroke-width="4.5" fill="none" />
+      <path d="M406,64 Q368,48 352,68 Q380,62 406,64 M406,64 Q394,30 426,24 Q414,44 406,64 M406,64 Q444,50 458,76 Q430,62 406,64" fill="#03050a" />
+    </svg>
+    <div class="water-shimmer"></div>
+  </div>
+
+  <!-- Background Audio Toggle -->
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+  <button id="bgmBtn" class="audio-btn" type="button" aria-label="Toggle music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      <path d="M12 3a9 9 0 0 1 9 9" />
+    </svg>
+  </button>
+
+  <main>
+    <!-- 1. Hero / Cover Screen -->
+    <section class="page-sec" id="hero">
+      <div class="glass-card reveal is-visible">
+        <div class="stagger">
+          <div class="bismillah" id="heroArabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="eyebrow" id="heroEyebrow">The Wedding of</div>
+          <h1 class="couple-script">
+            <span id="heroGroom">Mohammed Shamil</span>
+            <span class="amp">&amp;</span>
+            <span id="heroBride">Rifa Mariyam</span>
+          </h1>
+          <div class="gold-rule"></div>
+          <div>
+            <p class="hero-meta" id="heroDate">Sunday, 23 May 2027</p>
+            <p class="hero-city" id="heroCity">Kozhikode, Kerala</p>
+          </div>
+          <div class="countdown-grid" role="timer" aria-label="Countdown to Nikah">
+            <div class="cd-pill"><b id="cdDays">00</b><span>Days</span></div>
+            <div class="cd-pill"><b id="cdHours">00</b><span>Hours</span></div>
+            <div class="cd-pill"><b id="cdMins">00</b><span>Mins</span></div>
+            <div class="cd-pill"><b id="cdSecs">00</b><span>Secs</span></div>
+          </div>
+          <a href="#groom-family" class="scroll-cue">
+            <span>Scroll Down</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </div>
       </div>
-      <div class="countdown" id="countdownText"></div>
-      <div class="schedule-wrap" id="scheduleList"></div>
-      <div class="actions">
-        <a id="mapLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">View Map</a>
+    </section>
+
+    <!-- 2. Groom's Family -->
+    <section class="page-sec" id="groom-family">
+      <div class="glass-card reveal">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="stagger">
+          <div class="eyebrow">WITH THE BLESSINGS OF</div>
+          <h2 class="sec-heading" id="groomHeading">Groom's Family</h2>
+          <div class="gold-rule"></div>
+          <p class="fam-role" id="groomRole">Beloved son of</p>
+          <p class="fam-parents" id="groomParents"></p>
+          <p class="fam-grand" id="groomGrand"></p>
+          <span class="fam-house" id="groomHouse"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bride's Family -->
+    <section class="page-sec" id="bride-family">
+      <div class="glass-card reveal">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="stagger">
+          <div class="eyebrow">WITH THE BLESSINGS OF</div>
+          <h2 class="sec-heading" id="brideHeading">Bride's Family</h2>
+          <div class="gold-rule"></div>
+          <p class="fam-role" id="brideRole">Beloved daughter of</p>
+          <p class="fam-parents" id="brideParents"></p>
+          <p class="fam-grand" id="brideGrand"></p>
+          <span class="fam-house" id="brideHouse"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Our Story Timeline -->
+    <section class="page-sec" id="story">
+      <div class="glass-card reveal">
+        <div class="stagger">
+          <div class="eyebrow">A WRITTEN DESTINY</div>
+          <h2 class="sec-heading">Our Story</h2>
+          <div class="gold-rule"></div>
+          <div class="timeline" id="storyTimeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Wedding Locations & Events with Embedded Google Maps -->
+    <section class="page-sec" id="events">
+      <div class="reveal" style="text-align: center; margin-bottom: 8px">
+        <div class="eyebrow">CELEBRATION SCHEDULE</div>
+        <h2 class="sec-heading">When &amp; Where</h2>
+      </div>
+      <div class="events-stack" id="eventsStack"></div>
+    </section>
+
+    <!-- 6. Wishes & Duas Guestbook -->
+    <section class="page-sec" id="wishes">
+      <div class="glass-card reveal">
+        <div class="stagger">
+          <div class="eyebrow">YOUR PRAYERS MEAN THE WORLD</div>
+          <h2 class="sec-heading">Wishes &amp; Duas for the Couple</h2>
+          <form class="wish-form" id="wishForm" novalidate>
+            <input id="wisherName" type="text" placeholder="Your Name" maxlength="60" autocomplete="name" />
+            <textarea id="wisherMsg" placeholder="Write your blessing or dua..." maxlength="500"></textarea>
+            <button class="gold-btn" type="submit" style="width: 100%; margin-top: 4px">Send Blessing</button>
+          </form>
+          <div class="wish-wall-header" id="wishCount">Blessings Wall</div>
+          <div class="wish-wall" id="wishWall"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Closing Footer -->
+    <section class="closing-sec" id="footer">
+      <div class="glass-card reveal">
+        <div class="stagger">
+          <div class="couple-script" style="font-size: 40px" id="footerNames">Mohammed Shamil &amp; Rifa Mariyam</div>
+          <p style="margin-top: 10px; font-family: var(--font-serif); font-size: 20px; color: var(--ivory)">
+            Thank You for your Duas &amp; Presence
+          </p>
+          <div class="footer-credit">
+            Made by <a href="../../index.html">Acuriqs Studio</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <div id="toast" role="status"></div>
+
   <script src="./config.js"></script>
   <script src="./script.js"></script>
 </body>

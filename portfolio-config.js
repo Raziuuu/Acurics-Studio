@@ -187,17 +187,17 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       code: "PREM-03",
-      title: "Starlit Waltz",
+      title: "Black Moon Nikah",
       tier: "premium",
       price: "₹4,999",
       demoPath: "./premium/prem-03/index.html",
-      palette: ["#0E1726", "#C8D6EA", "#E4C17A"],
-      previewLabel: "E & R",
-      previewSub: "Celestial Motion",
+      palette: ["#05070E", "#D4AF37", "#F5F2EB"],
+      previewLabel: "S & R",
+      previewSub: "Kerala Black Moon & Gold",
       features: [
-        "Slow-motion couple showcase",
-        "Synced ambient soundtrack",
-        "Live countdown & venue map"
+        "Midnight crescent moon & Kerala palm reflection",
+        "Dark glassmorphism cards & Our Story timeline",
+        "Mylanchi, Nikah & Walima maps + wishes wall"
       ]
     }
   ],
