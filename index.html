@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acuriqs Studio | Digital Wedding Invitation Templates</title>
+  <title>Acuriqs Studio | Digital Wedding Invitation Suites</title>
   <meta
     name="description"
     content="Explore Standard and Premium mobile-first digital wedding invitation templates by Acuriqs Studio."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
   />
   <link rel="stylesheet" href="./portfolio-style.css" />
 </head>
@@ -15,8 +21,18 @@
     <div class="container header-inner">
       <a href="#top" class="brand-mark">
         <span class="brand-monogram" aria-hidden="true">AS</span>
-        <span class="brand-name" id="brandName">Acuriqs Studio</span>
+        <span class="brand-text-wrap">
+          <span class="brand-name" id="brandName">Acuriqs Studio</span>
+          <span class="brand-sub">Digital Wedding Atelier</span>
+        </span>
       </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#tiers">Pricing</a>
+        <a href="#templates">Templates</a>
+        <a href="#songs-collection">Soundtracks</a>
+      </nav>
+
       <a
         id="headerWhatsappBtn"
         class="header-cta"
@@ -31,49 +47,144 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container">
-        <span class="hero-eyebrow" id="heroEyebrow">Bespoke Digital Wedding Invitations</span>
-        <h1>Invitations Crafted for Every Tap &amp; Celebration</h1>
-        <p class="hero-subtitle" id="heroSubtitle">
-          Mobile-first, interactive wedding invitations crafted for modern celebrations. Instant delivery, live countdowns, event schedules, and Google Maps integration.
-        </p>
-        <div class="tier-summary">
-          <div class="tier-pill"><strong>Standard</strong> · ₹2,999 · Reveal + Countdown + Map</div>
-          <div class="tier-pill"><strong>Premium</strong> · ₹4,999 · Dancing Couple Video + Synced Audio</div>
-          <a href="#songs-collection" class="tier-pill"><strong>Music Library</strong> · Listen to Saved Songs &darr;</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" id="heroEyebrow">Bespoke Digital Wedding Suites</span>
+          <h1>
+            Invitations Crafted for Every <em>Tap</em> &amp; Celebration
+          </h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Heirloom mobile-first digital wedding invitations with choreographed reveals, live countdowns, Google Maps directions, and synced soundtracks.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#templates" class="hero-btn-primary">Explore 12 Suites &darr;</a>
+            <a href="#songs-collection" class="hero-btn-secondary">Listen to Soundtracks</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Studio Highlights">
+            <div class="hero-stat">
+              <strong>12</strong>
+              <span>Signature Themes</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24 Hr</strong>
+              <span>Custom Delivery</span>
+            </div>
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Mobile-First Fit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-label="Featured Invitation Spotlight">
+          <div class="phone-frame">
+            <span class="phone-notch" aria-hidden="true"></span>
+            <div class="phone-screen" id="spotlightScreen"></div>
+          </div>
+          <div class="spotlight-tabs" id="spotlightTabs" role="tablist" aria-label="Preview featured suites"></div>
         </div>
       </div>
     </section>
 
-    <section class="catalog-section" aria-label="Wedding Invitation Templates">
+    <section class="tiers-section" id="tiers" aria-label="Invitation Packages">
+      <div class="container tiers-grid">
+        <article class="tier-card tier-card--standard reveal">
+          <div class="tier-card-head">
+            <span class="tier-card-name">Standard Collection</span>
+            <span class="tier-card-price" id="stdPriceTag">₹2,999</span>
+          </div>
+          <p class="tier-card-desc">
+            Illustrated reveals, floral arches, falling petals, live countdowns, event schedules, and Google Maps links.
+          </p>
+          <div class="tier-card-tags">
+            <span>9 Handcrafted Themes</span>
+            <span>Background Audio</span>
+            <span>Wishes Wall</span>
+          </div>
+        </article>
+
+        <article class="tier-card tier-card--premium reveal">
+          <div class="tier-card-head">
+            <span class="tier-card-name">Premium Collection</span>
+            <span class="tier-card-price" id="premPriceTag">₹4,999</span>
+          </div>
+          <p class="tier-card-desc">
+            Cinematic opening experiences with couple video or custom atmospheric scenes, synced music, and interactive timelines.
+          </p>
+          <div class="tier-card-tags">
+            <span>3 Signature Suites</span>
+            <span>Custom Animations</span>
+            <span>Embedded Maps</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="templates" aria-label="Wedding Invitation Templates">
       <div class="container">
-        <div class="filter-bar" role="tablist" aria-label="Filter templates by tier">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
-            All
-          </button>
-          <button type="button" class="filter-btn" data-filter="standard" role="tab" aria-selected="false">
-            Standard (₹2,999)
-          </button>
-          <button type="button" class="filter-btn" data-filter="premium" role="tab" aria-selected="false">
-            Premium (₹4,999)
-          </button>
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Curated Gallery</span>
+          <h2>Choose Your Invitation Theme</h2>
+          <p>Tap Live Demo on any design to preview the full mobile flow with animations and audio.</p>
         </div>
 
-        <div class="catalog-meta">
-          <span id="templateCount">Showing 8 templates</span>
-          <span>Optimized for 360px–430px mobile &amp; desktop</span>
+        <div class="filter-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Filter templates by tier">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              All Suites
+            </button>
+            <button type="button" class="filter-btn" data-filter="standard" role="tab" aria-selected="false">
+              Standard (₹2,999)
+            </button>
+            <button type="button" class="filter-btn" data-filter="premium" role="tab" aria-selected="false">
+              Premium (₹4,999)
+            </button>
+          </div>
+
+          <div class="catalog-meta">
+            <span id="templateCount">Showing 12 templates</span>
+            <span>360px–430px Mobile &amp; Desktop Ready</span>
+          </div>
         </div>
 
         <div class="template-grid" id="templateGrid"></div>
       </div>
     </section>
 
+    <section class="process-section" aria-label="How It Works">
+      <div class="container process-grid">
+        <article class="process-card reveal">
+          <span class="process-num">1</span>
+          <div>
+            <h3>Pick a Design</h3>
+            <p>Browse any Standard or Premium theme and test the live mobile reveal in your browser.</p>
+          </div>
+        </article>
+        <article class="process-card reveal">
+          <span class="process-num">2</span>
+          <div>
+            <h3>Share Your Details</h3>
+            <p>Send couple names, family notes, ceremony timings, map pin, and soundtrack choice on WhatsApp.</p>
+          </div>
+        </article>
+        <article class="process-card reveal">
+          <span class="process-num">3</span>
+          <div>
+            <h3>Share Anywhere</h3>
+            <p>Receive your personalized invitation link within 24 hours, ready to forward cleanly on WhatsApp.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="songs-section" id="songs-collection" aria-label="Collections of Songs">
       <div class="container">
-        <div class="songs-header">
-          <span class="songs-eyebrow">Soundtrack Library</span>
+        <div class="songs-header reveal">
+          <span class="songs-eyebrow">Soundtrack Studio</span>
           <h2>Collections of Songs</h2>
-          <p>Listen to all saved wedding background tracks and pick your favorite for any template.</p>
+          <p>Preview saved background tracks and choose the exact mood for your wedding invitation.</p>
         </div>
         <div class="song-grid" id="songGrid"></div>
       </div>
@@ -83,8 +194,8 @@
   <footer class="site-footer">
     <div class="container">
       <p>
-        <strong id="footerBrand">Acuriqs Studio</strong> · Custom Digital Wedding Invitations · WhatsApp:
-        <a id="footerPhoneLink" href="https://wa.me/918904050147" target="_blank" rel="noopener noreferrer">+91 89040 50147</a>
+        <strong id="footerBrand">Acuriqs Studio</strong> · Bespoke Digital Wedding Invitations · WhatsApp:
+        <a id="footerPhoneLink" class="footer-link" href="https://wa.me/918904050147" target="_blank" rel="noopener noreferrer">+91 89040 50147</a>
       </p>
     </div>
   </footer>
@@ -110,21 +221,17 @@
       heroSubtitleEl.textContent = cfg.brand.subtitle;
       footerBrandEl.textContent = cfg.brand.name;
 
+      const stdTag = document.getElementById("stdPriceTag");
+      const premTag = document.getElementById("premPriceTag");
+      if (stdTag && cfg.tiers && cfg.tiers.standard) stdTag.textContent = cfg.tiers.standard.displayPrice;
+      if (premTag && cfg.tiers && cfg.tiers.premium) premTag.textContent = cfg.tiers.premium.displayPrice;
+
       const waBase = "https://wa.me/" + cfg.brand.whatsappNumber;
       const generalMsg = encodeURIComponent(
         "Hi " + cfg.brand.name + "! I would like to enquire about booking a digital wedding invitation."
       );
       headerWhatsappBtn.href = waBase + "?text=" + generalMsg;
       footerPhoneLink.href = waBase + "?text=" + generalMsg;
-
-      function isDarkColor(hex) {
-        const clean = hex.replace("#", "");
-        const r = parseInt(clean.substring(0, 2), 16);
-        const g = parseInt(clean.substring(2, 4), 16);
-        const b = parseInt(clean.substring(4, 6), 16);
-        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        return luminance < 0.5;
-      }
 
       function buildWhatsAppUrl(tpl) {
         const text = encodeURIComponent(
@@ -141,6 +248,126 @@
         return waBase + "?text=" + text;
       }
 
+      function buildMotifSvg(motif) {
+        if (motif === "black-moon") {
+          return (
+            '<svg class="motif-svg-decor" viewBox="0 0 320 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+            '<circle cx="242" cy="48" r="22" fill="#f7e8b2" opacity="0.9"/>' +
+            '<path d="M160 32 C176 46 176 70 156 80 C169 68 169 44 152 34 Z" fill="#e5c98b"/>' +
+            '<path d="M0 170 Q80 152 160 168 T320 164 L320 214 L0 214 Z" fill="#040812" opacity="0.88"/>' +
+            '<path d="M26 214 C28 158 34 118 46 88 M46 88 L22 98 M46 88 L68 100 M46 88 L42 66" stroke="#08121f" stroke-width="2.5" fill="none"/>' +
+            '<path d="M286 214 C284 156 278 122 266 94 M266 94 L242 104 M266 94 L290 105" stroke="#08121f" stroke-width="2.5" fill="none"/>' +
+            '</svg>'
+          );
+        }
+        if (motif === "emerald-lattice") {
+          return (
+            '<svg class="motif-svg-decor" viewBox="0 0 320 214" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path d="M50 214 L50 86 Q160 22 270 86 L270 214" fill="none" stroke="#d4aa6a" stroke-width="1.3" opacity="0.55"/>' +
+            '<path d="M62 214 L62 94 Q160 36 258 94 L258 214" fill="none" stroke="#d4aa6a" stroke-width="0.7" opacity="0.35"/>' +
+            '</svg>'
+          );
+        }
+        if (motif === "copper-seal") {
+          return (
+            '<svg class="motif-svg-decor" viewBox="0 0 320 214" preserveAspectRatio="none" aria-hidden="true">' +
+            '<polygon points="0,0 160,110 320,0" fill="rgba(188,128,77,0.16)"/>' +
+            '<circle cx="160" cy="108" r="24" fill="#9e592f" opacity="0.88"/>' +
+            '<circle cx="160" cy="108" r="18" fill="none" stroke="#f3ece0" stroke-width="1" opacity="0.6"/>' +
+            '</svg>'
+          );
+        }
+        if (motif === "ruby-velvet") {
+          return (
+            '<svg class="motif-svg-decor" viewBox="0 0 320 214" preserveAspectRatio="none" aria-hidden="true">' +
+            '<circle cx="62" cy="48" r="1.8" fill="#e5c98b" opacity="0.7"/>' +
+            '<circle cx="256" cy="58" r="2" fill="#e5c98b" opacity="0.6"/>' +
+            '<circle cx="105" cy="166" r="1.5" fill="#e5c98b" opacity="0.65"/>' +
+            '<circle cx="235" cy="150" r="1.8" fill="#e5c98b" opacity="0.7"/>' +
+            '</svg>'
+          );
+        }
+        return "";
+      }
+
+      // Hero interactive phone showcase
+      const spotlightCodes = ["PREM-03", "PREM-01", "STD-01", "PREM-02"];
+      const spotlightTemplates = spotlightCodes
+        .map(function (c) {
+          return cfg.templates.find(function (t) {
+            return t.code === c;
+          });
+        })
+        .filter(Boolean);
+
+      const spotlightScreen = document.getElementById("spotlightScreen");
+      const spotlightTabs = document.getElementById("spotlightTabs");
+      let activeSpotlightIdx = 0;
+
+      function renderSpotlight(idx) {
+        const tpl = spotlightTemplates[idx];
+        if (!tpl || !spotlightScreen) return;
+        activeSpotlightIdx = idx;
+
+        let mediaHtml = "";
+        if (tpl.previewVideo) {
+          mediaHtml =
+            '<video class="phone-screen-bg" autoplay loop muted playsinline preload="metadata" src="' +
+            tpl.previewVideo +
+            '"></video>';
+        } else if (tpl.previewImage) {
+          mediaHtml =
+            '<img class="phone-screen-bg" src="' + tpl.previewImage + '" alt="' + tpl.title + ' preview" />';
+        } else {
+          mediaHtml =
+            '<div class="phone-screen-bg motif-black-moon">' + buildMotifSvg(tpl.previewMotif) + "</div>";
+        }
+
+        spotlightScreen.innerHTML =
+          '<a class="phone-screen-link" href="' +
+          tpl.demoPath +
+          '">' +
+          mediaHtml +
+          '<div class="phone-screen-scrim">' +
+          '<span class="spotlight-badge">' +
+          tpl.code +
+          " · " +
+          (tpl.tier === "premium" ? "Premium" : "Standard") +
+          "</span>" +
+          '<div class="spotlight-center">' +
+          '<div class="spotlight-names">' +
+          tpl.previewLabel +
+          "</div>" +
+          '<div class="spotlight-theme">' +
+          tpl.title +
+          "</div>" +
+          "</div>" +
+          '<span class="spotlight-cta">Open Live Demo &nearr;</span>' +
+          "</div></a>";
+
+        if (spotlightTabs) {
+          Array.prototype.forEach.call(spotlightTabs.children, function (btn, bIdx) {
+            btn.classList.toggle("is-active", bIdx === idx);
+          });
+        }
+      }
+
+      if (spotlightTabs && spotlightTemplates.length) {
+        spotlightTabs.innerHTML = "";
+        spotlightTemplates.forEach(function (tpl, idx) {
+          const tab = document.createElement("button");
+          tab.type = "button";
+          tab.className = "spotlight-tab" + (idx === 0 ? " is-active" : "");
+          tab.textContent = tpl.title.split(" ").slice(0, 2).join(" ");
+          tab.addEventListener("click", function () {
+            renderSpotlight(idx);
+          });
+          spotlightTabs.appendChild(tab);
+        });
+        renderSpotlight(0);
+      }
+
+      // Render Catalog Cards
       function renderTemplates(filter) {
         const items = cfg.templates.filter(function (tpl) {
           return filter === "all" || tpl.tier === filter;
@@ -155,27 +382,49 @@
           const card = document.createElement("article");
           card.className = "template-card";
 
-          const bgHex = tpl.palette[0] || "#FAF7F2";
-          const accentHex = tpl.palette[1] || "#7A2332";
-          const goldHex = tpl.palette[2] || "#C59B5F";
-          const darkBg = isDarkColor(bgHex);
-          const previewTextColor = darkBg ? goldHex : accentHex;
-
-          const preview = document.createElement("div");
+          const preview = document.createElement("a");
+          preview.href = tpl.demoPath;
           preview.className = "card-preview";
-          preview.style.background =
-            "linear-gradient(135deg, " + bgHex + " 0%, " + (darkBg ? "#231c2b" : "#ffffff") + " 100%)";
-          preview.style.color = previewTextColor;
+
+          let motifClass = "";
+          if (tpl.previewMotif === "emerald-lattice") motifClass = "motif-emerald";
+          else if (tpl.previewMotif === "copper-seal") motifClass = "motif-copper is-light-motif";
+          else if (tpl.previewMotif === "mauve-split") motifClass = "motif-mauve";
+          else if (tpl.previewMotif === "ruby-velvet") motifClass = "motif-ruby";
+          else if (tpl.previewMotif === "black-moon") motifClass = "motif-black-moon";
+
+          if (motifClass) {
+            motifClass.split(" ").forEach(function (cls) {
+              preview.classList.add(cls);
+            });
+          } else if (tpl.previewTheme === "light") {
+            preview.classList.add("is-light-motif");
+          }
+
+          let mediaElHtml = "";
+          if (tpl.previewVideo) {
+            mediaElHtml =
+              '<video class="card-preview-media" autoplay loop muted playsinline preload="metadata" src="' +
+              tpl.previewVideo +
+              '"></video>';
+          } else if (tpl.previewImage) {
+            mediaElHtml =
+              '<img class="card-preview-media" loading="lazy" src="' +
+              tpl.previewImage +
+              '" alt="' +
+              tpl.title +
+              ' preview" />';
+          } else {
+            mediaElHtml = buildMotifSvg(tpl.previewMotif);
+          }
 
           preview.innerHTML =
+            mediaElHtml +
+            '<div class="card-preview-scrim"></div>' +
+            '<div class="card-preview-frame"></div>' +
+            '<div class="preview-top-bar">' +
             '<span class="preview-code">' +
             tpl.code +
-            "</span>" +
-            '<div class="preview-initials">' +
-            tpl.previewLabel +
-            "</div>" +
-            '<span class="preview-sub">' +
-            tpl.previewSub +
             "</span>" +
             '<div class="palette-dots" aria-hidden="true">' +
             tpl.palette
@@ -183,6 +432,15 @@
                 return '<span class="palette-dot" style="background:' + c + '"></span>';
               })
               .join("") +
+            "</div>" +
+            "</div>" +
+            '<div class="preview-center">' +
+            '<div class="preview-initials">' +
+            tpl.previewLabel +
+            "</div>" +
+            '<span class="preview-sub">' +
+            tpl.previewSub +
+            "</span>" +
             "</div>";
 
           const body = document.createElement("div");
@@ -205,12 +463,13 @@
             '">' +
             tierLabel +
             "</span>" +
-            "</div>" +
-            '<h2 class="card-title"><span>' +
+            '<span class="card-code-muted">' +
             tpl.code +
             "</span>" +
+            "</div>" +
+            '<h3 class="card-title">' +
             tpl.title +
-            "</h2>" +
+            "</h3>" +
             '<ul class="feature-list">' +
             featuresHtml +
             "</ul>" +
@@ -309,9 +568,14 @@
           timeRow.className = "song-time-row";
           const curEl = document.createElement("span");
           curEl.textContent = "0:00";
+          const eqEl = document.createElement("span");
+          eqEl.className = "song-eq";
+          eqEl.setAttribute("aria-hidden", "true");
+          eqEl.innerHTML = "<span></span><span></span><span></span>";
           const durEl = document.createElement("span");
           durEl.textContent = "0:00";
           timeRow.appendChild(curEl);
+          timeRow.appendChild(eqEl);
           timeRow.appendChild(durEl);
 
           progressWrap.appendChild(seek);
@@ -380,7 +644,7 @@
           selectLink.className = "song-select-link";
           selectLink.target = "_blank";
           selectLink.rel = "noopener noreferrer";
-          selectLink.textContent = "Book With This Song on WhatsApp";
+          selectLink.textContent = "Use This Song on WhatsApp";
           selectLink.href =
             waBase +
             "?text=" +
@@ -392,6 +656,29 @@
           card.appendChild(playerRow);
           card.appendChild(selectLink);
           songGrid.appendChild(card);
+        });
+      }
+
+      // Scroll Reveal Observer
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
         });
       }
     })();
