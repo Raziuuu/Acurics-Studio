@@ -166,35 +166,67 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  /* ---------- 4. AUDIO TOGGLE (HERO PILL + FLOATING FAB) ---------- */
+  /* ---------- 4. AUTOMATIC BGM PLAYBACK + FLOATING TOGGLE ---------- */
   var bgm = $("#bgmAudio");
-  var musicBtn = $("#musicBtn");
-  var musicBtnText = $("#musicBtnText");
   var bgmFab = $("#bgmFab");
+  var userPausedBgm = false;
 
   if (media.bgMusic) {
     bgm.src = media.bgMusic;
   }
 
   function syncAudioUI() {
-    var playing = !bgm.paused;
-    bgmFab.classList.toggle("is-playing", playing);
-    musicBtnText.textContent = playing ? "Pause Background Music" : "Play Background Music";
+    if (!bgmFab) return;
+    bgmFab.classList.toggle("is-playing", !bgm.paused);
   }
 
-  function toggleAudio() {
-    if (!media.bgMusic) return;
-    if (bgm.paused) {
-      bgm.play().catch(function () {});
-    } else {
-      bgm.pause();
+  function cleanupAutoplayUnlock() {
+    window.removeEventListener("pointerdown", unlockAutoplay);
+    window.removeEventListener("touchstart", unlockAutoplay);
+    window.removeEventListener("click", unlockAutoplay);
+    window.removeEventListener("keydown", unlockAutoplay);
+  }
+
+  function startBgm() {
+    if (!media.bgMusic || userPausedBgm) return;
+    var p = bgm.play();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        cleanupAutoplayUnlock();
+        syncAudioUI();
+      }).catch(function () {});
     }
   }
 
-  musicBtn.addEventListener("click", toggleAudio);
-  bgmFab.addEventListener("click", toggleAudio);
+  function unlockAutoplay(e) {
+    if (e && bgmFab && (e.target === bgmFab || bgmFab.contains(e.target))) return;
+    startBgm();
+  }
+
+  if (bgmFab) {
+    bgmFab.addEventListener("click", function () {
+      if (!media.bgMusic) return;
+      if (bgm.paused) {
+        userPausedBgm = false;
+        bgm.play().catch(function () {});
+      } else {
+        userPausedBgm = true;
+        cleanupAutoplayUnlock();
+        bgm.pause();
+      }
+    });
+  }
+
   bgm.addEventListener("play", syncAudioUI);
   bgm.addEventListener("pause", syncAudioUI);
+
+  if (media.bgMusic) {
+    startBgm();
+    window.addEventListener("pointerdown", unlockAutoplay, { passive: true });
+    window.addEventListener("touchstart", unlockAutoplay, { passive: true });
+    window.addEventListener("click", unlockAutoplay);
+    window.addEventListener("keydown", unlockAutoplay);
+  }
 
   /* ---------- 5. SCROLL REVEALS ---------- */
   var rvs = [].slice.call(document.querySelectorAll(".rv"));

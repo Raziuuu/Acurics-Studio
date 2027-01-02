@@ -241,34 +241,6 @@ body {
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
 }
 
-.music-pill-wrap {
-  margin-top: -12px;
-  position: relative;
-  z-index: 4;
-}
-
-.music-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 20px;
-  border-radius: 999px;
-  border: 1px solid var(--gold-pale);
-  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 55%, #b58d24 100%);
-  color: #09111f;
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.36);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.music-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(243, 229, 171, 0.52); }
-.music-pill:active { transform: scale(0.96); }
-
 /* ---------- 2. THREE SIDE-BY-SIDE ORNATE EVENT CARDS ---------- */
 .events-trio {
   display: grid;
